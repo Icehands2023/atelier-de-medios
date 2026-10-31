@@ -285,3 +285,5 @@ body.cdm-dragging .uploader-editor { display: none !important; pointer-events: n
 
 .cdm-field-chk { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 8px; color: #b32d2e; font-weight: 600; }
 .cdm-field-chk input { margin-top: 2px; }
+
+.cdm-sidebar.cdm-over-page { outline: 2px dashed var(--cdm-accent); outline-offset: -2px; }

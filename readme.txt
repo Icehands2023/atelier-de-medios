@@ -4,7 +4,7 @@ Tags: media library, folders, media folders, organize, page builder
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,9 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 
 == Changelog ==
 
+= 1.6.1 =
+* Fix: dragging files from the computer now works in the list view of the Media Library (they are uploaded to the folder under the cursor, or the current one).
+
 = 1.6.0 =
 * New: select several folders (Shift for a range, Ctrl/Cmd for individual ones, or checkboxes) and delete them at once.
 
@@ -87,6 +90,9 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes dragging files from the computer in the Media Library list view.
 
 = 1.6.0 =
 Adds multi-selection and bulk deletion of folders.

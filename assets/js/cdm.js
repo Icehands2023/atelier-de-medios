@@ -855,8 +855,16 @@
 
 	function uploadSettings() {
 		var s = window._wpPluploadSettings;
-		return (s && s.defaults && s.defaults.url) ? s.defaults : null;
+		if (s && s.defaults && s.defaults.url) { return s.defaults; }
+		// Vista de lista: WordPress no carga el cargador; se usan los datos propios.
+		if (C.upload && C.upload.url && C.upload.nonce) {
+			return { url: C.upload.url, multipart_params: { _wpnonce: C.upload.nonce }, filters: { max_file_size: C.upload.max } };
+		}
+		return null;
 	}
+
+	// ¿La página trae el cargador de WordPress (zona «Suelta archivos»)? En la vista de lista no.
+	function wpDropzone() { return !!document.querySelector('.uploader-window'); }
 
 	function allowedExts() {
 		var u = uploadSettings();
@@ -1031,6 +1039,11 @@
 		return false;
 	}
 
+	// Envuelve un File como entrada de sistema de archivos (cuando el navegador no da webkitGetAsEntry).
+	function fileEntry(f) {
+		return { isFile: true, isDirectory: false, name: f.name, file: function (cb) { cb(f); } };
+	}
+
 	function initFolderImport() {
 		if (window.cdmImportBound) { return; }
 		window.cdmImportBound = true;
@@ -1040,7 +1053,11 @@
 			var hit = sidebarHit(e);
 			$('.cdm-row.is-drop').removeClass('is-drop');
 			clearTimeout(overTimer);
-			if (!hit) { $('body').removeClass('cdm-dragging'); return; }
+			if (!hit) {
+				$('body').removeClass('cdm-dragging');
+				if (!wpDropzone()) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; $('.cdm-sidebar').first().addClass('cdm-over-page'); overTimer = setTimeout(function () { $('.cdm-over-page').removeClass('cdm-over-page'); }, 500); }
+				return;
+			}
 			$('body').addClass('cdm-dragging'); // oculta el aviso de WordPress mientras se está sobre el árbol.
 			e.preventDefault();
 			e.stopPropagation();
@@ -1054,7 +1071,8 @@
 			var hit = sidebarHit(e);
 			var dirs = hasDirectory(e.dataTransfer);
 			// Sobre el árbol: se importa en esa carpeta. Fuera del árbol: sólo se intercepta si se sueltan carpetas.
-			if (!hit && !dirs) { return; }
+			$('.cdm-over-page').removeClass('cdm-over-page');
+			if (!hit && !dirs && wpDropzone()) { return; }
 			e.preventDefault();
 			e.stopPropagation();
 			clearTimeout(overTimer);
@@ -1065,7 +1083,14 @@
 			for (var i = 0; items && i < items.length; i++) {
 				if (items[i].kind !== 'file') { continue; }
 				var en = items[i].webkitGetAsEntry ? items[i].webkitGetAsEntry() : null;
+				if (!en && items[i].getAsFile) {
+					var gf = items[i].getAsFile();
+					if (gf) { en = fileEntry(gf); }
+				}
 				if (en) { entries.push(en); }
+			}
+			if (!entries.length) {
+				for (var k = 0; e.dataTransfer.files && k < e.dataTransfer.files.length; k++) { entries.push(fileEntry(e.dataTransfer.files[k])); }
 			}
 			if (!entries.length) { return; }
 			runImport(parent, entries);
@@ -1098,9 +1123,11 @@
 				if (id === 'all') { u.searchParams.delete('cdm_folder'); } else { u.searchParams.set('cdm_folder', String(id)); }
 				window.location.href = u.toString();
 			},
-			onMoved: function () { window.location.reload(); }
+			onMoved: function () { window.location.reload(); },
+			onImported: function () { setTimeout(function () { window.location.reload(); }, 1200); }
 		});
 		$side.append(sb.$el);
+		initFolderImport();
 
 		// Filas arrastrables.
 		$main.find('#the-list tr').attr('draggable', 'true');

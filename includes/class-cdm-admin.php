@@ -71,6 +71,11 @@ class CDM_Admin {
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'cdm_nonce' ),
 				'canManage' => CDM_Folders::can_manage(),
+				'upload'    => array(
+					'url'   => admin_url( 'async-upload.php' ),
+					'nonce' => wp_create_nonce( 'media-form' ),
+					'max'   => (int) wp_max_upload_size(),
+				),
 				'current'   => $current,
 				'settings'  => current_user_can( 'manage_options' ) ? admin_url( 'upload.php?page=atelier-de-medios&tab=ajustes' ) : '',
 				'i18n'      => self::i18n(),
@@ -368,6 +373,9 @@ class CDM_Admin {
 	/** Historial de versiones, de la más reciente a la más antigua. Tipos: new (Nuevo), imp (Mejora), fix (Corrección). */
 	private static function changelog() {
 		return array(
+			array( '1.6.1', '2026-10-31', array(
+				array( 'fix', __( 'Arrastrar archivos desde el ordenador funciona también en la vista de lista de Medios: se suben a la carpeta sobre la que sueltas, o a la carpeta actual si sueltas fuera del árbol, en lugar de abrirse en el navegador.', 'atelier-de-medios' ) ),
+			) ),
 			array( '1.6.0', '2026-10-22', array(
 				array( 'new', __( 'Al eliminar carpetas puedes marcar la opción de borrar también los archivos que contienen (por defecto no se borran).', 'atelier-de-medios' ) ),
 				array( 'new', __( 'Selección múltiple de carpetas: Mayús+clic para un rango, Ctrl/Cmd+clic para carpetas sueltas, o el modo de casillas del encabezado. Elimina todas las seleccionadas de una vez (los archivos no se borran).', 'atelier-de-medios' ) ),
