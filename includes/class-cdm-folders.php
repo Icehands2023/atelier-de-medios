@@ -10,6 +10,8 @@ class CDM_Folders {
 	const OPT_CATS = 'cdm_categories';
 	const META_CAT = 'cdm_cat';
 	const META_ORD = 'cdm_ord';
+	const META_COLOR = 'cdm_color';
+	const META_FAV = 'cdm_fav';
 	const OPT_SORT = 'cdm_sort';
 
 	public static function init() {
@@ -47,7 +49,7 @@ class CDM_Folders {
 	}
 
 	public static function bump_meta( $meta_id, $object_id = 0, $meta_key = '' ) {
-		if ( in_array( $meta_key, array( self::META_CAT, self::META_ORD ), true ) ) {
+		if ( in_array( $meta_key, array( self::META_CAT, self::META_ORD, self::META_COLOR, self::META_FAV ), true ) ) {
 			self::bump();
 		}
 	}
@@ -61,7 +63,7 @@ class CDM_Folders {
 			self::TAX,
 			'attachment',
 			array(
-				'label'                 => __( 'Carpetas de medios', 'atelier-de-medios' ),
+				'label'                 => __( 'Media folders', 'atelier-de-medios' ),
 				'hierarchical'          => true,
 				'public'                => false,
 				'publicly_queryable'    => false,
@@ -90,8 +92,22 @@ class CDM_Folders {
 		return in_array( $cap, array( 'manage_options', 'edit_others_posts', 'upload_files' ), true ) ? $cap : 'edit_others_posts';
 	}
 
+	/**
+	 * Roles adicionales (además del permiso general) autorizados a gestionar carpetas.
+	 *
+	 * @return string[]
+	 */
+	public static function manage_roles() {
+		$roles = get_option( 'cdm_manage_roles', array() );
+		return is_array( $roles ) ? array_values( array_filter( array_map( 'sanitize_key', $roles ) ) ) : array();
+	}
+
 	public static function can_manage() {
-		return current_user_can( self::manage_cap() );
+		if ( current_user_can( self::manage_cap() ) ) {
+			return true;
+		}
+		$user = wp_get_current_user();
+		return $user && $user->exists() && array_intersect( self::manage_roles(), (array) $user->roles ) && user_can( $user, 'upload_files' );
 	}
 
 	/* ------------------------------------------------------------------ Lectura */
@@ -119,6 +135,8 @@ class CDM_Folders {
 				'name'   => wp_specialchars_decode( $t->name, ENT_QUOTES ),
 				'count'  => null === $own ? (int) $t->count : ( isset( $own[ $t->term_id ] ) ? (int) $own[ $t->term_id ] : 0 ),
 				'cat'    => (int) get_term_meta( $t->term_id, self::META_CAT, true ),
+				'color'  => (string) sanitize_hex_color( (string) get_term_meta( $t->term_id, self::META_COLOR, true ) ),
+				'fav'    => (int) (bool) get_term_meta( $t->term_id, self::META_FAV, true ),
 				'ord'    => ( $manual && '' !== $ord ) ? (int) $ord : 2147483000,
 			);
 		}
@@ -220,7 +238,7 @@ class CDM_Folders {
 
 	private static function friendly( WP_Error $e ) {
 		if ( in_array( $e->get_error_code(), array( 'term_exists', 'duplicate_term_slug' ), true ) ) {
-			return new WP_Error( 'cdm_exists', __( 'Ya existe una carpeta con ese nombre en esta ubicación.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_exists', __( 'A folder with that name already exists in this location.', 'atelier-de-medios' ) );
 		}
 		return $e;
 	}
@@ -236,11 +254,11 @@ class CDM_Folders {
 	public static function create( $name, $parent = 0, $cat = 0 ) {
 		$name = self::clean_name( $name );
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'El nombre no puede estar vacío.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
 		}
 		$parent = (int) $parent;
 		if ( $parent && ! self::exists( $parent ) ) {
-			return new WP_Error( 'cdm_parent', __( 'La carpeta superior no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_parent', __( 'The parent folder does not exist.', 'atelier-de-medios' ) );
 		}
 		$r = wp_insert_term( $name, self::TAX, array( 'parent' => $parent ) );
 		if ( is_wp_error( $r ) ) {
@@ -255,10 +273,10 @@ class CDM_Folders {
 	public static function rename( $id, $name ) {
 		$name = self::clean_name( $name );
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 		}
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'El nombre no puede estar vacío.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
 		}
 		$r = wp_update_term( (int) $id, self::TAX, array( 'name' => $name ) );
 		return is_wp_error( $r ) ? self::friendly( $r ) : true;
@@ -268,14 +286,14 @@ class CDM_Folders {
 		$id     = (int) $id;
 		$parent = (int) $parent;
 		if ( ! self::exists( $id ) || ( $parent && ! self::exists( $parent ) ) ) {
-			return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 		}
 		if ( $id === $parent ) {
-			return new WP_Error( 'cdm_loop', __( 'Una carpeta no puede estar dentro de sí misma.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_loop', __( 'A folder cannot be inside itself.', 'atelier-de-medios' ) );
 		}
 		$children = get_term_children( $id, self::TAX );
 		if ( $parent && is_array( $children ) && in_array( $parent, array_map( 'intval', $children ), true ) ) {
-			return new WP_Error( 'cdm_loop', __( 'No se puede mover una carpeta dentro de una de sus subcarpetas.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_loop', __( 'A folder cannot be moved inside one of its own subfolders.', 'atelier-de-medios' ) );
 		}
 		$r = wp_update_term( $id, self::TAX, array( 'parent' => $parent ) );
 		return is_wp_error( $r ) ? self::friendly( $r ) : true;
@@ -287,7 +305,7 @@ class CDM_Folders {
 	 */
 	public static function delete( $id ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 		}
 		$r = wp_delete_term( (int) $id, self::TAX );
 		if ( is_wp_error( $r ) ) {
@@ -298,11 +316,11 @@ class CDM_Folders {
 
 	public static function set_category( $id, $cat ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 		}
 		$cat = (int) $cat;
 		if ( $cat && ! self::category_exists( $cat ) ) {
-			return new WP_Error( 'cdm_cat_missing', __( 'La categoría no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_cat_missing', __( 'The category does not exist.', 'atelier-de-medios' ) );
 		}
 		if ( $cat ) {
 			update_term_meta( (int) $id, self::META_CAT, $cat );
@@ -312,11 +330,38 @@ class CDM_Folders {
 		return true;
 	}
 
+	/** Color propio de la carpeta (cadena vacía = hereda el de su categoría). */
+	public static function set_color( $id, $color ) {
+		if ( ! self::exists( $id ) ) {
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+		}
+		$color = sanitize_hex_color( (string) $color );
+		if ( $color ) {
+			update_term_meta( (int) $id, self::META_COLOR, $color );
+		} else {
+			delete_term_meta( (int) $id, self::META_COLOR );
+		}
+		return true;
+	}
+
+	/** Fija o quita una carpeta de «Favoritas». */
+	public static function set_fav( $id, $fav ) {
+		if ( ! self::exists( $id ) ) {
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+		}
+		if ( $fav ) {
+			update_term_meta( (int) $id, self::META_FAV, 1 );
+		} else {
+			delete_term_meta( (int) $id, self::META_FAV );
+		}
+		return true;
+	}
+
 	/** Asigna archivos a una carpeta (0 = sin carpeta). Un archivo pertenece a una sola carpeta. */
 	public static function assign( $ids, $folder ) {
 		$folder = (int) $folder;
 		if ( $folder && ! self::exists( $folder ) ) {
-			return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 		}
 		$n = 0;
 		foreach ( array_unique( array_map( 'intval', (array) $ids ) ) as $id ) {
@@ -353,12 +398,12 @@ class CDM_Folders {
 		$parent = (int) $parent;
 		$moved  = (int) $moved;
 		if ( $parent && ! self::exists( $parent ) ) {
-			return new WP_Error( 'cdm_parent', __( 'La carpeta superior no existe.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_parent', __( 'The parent folder does not exist.', 'atelier-de-medios' ) );
 		}
 		if ( $moved ) {
 			$t = get_term( $moved, self::TAX );
 			if ( ! $t || is_wp_error( $t ) ) {
-				return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+				return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
 			}
 			if ( (int) $t->parent !== $parent ) {
 				$r = self::move( $moved, $parent );
@@ -491,7 +536,7 @@ class CDM_Folders {
 	public static function save_category( $id, $name, $color ) {
 		$name = self::clean_name( $name );
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'El nombre no puede estar vacío.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
 		}
 		$name = mb_substr( $name, 0, 60 );
 		$color = sanitize_hex_color( $color );
@@ -503,7 +548,7 @@ class CDM_Folders {
 		foreach ( $cats as $c ) {
 			$max = max( $max, (int) $c['id'] );
 			if ( (int) $c['id'] !== (int) $id && 0 === strcasecmp( $c['name'], $name ) ) {
-				return new WP_Error( 'cdm_exists', __( 'Ya existe una categoría con ese nombre.', 'atelier-de-medios' ) );
+				return new WP_Error( 'cdm_exists', __( 'A category with that name already exists.', 'atelier-de-medios' ) );
 			}
 		}
 		$id = (int) $id;

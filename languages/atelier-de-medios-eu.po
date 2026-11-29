@@ -1,0 +1,1245 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atelier de Medios 1.8.0\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: atelier-de-medios\n"
+
+msgid "%1$d files uploaded · %2$d new folders"
+msgstr "%1$d fitxategi igo dira · %2$d karpeta berri"
+
+msgid ""
+"%1$d folders · %2$d files in the library · %3$d without a folder. Folders "
+"are virtual: they never move or rename files on the server, so your image "
+"URLs never change."
+msgstr ""
+"%1$d karpeta · %2$d fitxategi liburutegian · %3$d karpetarik gabe. Karpetak "
+"birtualak dira: ez dituzte inoiz fitxategiak zerbitzarian mugitzen edo "
+"izenez aldatzen, beraz zure irudien URLak ez dira inoiz aldatzen."
+
+msgid "%d file moved to the folder."
+msgid_plural "%d files moved to the folder."
+msgstr[0] "Fitxategi %d karpetara mugitu da."
+msgstr[1] "%d fitxategi karpetara mugitu dira."
+
+msgid "%d files"
+msgstr "%d fitxategi"
+
+msgid ""
+"%d files could not be deleted due to missing permissions and were left "
+"without a folder"
+msgstr ""
+"%d fitxategi ezin izan dira ezabatu baimenik ez zegoelako eta karpetarik "
+"gabe geratu dira"
+
+msgid "%d folders deleted"
+msgstr "%d karpeta ezabatu dira"
+
+msgid "%d selected"
+msgstr "%d hautatuta"
+
+msgid "%s (restored)"
+msgstr "%s (leheneratua)"
+
+msgid "(Root)"
+msgstr "(Erroa)"
+
+msgid "1 file"
+msgstr "Fitxategi 1"
+
+msgid "1. Analyze FileBird"
+msgstr "1. Aztertu FileBird"
+
+msgid "2. Import now"
+msgstr "2. Inportatu orain"
+
+msgid "Open the library"
+msgstr "Ireki liburutegia"
+
+msgid "Action undone"
+msgstr "Ekintza desegin da"
+
+msgid "Updates from the WordPress Plugins screen, through GitHub Releases."
+msgstr ""
+"Eguneraketak WordPress-eko Pluginen pantailatik, GitHub-eko Release-en "
+"bidez."
+
+msgid ""
+"Enable it in Settings, or just drag a folder onto the top or bottom edge of "
+"another one. You can also use “Move up” and “Move down” in the folder menu."
+msgstr ""
+"Gaitu Ezarpenetan, edo arrastatu karpeta bat beste baten goiko edo beheko "
+"ertzera. «Mugitu gora» eta «Mugitu behera» ere erabil ditzakezu karpetaren "
+"menuan."
+
+msgid ""
+"Group folders by Client, Project, Brand… Each category tints its folders, "
+"and the pills above the tree filter by it."
+msgstr ""
+"Multzokatu karpetak bezeroaren, proiektuaren, markaren arabera… Kategoria "
+"bakoitzak bere karpetak koloreztatzen ditu eta zuhaitzaren gaineko etiketek "
+"kategoriaren arabera iragazten dute."
+
+msgid ""
+"Right now: %1$d folders · %2$d files in the library · %3$d without a folder."
+msgstr ""
+"Une honetan: %1$d karpeta · %2$d fitxategi liburutegian · %3$d karpetarik "
+"gabe."
+
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgid "General settings"
+msgstr "Ezarpen orokorrak"
+
+msgid "Settings and categories"
+msgstr "Ezarpenak eta kategoriak"
+
+msgid "When opening a folder, also show the files from its subfolders"
+msgstr "Karpeta bat irekitzean, erakutsi bere azpikarpeten fitxategiak ere"
+
+msgid ""
+"When deleting folders you can also tick the option to delete the files they "
+"contain (by default files are not deleted)."
+msgstr ""
+"Karpetak ezabatzean, dituzten fitxategiak ere ezabatzeko aukera markatu "
+"dezakezu (lehenespenez fitxategiak ez dira ezabatzen)."
+
+msgid "Alphabetical"
+msgstr "Alfabetikoa"
+
+msgid "Back up the database before importing."
+msgstr "Inportatu aurretik, egin datu-basearen babeskopia."
+
+msgid "Files"
+msgstr "Fitxategiak"
+
+msgid ""
+"Files onto folders and folders onto folders. Dropping on “All files” moves a"
+" folder to the root; dropping on “No folder” takes files out of their "
+"folder."
+msgstr ""
+"Fitxategiak karpetetara eta karpetak karpetetara. «Fitxategi guztiak»-en "
+"askatzeak karpeta errora mugitzen du; «Karpetarik gabe»-n askatzeak "
+"fitxategiak beren karpetatik ateratzen ditu."
+
+msgid ""
+"Drag a folder from your computer or an external drive onto the tree: folders"
+" and subfolders are created with the same names and the images are uploaded "
+"to each one. If you drop it onto a folder, it is created inside it."
+msgstr ""
+"Arrastatu zure ordenagailuko edo kanpoko disko bateko karpeta bat "
+"zuhaitzera: karpetak eta azpikarpetak izen berberekin sortzen dira eta "
+"irudiak bakoitzean igotzen dira. Karpeta baten gainean askatzen baduzu, "
+"haren barruan sortzen da."
+
+msgid ""
+"Drag one or more files onto the folder. With “Multiple selection” you can "
+"move many at once."
+msgstr ""
+"Arrastatu fitxategi bat edo gehiago karpetara. «Hautaketa anitza»rekin asko "
+"batera mugi ditzakezu."
+
+msgid ""
+"Dragging files from your computer also works in the Media list view: they "
+"are uploaded to the folder you drop onto, or to the current folder if you "
+"drop outside the tree, instead of opening in the browser."
+msgstr ""
+"Ordenagailutik fitxategiak arrastatzeak liburutegiaren zerrenda-ikuspegian "
+"ere funtzionatzen du: askatzen duzun karpetara igotzen dira, edo uneko "
+"karpetara zuhaitzetik kanpo askatzen baduzu, nabigatzailean ireki beharrean."
+
+msgid "Drag and drop"
+msgstr "Arrastatu eta askatu"
+
+msgid "Atelier de Medios"
+msgstr "Atelier de Medios"
+
+msgid "Audio"
+msgstr "Audioa"
+
+msgid "Add category"
+msgstr "Gehitu kategoria"
+
+msgid "There are no folders yet. Create the first one with “+”."
+msgstr "Oraindik ez dago karpetarik. Sortu lehena «+» botoiarekin."
+
+msgid "Move down"
+msgstr "Mugitu behera"
+
+msgid "Folder search"
+msgstr "Karpeten bilaketa"
+
+msgid "Check for updates"
+msgstr "Bilatu eguneraketak"
+
+msgid "Search folder…"
+msgstr "Bilatu karpeta…"
+
+msgid ""
+"Each folder, “All files” and “No folder” show how many files they contain."
+msgstr ""
+"Karpeta bakoitzak, «Fitxategi guztiak»-ek eta «Karpetarik gabe»-k zenbat "
+"fitxategi dituzten erakusten dute."
+
+msgid "Change category"
+msgstr "Aldatu kategoria"
+
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid ""
+"Upload a previously exported file. Folders that already exist are reused "
+"(not duplicated) and files that cannot be found are skipped."
+msgstr ""
+"Igo lehenago esportatutako fitxategi bat. Lehendik dauden karpetak "
+"berrerabiltzen dira (ez dira bikoizten) eta aurkitzen ez diren fitxategiak "
+"saltatzen dira."
+
+msgid "Folder"
+msgstr "Karpeta"
+
+msgid "Destination folder"
+msgstr "Helburuko karpeta"
+
+msgid "Folder deleted"
+msgstr "Karpeta ezabatu da"
+
+msgid "Folder moved"
+msgstr "Karpeta mugitu da"
+
+msgid "Parent folder"
+msgstr "Goragoko karpeta"
+
+msgid "Folders"
+msgstr "Karpetak"
+
+msgid "Media folders"
+msgstr "Multimedia-karpetak"
+
+msgid "Empty folders"
+msgstr "Karpeta hutsak"
+
+msgid "Empty folders deleted: %d."
+msgstr "Karpeta hutsak ezabatu dira: %d."
+
+msgid "Folders and subfolders"
+msgstr "Karpetak eta azpikarpetak"
+
+msgid "Category"
+msgstr "Kategoria"
+
+msgid "Category deleted."
+msgstr "Kategoria ezabatu da."
+
+msgid "Category saved."
+msgstr "Kategoria gorde da."
+
+msgid "Color categories"
+msgstr "Kolore-kategoriak"
+
+msgid "Folder categories"
+msgstr "Karpeta-kategoriak"
+
+msgid "Close"
+msgstr "Itxi"
+
+msgid ""
+"Right-click (or the “⋯” button) on a folder: new subfolder, rename, change "
+"category, move and delete. F2 renames."
+msgstr ""
+"Egin klik eskuineko botoiarekin (edo «⋯» botoian) karpeta batean: "
+"azpikarpeta berria, aldatu izena, aldatu kategoria, mugitu eta ezabatu. F2k "
+"izena aldatzen du."
+
+msgid "Color"
+msgstr "Kolorea"
+
+msgid ""
+"“Folder” column and the “Move to folder…” bulk action to reorganize many "
+"files at once."
+msgstr ""
+"«Karpeta» zutabea eta «Mugitu karpetara…» multzo-ekintza, fitxategi asko "
+"batera berrantolatzeko."
+
+msgid "Page builder compatibility"
+msgstr "Orri-eraikitzaileekiko bateragarritasuna"
+
+msgid ""
+"In “Settings and categories”, check that “Visual builders” is enabled and "
+"that you open the “Media Library” tab of the window."
+msgstr ""
+"«Ezarpenak eta kategoriak» atalean, egiaztatu «Eraikitzaile bisualak» "
+"gaituta dagoela eta leihoaren «Multimedia-liburutegia» fitxa irekitzen "
+"duzula."
+
+msgid ""
+"With manual order, drag a folder onto the top or bottom edge of another one,"
+" or use “Move up” and “Move down” in its menu."
+msgstr ""
+"Eskuzko ordenarekin, arrastatu karpeta bat beste baten goiko edo beheko "
+"ertzera, edo erabili «Mugitu gora» eta «Mugitu behera» bere menuan."
+
+msgid "Keep the folder order"
+msgstr "Mantendu karpeten ordena"
+
+msgid "Visual builders"
+msgstr "Eraikitzaile bisualak"
+
+msgid "Counters"
+msgstr "Kontagailuak"
+
+msgid "Counters recalculated."
+msgstr "Kontagailuak birkalkulatu dira."
+
+msgid "Collapse all"
+msgstr "Tolestu guztiak"
+
+msgid "Fix"
+msgstr "Konponketa"
+
+msgid "Create your first folder"
+msgstr "Sortu zure lehen karpeta"
+
+msgid "Creating folders…"
+msgstr "Karpetak sortzen…"
+
+msgid "Create"
+msgstr "Sortu"
+
+msgid "Anyone who can upload files"
+msgstr "Fitxategiak igo ditzakeen edonork"
+
+msgid ""
+"Code reviewed with Plugin Check, the official WordPress tool: translatable "
+"strings, input sanitization and documented database queries."
+msgstr ""
+"Kodea Plugin Check-ekin berrikusi da, WordPress-en tresna ofizialarekin: "
+"testu itzulgarriak, sarreren garbiketa eta dokumentatutako datu-baseko "
+"kontsultak."
+
+msgid "Invalid import data."
+msgstr "Inportazio-datu baliogabeak."
+
+msgid "Too many folders at once (maximum 500)."
+msgstr "Karpeta gehiegi aldi berean (gehienez 500)."
+
+msgid "Too many folders in a single import (maximum 3000)."
+msgstr "Karpeta gehiegi inportazio bakarrean (gehienez 3000)."
+
+msgid "Disabled: new files are left without a folder"
+msgstr "Desgaituta: fitxategi berriak karpetarik gabe geratzen dira"
+
+msgid ""
+"Download a file with your folders, their categories and their order. It "
+"works as a backup of your organization and to take it to another site. Files"
+" are identified by their path inside uploads, so they are reassigned "
+"automatically if the other site has the same files."
+msgstr ""
+"Deskargatu fitxategi bat zure karpetekin, haien kategoriekin eta "
+"ordenarekin. Zure antolaketaren babeskopia gisa balio du eta beste webgune "
+"batera eramateko. Fitxategiak uploads barruko bidearen bidez identifikatzen "
+"dira, beraz automatikoki esleitzen dira berriro beste webguneak fitxategi "
+"berberak baditu."
+
+msgid "Download structure (.json)"
+msgstr "Deskargatu egitura (.json)"
+
+msgid "Undo"
+msgstr "Desegin"
+
+msgid ""
+"Undo: after deleting folders, moving folders or moving files, an “Undo” "
+"notice appears for a few seconds (also with Ctrl+Z)."
+msgstr ""
+"Desegin: karpetak ezabatu, karpetak mugitu edo fitxategiak mugitu ondoren, "
+"«Desegin» abisua agertzen da segundo batzuetan (Ctrl+Z ere bai)."
+
+msgid "Uninstall"
+msgstr "Desinstalazioa"
+
+msgid ""
+"After deleting folders or moving folders or files, click “Undo” in the "
+"notice or press Ctrl+Z (available for a few minutes)."
+msgstr ""
+"Karpetak edo fitxategiak ezabatu edo mugitu ondoren, egin klik abisuko "
+"«Desegin» aukeran edo sakatu Ctrl+Z (minutu batzuetan erabilgarri)."
+
+msgid "File details"
+msgstr "Fitxategiaren xehetasunak"
+
+msgid "Documents"
+msgstr "Dokumentuak"
+
+msgid "Editors and administrators"
+msgstr "Editoreak eta administratzaileak"
+
+msgid "The file is not a valid Atelier de Medios export."
+msgstr "Fitxategia ez da Atelier de Medios-en baliozko esportazio bat."
+
+msgid "The plugin author is listed as Ismael GPH."
+msgstr "Pluginaren egilea Ismael GPH gisa agertzen da."
+
+msgid ""
+"Deleting files together with their folders is done in batches with progress,"
+" with no risk of exhausting the server time even with thousands of files."
+msgstr ""
+"Fitxategiak beren karpetekin ezabatzea loteka egiten da aurrerapenarekin, "
+"milaka fitxategi izan arren zerbitzariaren denbora agortzeko arriskurik "
+"gabe."
+
+msgid "The WordPress uploader is not available on this screen."
+msgstr "WordPress-en igogailua ez dago eskuragarri pantaila honetan."
+
+msgid ""
+"The internal identifier becomes “atelier-de-medios”: the plugin folder and "
+"its main file are renamed."
+msgstr ""
+"Barne-identifikatzailea «atelier-de-medios» bihurtzen da: pluginaren "
+"karpetari eta fitxategi nagusiari izena aldatzen zaie."
+
+msgid "The name cannot be empty."
+msgstr "Izena ezin da hutsik egon."
+
+msgid ""
+"The tree is integrated into the native WordPress media window, the same one "
+"used by Divi (including its Visual Builder), Elementor, Gutenberg and most "
+"plugins. Wherever the “Media Library” opens to pick an image, you will see "
+"your folders."
+msgstr ""
+"Zuhaitza WordPress-en jatorrizko multimedia-leihoan txertatuta dago, Divik "
+"(Visual Builder barne), Elementorrek, Gutenbergek eta plugin gehienek "
+"erabiltzen duten berberean. «Multimedia-liburutegia» irudi bat aukeratzeko "
+"irekitzen den toki guztietan, zure karpetak ikusiko dituzu."
+
+msgid ""
+"The tree and the counters are cached and only recalculated when something "
+"changes: the library loads faster with many folders and files."
+msgstr ""
+"Zuhaitza eta kontagailuak cachean gordetzen dira eta zerbait aldatzen denean"
+" bakarrik birkalkulatzen dira: liburutegia azkarrago kargatzen da karpeta "
+"eta fitxategi askorekin."
+
+msgid "Choose a destination folder…"
+msgstr "Aukeratu helburuko karpeta bat…"
+
+msgid "Choose a destination folder before moving the files."
+msgstr "Aukeratu helburuko karpeta bat fitxategiak mugitu aurretik."
+
+msgid "Deleting files… %d left"
+msgstr "Fitxategiak ezabatzen… %d falta dira"
+
+msgid "Delete"
+msgstr "Ezabatu"
+
+msgid "Delete %d selected folders"
+msgstr "Ezabatu hautatutako %d karpetak"
+
+msgid "Delete %d empty folders"
+msgstr "Ezabatu %d karpeta huts"
+
+msgid "Delete folder"
+msgstr "Ezabatu karpeta"
+
+msgid ""
+"Delete folders, categories and settings when the plugin is deleted (files "
+"are never deleted)"
+msgstr ""
+"Ezabatu karpetak, kategoriak eta ezarpenak plugina ezabatzean (fitxategiak "
+"ez dira inoiz ezabatzen)"
+
+msgid ""
+"Also delete the files in these folders and their subfolders (permanent, "
+"cannot be undone)"
+msgstr ""
+"Ezabatu karpeta hauetako eta haien azpikarpetetako fitxategiak ere (betiko, "
+"ezin da desegin)"
+
+msgid "Get started in 4 steps"
+msgstr "Hasi 4 urratsetan"
+
+msgid ""
+"In Settings you can make new files sort themselves by type, date, user or "
+"WooCommerce product."
+msgstr ""
+"Ezarpenetan, fitxategi berriak mota, data, erabiltzaile edo WooCommerce "
+"produktuaren arabera automatikoki sailkatzea lor dezakezu."
+
+msgid ""
+"In Divi, Elementor or Gutenberg, when you pick an image you will see the "
+"same tree in the media window: choose a folder and that’s it."
+msgstr ""
+"Divi, Elementor edo Gutenbergen, irudi bat aukeratzean zuhaitz bera ikusiko "
+"duzu multimedia-leihoan: aukeratu karpeta bat eta kito."
+
+msgid ""
+"In Media (grid), the folder tree was cut off at the bottom when opening a "
+"folder with few files."
+msgstr ""
+"Multimedian (sareta), karpeta-zuhaitza behean moztuta geratzen zen fitxategi"
+" gutxiko karpeta bat irekitzean."
+
+msgid ""
+"In the admin area (Elementor, Divi in backend mode, Gutenberg, ACF…) the "
+"tree always appears."
+msgstr ""
+"Administrazio-eremuan (Elementor, Divi backend moduan, Gutenberg, ACF…) "
+"zuhaitza beti agertzen da."
+
+msgid ""
+"In the details panel of any file, the “Folder” field lets you change it "
+"without leaving the window."
+msgstr ""
+"Edozein fitxategiren xehetasun-panelean, «Karpeta» eremuak leihotik atera "
+"gabe aldatzeko aukera ematen du."
+
+msgid ""
+"“Check for updates” link in the plugin row to check immediately whether "
+"there is a new version."
+msgstr ""
+"«Bilatu eguneraketak» esteka pluginaren lerroan, bertsio berririk dagoen "
+"berehala egiaztatzeko."
+
+msgid "Unexpected error."
+msgstr "Ustekabeko errorea."
+
+msgid ""
+"Type in “Search folder…” and the tree narrows down to the matches, with "
+"their path."
+msgstr ""
+"Idatzi «Bilatu karpeta…» eremuan eta zuhaitza bat datozenetara murrizten da,"
+" bidearekin batera."
+
+msgid ""
+"These are the changes of the last four releases: what is new, improvements "
+"and fixes."
+msgstr ""
+"Hauek dira azken lau bertsioen aldaketak: berritasunak, hobekuntzak eta "
+"zuzenketak."
+
+msgid "Expand all"
+msgstr "Zabaldu guztiak"
+
+msgid "Export the structure"
+msgstr "Esportatu egitura"
+
+msgid "The folders step is missing. Start the import again."
+msgstr "Karpeten urratsa falta da. Hasi inportazioa berriro."
+
+msgid "Filter by category"
+msgstr "Iragazi kategoriaren arabera"
+
+msgid "Manage categories"
+msgstr "Kudeatu kategoriak"
+
+msgid "Save"
+msgstr "Gorde"
+
+msgid "User guide"
+msgstr "Erabiltzaile-gida"
+
+msgid "Tools"
+msgstr "Tresnak"
+
+msgid "Import complete"
+msgstr "Inportazioa amaitu da"
+
+msgid "Import complete."
+msgstr "Inportazioa amaitu da."
+
+msgid ""
+"Import complete: %1$d new folders, %2$d files assigned, %3$d files not found"
+" in this library."
+msgstr ""
+"Inportazioa amaitu da: %1$d karpeta berri, %2$d fitxategi esleitu, %3$d "
+"fitxategi ez dira liburutegi honetan aurkitu."
+
+msgid ""
+"FileBird importer: brings folders, subfolders and the location of each file "
+"without modifying FileBird."
+msgstr ""
+"FileBird inportatzailea: karpetak, azpikarpetak eta fitxategi bakoitzaren "
+"kokapena ekartzen ditu FileBird aldatu gabe."
+
+msgid "Importing folders…"
+msgstr "Karpetak inportatzen…"
+
+msgid "Importing… %1$d of %2$d"
+msgstr "Inportatzen… %1$d / %2$d"
+
+msgid "Import"
+msgstr "Inportatu"
+
+msgid "Import folders from your computer"
+msgstr "Inportatu karpetak zure ordenagailutik"
+
+msgid ""
+"Import folders from your computer: drag a folder from your computer or an "
+"external drive onto the tree and folders and subfolders are created with the"
+" same names, uploading each image to its folder."
+msgstr ""
+"Inportatu karpetak zure ordenagailutik: arrastatu ordenagailuko edo kanpoko "
+"diskoko karpeta bat zuhaitzera eta karpetak eta azpikarpetak izen berberekin"
+" sortzen dira, irudi bakoitza bere karpetan igoz."
+
+msgid "Import from FileBird"
+msgstr "Inportatu FileBird-etik"
+
+msgid "Import a structure"
+msgstr "Inportatu egitura bat"
+
+msgid "Images"
+msgstr "Irudiak"
+
+msgid "Include which folder each file is in"
+msgstr "Sartu fitxategi bakoitzaren karpeta"
+
+msgid "Go to the library"
+msgstr "Joan liburutegira"
+
+msgid "The destination folder does not exist."
+msgstr "Helburuko karpeta ez da existitzen."
+
+msgid "The folder does not exist."
+msgstr "Karpeta ez da existitzen."
+
+msgid "The parent folder does not exist."
+msgstr "Goragoko karpeta ez da existitzen."
+
+msgid "The category does not exist."
+msgstr "Kategoria ez da existitzen."
+
+msgid "The session has expired. Reload the page."
+msgstr "Saioa iraungi da. Kargatu orria berriro."
+
+msgid ""
+"Folders are created automatically when needed. If you upload files with a "
+"folder open, they always go to that folder."
+msgstr ""
+"Karpetak automatikoki sortzen dira behar denean. Karpeta bat irekita dagoela"
+" fitxategiak igotzen badituzu, beti karpeta horretara doaz."
+
+msgid ""
+"Categories group folders by color (for example: Client, Project, Brand). In "
+"the tree you can filter folders by category."
+msgstr ""
+"Kategoriek karpetak koloreen arabera multzokatzen dituzte (adibidez: "
+"bezeroa, proiektua, marka). Zuhaitzean karpetak kategoriaren arabera iragaz "
+"ditzakezu."
+
+msgid ""
+"Thumbnails overlapped the folder bar in the media window when the list was "
+"short."
+msgstr ""
+"Miniaturak multimedia-leihoko karpeta-barraren gainean jartzen ziren "
+"zerrenda laburra zenean."
+
+msgid "Uploads will go to:"
+msgstr "Igoerak hona joango dira:"
+
+msgid "Reading folders…"
+msgstr "Karpetak irakurtzen…"
+
+msgid "Take your files with you"
+msgstr "Eraman zure fitxategiak zurekin"
+
+msgid ""
+"You decide in “Settings and categories”: administrators, editors or anyone "
+"who can upload files. Everyone can move their own files."
+msgstr ""
+"«Ezarpenak eta kategoriak» atalean erabakitzen duzu: administratzaileak, "
+"editoreak edo fitxategiak igo ditzakeen edonor. Edonork mugi ditzake bere "
+"fitxategiak."
+
+msgid ""
+"Whatever you upload with a folder open is saved there. The panel footer "
+"reminds you of the destination."
+msgstr ""
+"Karpeta bat irekita dagoela igotzen duzun guztia bertan gordetzen da. "
+"Panelaren oinak helmuga gogorarazten dizu."
+
+msgid ""
+"Files uploaded from a WooCommerce product go to “Products / product name”"
+msgstr ""
+"WooCommerce produktu batetik igotako fitxategiak «Produktuak / produktuaren "
+"izena» karpetara doaz"
+
+msgid "Maintenance"
+msgstr "Mantentze-lanak"
+
+msgid "Manual (drag folders to order them)"
+msgstr "Eskuzkoa (arrastatu karpetak ordenatzeko)"
+
+msgid ""
+"Shift+click selects a range, Ctrl/Cmd+click individual folders, or turn on "
+"checkbox mode with the header icon. Then click “Delete” (or Del). Esc "
+"cancels."
+msgstr ""
+"Maius+klik tarte bat hautatzen du, Ctrl/Cmd+klik karpeta bakanak, edo "
+"aktibatu laukitxo-modua goiburuko ikonoarekin. Gero egin klik «Ezabatu» "
+"aukeran (edo Supr). Esc-ek bertan behera uzten du."
+
+msgid "Improvement"
+msgstr "Hobekuntza"
+
+msgid "Context menu"
+msgstr "Testuinguru-menua"
+
+msgid "Show folders"
+msgstr "Erakutsi karpetak"
+
+msgid ""
+"Show the folder tree in the front-end media picker (Divi Visual Builder and "
+"similar)"
+msgstr ""
+"Erakutsi karpeta-zuhaitza front-endeko multimedia-hautatzailean (Divi Visual"
+" Builder eta antzekoak)"
+
+msgid "Move to folder…"
+msgstr "Mugitu karpetara…"
+
+msgid "Move to this folder"
+msgstr "Mugitu karpeta honetara"
+
+msgid "Move to…"
+msgstr "Mugitu hona…"
+
+msgid "Moved"
+msgstr "Mugituta"
+
+msgid "No folder matches."
+msgstr "Ez dago bat datorren karpetarik."
+
+msgid "Depth levels"
+msgstr "Sakontasun-mailak"
+
+msgid "There are no files to import."
+msgstr "Ez dago inportatzeko fitxategirik."
+
+msgid "There is nothing to undo."
+msgstr "Ez dago desegiteko ezer."
+
+msgid "The action could not be completed."
+msgstr "Ezin izan da ekintza osatu."
+
+msgid "No FileBird data was found in this database."
+msgstr "Ez da FileBird-en daturik aurkitu datu-base honetan."
+
+msgid "No FileBird data was found."
+msgstr "Ez da FileBird-en daturik aurkitu."
+
+msgid "%d files could not be uploaded:"
+msgstr "%d fitxategi ezin izan dira igo:"
+
+msgid "The import could not be completed."
+msgstr "Ezin izan da inportazioa osatu."
+
+msgid "A folder cannot be moved inside one of its own subfolders."
+msgstr "Karpeta bat ezin da bere azpikarpeta baten barruan mugitu."
+
+msgid ""
+"You do not have permission to create folders, so a structure cannot be "
+"imported."
+msgstr ""
+"Ez duzu karpetak sortzeko baimenik, beraz ezin da egitura bat inportatu."
+
+msgid "You do not have permission for this action."
+msgstr "Ez duzu ekintza honetarako baimenik."
+
+msgid "I can’t see the tree in the front-end builder"
+msgstr "Ez dut zuhaitza ikusten front-endeko eraikitzailean"
+
+msgid ""
+"No, it belongs to one only. To group them another way, use folder "
+"categories."
+msgstr ""
+"Ez, bakar batena da. Beste modu batera multzokatzeko, erabili karpeta-"
+"kategoriak."
+
+msgid ""
+"No. Folders are an organization layer; files stay where they were on the "
+"server."
+msgstr ""
+"Ez. Karpetak antolaketa-geruza bat dira; fitxategiak zerbitzarian zeuden "
+"lekuan geratzen dira."
+
+msgid "No. The files become “No folder” and the subfolders move up one level."
+msgstr ""
+"Ez. Fitxategiak «Karpetarik gabe» bihurtzen dira eta azpikarpetak maila bat "
+"igotzen dira."
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Category name"
+msgstr "Kategoriaren izena"
+
+msgid "What’s new"
+msgstr "Berritasunak"
+
+msgid "What’s new in recent versions"
+msgstr "Azken bertsioetako berritasunak"
+
+msgid "New folder"
+msgstr "Karpeta berria"
+
+msgid "New category"
+msgstr "Kategoria berria"
+
+msgid "New category…"
+msgstr "Kategoria berria…"
+
+msgid ""
+"New “Tools” tab: export and import the folder structure, delete empty "
+"folders and recalculate counters."
+msgstr ""
+"«Tresnak» fitxa berria: esportatu eta inportatu karpeta-egitura, ezabatu "
+"karpeta hutsak eta birkalkulatu kontagailuak."
+
+msgid "New “What’s new” tab with the change history of recent versions."
+msgstr "«Berritasunak» fitxa berria azken bertsioen aldaketen historiarekin."
+
+msgid "New subfolder"
+msgstr "Azpikarpeta berria"
+
+msgid "New"
+msgstr "Berria"
+
+msgid "Hide folders"
+msgstr "Ezkutatu karpetak"
+
+msgid "Skipped (file type not allowed or too large): %d"
+msgstr "Saltatuta (fitxategi mota onartu gabea edo handiegia): %d"
+
+msgid "Order updated"
+msgstr "Ordena eguneratu da"
+
+msgid "Folder order"
+msgstr "Karpeten ordena"
+
+msgid "Manual order"
+msgstr "Eskuzko ordena"
+
+msgid ""
+"Manual folder order: drag a folder onto the edge of another one, or use "
+"“Move up” and “Move down” in its menu."
+msgstr ""
+"Karpeten eskuzko ordena: arrastatu karpeta bat beste baten ertzera, edo "
+"erabili «Mugitu gora» eta «Mugitu behera» bere menuan."
+
+msgid ""
+"Progress panel during the import, with a summary of uploaded files, new "
+"folders, skipped and failed."
+msgstr ""
+"Aurrerapen-panela inportazioan zehar, igotako fitxategien, karpeta berrien, "
+"saltatuen eta huts egindakoen laburpenarekin."
+
+msgid "Unknown import step."
+msgstr "Inportazio-urrats ezezaguna."
+
+msgid "Unknown step."
+msgstr "Urrats ezezaguna."
+
+msgid "By date (year and month)"
+msgstr "Dataren arabera (urtea eta hilabetea)"
+
+msgid "By file type (Images, Videos, Audio, Documents)"
+msgstr "Fitxategi motaren arabera (Irudiak, Bideoak, Audioa, Dokumentuak)"
+
+msgid "By the user who uploads the file"
+msgstr "Fitxategia igotzen duen erabiltzailearen arabera"
+
+msgid "Frequently asked questions"
+msgstr "Ohiko galderak"
+
+msgid ""
+"Ready for the official WordPress.org plugin directory (edition without its "
+"own updater)."
+msgstr ""
+"WordPress.org-eko plugin-direktorio ofizialerako prest (eguneratzaile "
+"propiorik gabeko edizioa)."
+
+msgid ""
+"First release: folders and subfolders, color categories, drag and drop and a"
+" tree integrated into the media window of Divi, Elementor and Gutenberg."
+msgstr ""
+"Lehen bertsioa: karpetak eta azpikarpetak, kolore-kategoriak, arrastatu eta "
+"askatu eta Divi, Elementor eta Gutenbergen multimedia-leihoan txertatutako "
+"zuhaitza."
+
+msgid "Products"
+msgstr "Produktuak"
+
+msgid ""
+"Click the “+” button in the panel, name it and, if you want, choose a parent"
+" folder and a category."
+msgstr ""
+"Egin klik panelaren «+» botoian, jarri izena eta, nahi baduzu, aukeratu "
+"goragoko karpeta bat eta kategoria bat."
+
+msgid "Who can create, rename and delete folders"
+msgstr "Nork sor, berrizendatu eta ezaba ditzakeen karpetak"
+
+msgid "What you can do"
+msgstr "Zer egin dezakezun"
+
+msgid "Recalculate folder counters"
+msgstr "Birkalkulatu karpeten kontagailuak"
+
+msgid "Rename"
+msgstr "Aldatu izena"
+
+msgid ""
+"Folders with the same name and location are reused, without duplicating "
+"them. Files are uploaded again: WordPress does not detect duplicates, so "
+"avoid repeating the same folder."
+msgstr ""
+"Izen eta kokaleku bereko karpetak berrerabiltzen dira, bikoiztu gabe. "
+"Fitxategiak berriro igotzen dira: WordPress-ek ez ditu bikoiztuak "
+"detektatzen, beraz saihestu karpeta bera errepikatzea."
+
+msgid "Select several folders"
+msgstr "Hautatu hainbat karpeta"
+
+msgid "Multiple selection"
+msgstr "Hautaketa anitza"
+
+msgid ""
+"Multiple folder selection: Shift+click for a range, Ctrl/Cmd+click for "
+"individual folders, or the header checkbox mode. Delete all the selected "
+"ones at once (files are not deleted)."
+msgstr ""
+"Karpeten hautaketa anitza: Maius+klik tarte baterako, Ctrl/Cmd+klik karpeta "
+"bakanetarako, edo goiburuko laukitxo-modua. Ezabatu hautatu guztiak batera "
+"(fitxategiak ez dira ezabatzen)."
+
+msgid "No folder"
+msgstr "Karpetarik gabe"
+
+msgid "No category"
+msgstr "Kategoriarik gabe"
+
+msgid "No permission."
+msgstr "Baimenik ez."
+
+msgid ""
+"Overwrite files that are already in an Atelier de Medios folder (by default "
+"they are respected)."
+msgstr ""
+"Gainidatzi Atelier de Medios-eko karpeta batean dagoeneko dauden fitxategiak"
+" (lehenespenez errespetatzen dira)."
+
+msgid "Administrators only"
+msgstr "Administratzaileak soilik"
+
+msgid "Subfolders"
+msgstr "Azpikarpetak"
+
+msgid "Automatic upload"
+msgstr "Igoera automatikoa"
+
+msgid "Automatic upload to folders"
+msgstr "Karpetetara igoera automatikoa"
+
+msgid ""
+"Automatic upload to folders: by file type, date, user or, in WooCommerce, to"
+" each product’s folder."
+msgstr ""
+"Karpetetara igoera automatikoa: fitxategi motaren, dataren, erabiltzailearen"
+" arabera edo, WooCommerce-n, produktu bakoitzaren karpetara."
+
+msgid "Uploads to the active folder"
+msgstr "Igoerak karpeta aktibora"
+
+msgid "Uploading %1$d of %2$d"
+msgstr "Igotzen %1$d / %2$d"
+
+msgid "Move up"
+msgstr "Mugitu gora"
+
+msgid ""
+"Yes. Go to the “Import from FileBird” tab, analyze and import. The hierarchy"
+" and the location of each file are kept; FileBird is not modified."
+msgstr ""
+"Bai. Joan «Inportatu FileBird-etik» fitxara, aztertu eta inportatu. "
+"Hierarkia eta fitxategi bakoitzaren kokapena mantentzen dira; FileBird ez da"
+" aldatzen."
+
+msgid "All"
+msgstr "Guztiak"
+
+msgid ""
+"As many as you want, at any level. They are virtual: your files and their "
+"URLs never change."
+msgstr ""
+"Nahi adina, nahi duzun mailan. Birtualak dira: zure fitxategiak eta haien "
+"URLak ez dira inoiz aldatzen."
+
+msgid "There are no categories yet."
+msgstr "Oraindik ez dago kategoriarik."
+
+msgid "All files"
+msgstr "Fitxategi guztiak"
+
+msgid "Everyone who can upload files can move their files between folders."
+msgstr ""
+"Fitxategiak igo ditzakeen edonork bere fitxategiak karpeten artean mugi "
+"ditzake."
+
+msgid ""
+"Brings to Atelier de Medios the folders, subfolders and the location of each"
+" file you already have in FileBird. FileBird is not modified or deleted, and"
+" it works even if it is deactivated. If you repeat the import, folders are "
+"not duplicated."
+msgstr ""
+"Atelier de Medios-era ekartzen ditu FileBird-en dagoeneko dituzun karpetak, "
+"azpikarpetak eta fitxategi bakoitzaren kokapena. FileBird ez da aldatzen edo"
+" ezabatzen, eta desaktibatuta ere funtzionatzen du. Inportazioa errepikatzen"
+" baduzu, karpetak ez dira bikoizten."
+
+msgid ""
+"Your media library, organized your way: folders, categories and drag and "
+"drop, also inside Divi, Elementor and Gutenberg."
+msgstr ""
+"Zure multimedia-liburutegia, zure erara antolatuta: karpetak, kategoriak eta"
+" arrastatu eta askatu, baita Divi, Elementor eta Gutenbergen barruan ere."
+
+msgid ""
+"A folder is empty when neither it nor its subfolders contain files. No file "
+"is deleted."
+msgstr ""
+"Karpeta bat hutsik dago bera ez eta bere azpikarpetek ere fitxategirik ez "
+"dutenean. Ez da fitxategirik ezabatzen."
+
+msgid "A folder cannot be inside itself."
+msgstr "Karpeta bat ezin da bere buruaren barruan egon."
+
+msgid ""
+"Go to Media → Library (grid or list). The “Folders” panel appears on the "
+"left."
+msgstr ""
+"Joan Multimedia → Liburutegia atalera (sareta edo zerrenda). «Karpetak» "
+"panela ezkerrean agertzen da."
+
+msgid "View the library"
+msgstr "Ikusi liburutegia"
+
+msgid "Installed version"
+msgstr "Instalatutako bertsioa"
+
+msgid "List view"
+msgstr "Zerrenda-ikuspegia"
+
+msgid "Videos"
+msgstr "Bideoak"
+
+msgid "A folder with that name already exists in this location."
+msgstr "Dagoeneko badago izen hori duen karpeta bat kokaleku honetan."
+
+msgid "A category with that name already exists."
+msgstr "Dagoeneko badago izen hori duen kategoria bat."
+
+msgid "files assigned"
+msgstr "fitxategi esleituta"
+
+msgid "organized files found in FileBird."
+msgstr "antolatutako fitxategi aurkitu dira FileBird-en."
+
+msgid "folders with errors"
+msgstr "karpeta errorearekin"
+
+msgid "folders created"
+msgstr "karpeta sortuta"
+
+msgid "folders and"
+msgstr "karpeta eta"
+
+msgid "respected"
+msgstr "errespetatuta"
+
+msgid "reused"
+msgstr "berrerabilita"
+
+msgid "Do the URLs of my images change?"
+msgstr "Aldatzen al dira nire irudien URLak?"
+
+msgid ""
+"Delete %d folders? Files are NOT deleted: they will become “No folder”. "
+"Subfolders that are not selected will move up one level."
+msgstr ""
+"%d karpeta ezabatu? Fitxategiak EZ dira ezabatzen: «Karpetarik gabe» "
+"bihurtuko dira. Hautatu gabeko azpikarpetak maila bat igoko dira."
+
+msgid ""
+"Delete this category? Folders using it will be left without a category."
+msgstr ""
+"Kategoria hau ezabatu? Erabiltzen duten karpetak kategoriarik gabe geratuko "
+"dira."
+
+msgid ""
+"Delete the folder “%s”? Files are NOT deleted: they will become “No folder”."
+" Subfolders will move up one level."
+msgstr ""
+"«%s» karpeta ezabatu? Fitxategiak EZ dira ezabatzen: «Karpetarik gabe» "
+"bihurtuko dira. Azpikarpetak maila bat igoko dira."
+
+msgid ""
+"Delete the category “%s”? Folders using it will be left without a category."
+msgstr ""
+"«%s» kategoria ezabatu? Erabiltzen duten karpetak kategoriarik gabe geratuko"
+" dira."
+
+msgid ""
+"Delete all empty folders? Folders with files, or with subfolders that have "
+"them, are not touched."
+msgstr ""
+"Karpeta hutsak guztiak ezabatu? Fitxategiak dituzten karpetei, edo "
+"fitxategiak dituzten azpikarpetak dituztenei, ez zaie ezer egiten."
+
+msgid "Can I bring my folders from FileBird?"
+msgstr "FileBird-eko nire karpetak ekar ditzaket?"
+
+msgid "Who can create or delete folders?"
+msgstr "Nork sor edo ezaba ditzake karpetak?"
+
+msgid "What happens if I drag a folder that already exists?"
+msgstr ""
+"Zer gertatzen da dagoeneko existitzen den karpeta bat arrastatzen badut?"
+
+msgid "If I delete a folder, do I lose images?"
+msgstr "Karpeta bat ezabatzen badut, irudiak galtzen ditut?"
+
+msgid "Can a file be in two folders?"
+msgstr "Fitxategi bat bi karpetatan egon daiteke?"
+
+msgid "Use them in your builders"
+msgstr "Erabili itzazu zure eraikitzaileetan"
+
+msgid ""
+"Use it if the number of files shown by a folder does not match its contents."
+msgstr ""
+"Erabili karpeta batek erakusten duen fitxategi kopurua bere edukiarekin bat "
+"ez badator."
+
+msgid "Checking… %1$d of %2$d"
+msgstr "Egiaztatzen… %1$d / %2$d"
+
+msgid "Files whose file is missing on the server: %d"
+msgstr "Zerbitzarian fitxategia falta duten fitxategiak: %d"
+
+msgid "No missing files were found."
+msgstr "Ez da falta den fitxategirik aurkitu."
+
+msgid "Edit"
+msgstr "Editatu"
+
+msgid "Missing files"
+msgstr "Falta diren fitxategiak"
+
+msgid "Look for missing files"
+msgstr "Bilatu falta diren fitxategiak"
+
+msgid ""
+"Finds library entries whose file no longer exists on the server. Files "
+"stored outside the server by an offload plugin may be listed too. Nothing is"
+" deleted."
+msgstr ""
+"Zerbitzarian fitxategia jada existitzen ez duten liburutegi-sarrerak "
+"aurkitzen ditu. Offload plugin batek zerbitzaritik kanpo gordetako "
+"fitxategiak ere agertu daitezke. Ez da ezer ezabatzen."
+
+msgid "Folder color…"
+msgstr "Karpetaren kolorea…"
+
+msgid "Use the category color"
+msgstr "Erabili kategoriaren kolorea"
+
+msgid "Pin to top"
+msgstr "Finkatu goian"
+
+msgid "Unpin"
+msgstr "Desfinkatu"
+
+msgid "Favorites"
+msgstr "Gogokoak"
+
+msgid "%d folders moved"
+msgstr "%d karpeta mugitu dira"
+
+msgid "Pause"
+msgstr "Pausatu"
+
+msgid "Resume"
+msgstr "Jarraitu"
+
+msgid "Cancel import"
+msgstr "Utzi inportazioa"
+
+msgid "Retry failed"
+msgstr "Saiatu berriro huts egindakoak"
+
+msgid "Import cancelled"
+msgstr "Inportazioa bertan behera utzi da"
+
+msgid "Paused"
+msgstr "Pausatuta"
+
+msgid "Already in the folder (skipped): %d"
+msgstr "Dagoeneko karpetan daude (saltatuta): %d"
+
+msgid "Also allow these roles"
+msgstr "Baimendu rol hauek ere"
+
+msgid ""
+"These roles can also create, rename and delete folders, whatever you chose "
+"above. They must be able to upload files."
+msgstr ""
+"Rol hauek ere sor, berrizendatu eta ezaba ditzakete karpetak, goian "
+"aukeratutakoa edozein dela ere. Fitxategiak igo ahal izan behar dituzte."
+
+msgid ""
+"The interface is now in English by default with the Spanish translation "
+"included; the plugin follows the WordPress language."
+msgstr ""
+"Interfazea orain ingelesez dago lehenespenez, gaztelaniazko itzulpena barne;"
+" pluginak WordPress-en hizkuntza jarraitzen du."
+
+msgid ""
+"Accessibility: the tree uses WAI-ARIA roles, can be navigated with the arrow"
+" keys and its menus work from the keyboard."
+msgstr ""
+"Erabilgarritasuna: zuhaitzak WAI-ARIA rolak erabiltzen ditu, teklatuko "
+"geziekin nabigatu daiteke eta bere menuek teklatuarekin funtzionatzen dute."
+
+msgid "Move several selected folders at once with “Move to…”."
+msgstr "Mugitu hautatutako hainbat karpeta batera «Mugitu hona…» erabiliz."
+
+msgid ""
+"Own color for each folder, and a “Favorites” block at the top of the tree."
+msgstr ""
+"Karpeta bakoitzaren kolore propioa eta «Gogokoak» bloke bat zuhaitzaren "
+"goialdean."
+
+msgid ""
+"Permissions by role: choose which roles can create, rename and delete "
+"folders."
+msgstr ""
+"Rolen araberako baimenak: aukeratu zein rolek sor, berrizendatu eta ezaba "
+"ditzaketen karpetak."
+
+msgid "Tools: look for library entries whose file is missing on the server."
+msgstr ""
+"Tresnak: bilatu zerbitzarian fitxategia falta duten liburutegi-sarrerak."
+
+msgid ""
+"Importing from your computer can be paused, cancelled and retried, skips "
+"files that already exist in the folder, and the list view refreshes without "
+"reloading the page."
+msgstr ""
+"Ordenagailutik inportatzea pausa, bertan behera utzi eta berriro saia "
+"daiteke, karpetan dagoeneko dauden fitxategiak saltatzen ditu eta zerrenda-"
+"ikuspegia orria berkargatu gabe eguneratzen da."

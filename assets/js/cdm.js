@@ -205,14 +205,16 @@
 		var d = $.Deferred();
 		var $host = $(opts.container && opts.container.length ? opts.container : document.body);
 		var $ov = $('<div class="cdm-overlay">').css('z-index', Z).appendTo($host);
-		var $f = $('<form class="cdm-dialog" role="dialog" aria-modal="true">').appendTo($ov);
-		$('<h3>').text(opts.title).appendTo($f);
+		var prevFocus = document.activeElement;
+		var dlgId = 'cdm-dlg-' + Date.now();
+		var $f = $('<form class="cdm-dialog" role="dialog" aria-modal="true">').attr('aria-labelledby', dlgId).appendTo($ov);
+		$('<h3>').attr('id', dlgId).text(opts.title).appendTo($f);
 		if (opts.message) { $('<p class="cdm-dlg-msg">').text(opts.message).appendTo($f); }
 		(opts.fields || []).forEach(function (fd) {
 			var $row = $('<label class="cdm-field">').append($('<span>').text(fd.label));
 			var $in;
 			if (fd.type === 'checkbox') {
-				$row.addClass('cdm-field-chk').empty().append($('<input type="checkbox" value="1">').attr('name', fd.name), $('<span>').text(fd.label));
+				$row.addClass('cdm-field-chk').empty().append($('<input type="checkbox" value="1">').attr('name', fd.name).prop('checked', !!fd.value), $('<span>').text(fd.label));
 				$row.appendTo($f);
 				return;
 			}
@@ -233,9 +235,17 @@
 		$('<button type="button" class="button cdm-cancel">').text(T.cancel).appendTo($btns);
 		$('<button type="submit" class="button button-primary">').toggleClass('cdm-danger', !!opts.danger).text(opts.ok || T.save).appendTo($btns);
 
-		function close() { $ov.remove(); $(document).off('keydown.cdmdlg'); }
+		function close() { $ov.remove(); $(document).off('keydown.cdmdlg'); if (prevFocus && document.body.contains(prevFocus) && prevFocus.focus) { prevFocus.focus(); } }
 		function stop(e) {
 			if (e.type === 'keydown' && e.which === 27) { e.preventDefault(); close(); d.reject(); }
+			if (e.type === 'keydown' && e.which === 9) {
+				var $t = $f.find('input, select, button, textarea').filter(':visible:not(:disabled)');
+				if ($t.length) {
+					var first = $t[0], last = $t[$t.length - 1];
+					if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+					else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+				}
+			}
 			e.stopPropagation();
 		}
 		$f.on('click keydown keyup', stop);
@@ -257,6 +267,7 @@
 		});
 		setTimeout(function () {
 			var $first = $f.find('input[type=text], select').first();
+			if (!$first.length) { $first = $f.find(opts.danger ? '.cdm-cancel' : 'button[type=submit]').first(); }
 			$first.trigger('focus');
 			if ($first.is('input')) { $first[0].select(); }
 		}, 20);
@@ -267,23 +278,38 @@
 
 	function showMenu(x, y, items, $host) {
 		closeMenu();
+		var opener = document.activeElement;
 		var $m = $('<ul class="cdm-menu" role="menu">').css('z-index', Z);
 		items.forEach(function (it) {
-			if (it === '-') { $('<li class="cdm-menu-sep">').appendTo($m); return; }
-			$('<li role="menuitem" tabindex="0">').toggleClass('is-danger', !!it.danger).text(it.label).on('click keydown', function (e) {
-				if (e.type === 'keydown' && e.which !== 13) { return; }
+			if (it === '-') { $('<li class="cdm-menu-sep" role="separator">').appendTo($m); return; }
+			$('<li role="menuitem" tabindex="-1">').toggleClass('is-danger', !!it.danger).text(it.label).on('click keydown', function (e) {
+				if (e.type === 'keydown') {
+					var $all = $m.children('[role=menuitem]'), i = $all.index(this);
+					if (e.which === 40 || e.which === 38 || e.which === 36 || e.which === 35) {
+						e.preventDefault(); e.stopPropagation();
+						var n = e.which === 36 ? 0 : (e.which === 35 ? $all.length - 1 : (i + (e.which === 40 ? 1 : -1) + $all.length) % $all.length);
+						$all.eq(n).trigger('focus');
+						return;
+					}
+					if (e.which === 9) { e.preventDefault(); closeMenu(); if (opener && opener.focus) { opener.focus(); } return; }
+					if (e.which !== 13 && e.which !== 32) { return; }
+					e.preventDefault(); e.stopPropagation();
+				}
 				closeMenu();
+				if (opener && opener.focus) { opener.focus(); }
 				it.fn();
 			}).appendTo($m);
 		});
 		$m.appendTo($host && $host.length ? $host : document.body);
 		var w = $m.outerWidth(), h = $m.outerHeight();
 		$m.css({ left: Math.max(4, Math.min(x, $(window).width() - w - 6)), top: Math.max(4, Math.min(y, $(window).height() - h - 6)) });
+		$m.children('[role=menuitem]').first().trigger('focus');
 		setTimeout(function () {
 			$(document).on('mousedown.cdmmenu keydown.cdmmenu', function (e) {
 				if (e.type === 'keydown' && e.which !== 27) { return; }
 				if (e.type === 'mousedown' && $(e.target).closest('.cdm-menu').length) { return; }
 				closeMenu();
+				if (e.type === 'keydown' && opener && opener.focus) { opener.focus(); }
 			});
 			$(window).one('scroll.cdmmenu resize.cdmmenu', closeMenu);
 		}, 0);
@@ -370,6 +396,7 @@
 		this.$search = $('<input type="search" class="cdm-search" autocomplete="off">').attr('placeholder', T.search).appendTo($('<div class="cdm-searchwrap">').appendTo(this.$el));
 		this.$chips = $('<div class="cdm-chips" role="group" aria-label="' + T.filterCat + '">').appendTo(this.$el);
 		this.$tree = $('<div class="cdm-tree">').appendTo(this.$el);
+		this.$live = $('<div class="cdm-sr" role="status" aria-live="polite">').appendTo(this.$el);
 		this.$bar = $('<div class="cdm-selbar" role="toolbar">').hide().appendTo(this.$el);
 		this.$hint = $('<div class="cdm-hint">').appendTo(this.$el);
 
@@ -419,6 +446,7 @@
 			self.render();
 		});
 		this.$el.on('click', '.cdm-sel-del', function () { self.askDeleteMany(); });
+		this.$el.on('click', '.cdm-sel-move', function () { self.askMoveMany(); });
 		this.$el.on('click', '.cdm-sel-all', function () {
 			self.visibleIds().forEach(function (id) { self.sel[id] = true; });
 			self.render();
@@ -430,6 +458,29 @@
 			if (e.which === 46 && C.canManage && self.selCount()) { e.preventDefault(); self.askDeleteMany(); return; }
 			if (e.which === 13 || e.which === 32) { e.preventDefault(); self.select(/^\d+$/.test(raw) ? parseInt(raw, 10) : raw); }
 			if (e.which === 113 && C.canManage && /^\d+$/.test(raw)) { e.preventDefault(); self.askRename(parseInt(raw, 10)); }
+			// Navegación con teclado (patrón WAI-ARIA «tree view»).
+			var isF = /^\d+$/.test(raw), fid = isF ? parseInt(raw, 10) : 0;
+			var $rows = self.visibleRows(), i = $rows.index(this), go = function (n) {
+				if (n >= 0 && n < $rows.length) { e.preventDefault(); $rows.attr('tabindex', '-1'); $rows.eq(n).attr('tabindex', '0').trigger('focus'); }
+			};
+			if (e.altKey && (e.which === 38 || e.which === 40) && C.canManage && isF && C.sort === 'manual') { e.preventDefault(); self.moveStep(fid, e.which === 38 ? -1 : 1); return; }
+			if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey && e.which !== 121) { return; }
+			if (e.which === 40) { go(i + 1); }
+			else if (e.which === 38) { go(i - 1); }
+			else if (e.which === 36) { go(0); }
+			else if (e.which === 35) { go($rows.length - 1); }
+			else if (e.which === 39 && isF) {
+				var has = childrenOf(fid).length;
+				if (has && !self.open[fid]) { e.preventDefault(); self.open[fid] = true; self.saveOpen(); self.render(); self.rovingFocus(fid); }
+				else if (has) { go(i + 1); }
+			} else if (e.which === 37) {
+				if (isF && self.open[fid] && childrenOf(fid).length) { e.preventDefault(); self.open[fid] = false; self.saveOpen(); self.render(); self.rovingFocus(fid); }
+				else if (isF) { var pf = byId(fid); if (pf && pf.parent) { e.preventDefault(); self.rovingFocus(pf.parent); } }
+			} else if ((e.which === 93 || (e.which === 121 && e.shiftKey)) && C.canManage && isF) {
+				e.preventDefault();
+				var off = $(this).offset();
+				self.menu(fid, off.left - $(window).scrollLeft() + 40, off.top - $(window).scrollTop() + 24);
+			}
 		});
 		this.$tree.on('click', '.cdm-more', function (e) {
 			e.stopPropagation();
@@ -542,6 +593,8 @@
 		this.current = id;
 		C.active = id;
 		this.render();
+		var cur = this.$tree.find('.cdm-node.is-active > .cdm-row').attr('aria-label');
+		if (cur) { this.$live.text(''); this.$live.text(cur); }
 		if (!silent && this.opts.onSelect) { this.opts.onSelect(id); }
 	};
 
@@ -553,6 +606,8 @@
 			{ label: T.newSub, fn: function () { self.askNew(id); } },
 			{ label: T.rename, fn: function () { self.askRename(id); } },
 			{ label: T.setCat, fn: function () { self.askCat(id); } },
+			{ label: T.folderColor, fn: function () { self.askColor(id); } },
+			{ label: (byId(id) && byId(id).fav) ? T.unpin : T.pin, fn: function () { self.toggleFav(id); } },
 			{ label: T.moveTo, fn: function () { self.askMove(id); } },
 			{ label: T.moveUp, fn: function () { self.moveStep(id, -1); } },
 			{ label: T.moveDown, fn: function () { self.moveStep(id, 1); } },
@@ -625,6 +680,23 @@
 			});
 	};
 
+	Sidebar.prototype.askColor = function (id) {
+		var f = byId(id);
+		if (!f) { return; }
+		dialog({ container: this.container(), title: T.folderColor, fields: [{ name: 'color', label: T.color, type: 'color', value: f.color || '#2563eb' }, { name: 'inherit', label: T.colorInherit, type: 'checkbox', value: !f.color }] })
+			.done(function (v) {
+				api('set_color', { id: id, color: v.inherit ? '' : v.color }).fail(function (m) { toast(m, true); });
+			});
+		// Al elegir un color se desmarca «usar el de la categoría».
+		$('.cdm-dialog input[type=color]').on('input change', function () { $('.cdm-dialog input[name=inherit]').prop('checked', false); });
+	};
+
+	Sidebar.prototype.toggleFav = function (id) {
+		var f = byId(id);
+		if (!f) { return; }
+		api('set_fav', { id: id, fav: f.fav ? 0 : 1 }).fail(function (m) { toast(m, true); });
+	};
+
 	Sidebar.prototype.askMove = function (id) {
 		var f = byId(id), self = this;
 		if (!f) { return; }
@@ -678,6 +750,26 @@
 		this.anchor = null;
 		if (!keepMode) { this.selecting = false; }
 		this.render();
+	};
+
+	Sidebar.prototype.askMoveMany = function () {
+		var ids = this.selIds(), self = this;
+		if (!ids.length) { return; }
+		if (ids.length === 1) { this.askMove(ids[0]); return; }
+		var ex = [];
+		ids.forEach(function (id) { ex.push(id); descendants(id).forEach(function (d) { ex.push(d); }); });
+		var opts = folderOptions().filter(function (o) { return !o.v || ex.indexOf(o.v) < 0; });
+		dialog({ container: this.container(), title: T.moveTo, fields: [{ name: 'parent', label: T.parent, type: 'select', value: 0, options: opts }] })
+			.done(function (v) {
+				var parent = parseInt(v.parent, 10) || 0;
+				api('move_many', { ids: ids, parent: parent })
+					.done(function (r) {
+						if (parent) { self.open[parent] = true; self.saveOpen(); }
+						self.sel = {}; self.anchor = null; self.selecting = false; self.render();
+						undoable(fmt(T.movedFolders, r.moved), r);
+					})
+					.fail(function (m) { toast(m, true); });
+			});
 	};
 
 	Sidebar.prototype.askDeleteMany = function () {
@@ -741,9 +833,9 @@
 	};
 
 	Sidebar.prototype.node = function (id, label, count, icon, color) {
-		var $li = $('<li class="cdm-node" role="treeitem">').attr('data-id', id).toggleClass('is-active', this.current === id);
-		var $row = $('<div class="cdm-row" tabindex="0">').css('padding-left', 8).appendTo($li);
-		$('<span class="cdm-toggle cdm-toggle--empty">').appendTo($row);
+		var $li = $('<li class="cdm-node" role="none">').attr('data-id', id).toggleClass('is-active', this.current === id);
+		var $row = $('<div class="cdm-row" role="treeitem" tabindex="-1" aria-level="1">').attr({ 'aria-selected': this.current === id ? 'true' : 'false', 'aria-label': label + ', ' + count }).css('padding-left', 8).appendTo($li);
+		$('<span class="cdm-toggle cdm-toggle--empty" aria-hidden="true">').appendTo($row);
 		$('<span class="cdm-ico">').html(icon).css('color', color || '').appendTo($row);
 		$('<span class="cdm-name">').text(label).attr('title', label).appendTo($row);
 		$('<span class="cdm-count">').text(count).appendTo($row);
@@ -755,26 +847,28 @@
 		var kids = childrenOf(f.id).filter(function (k) { return !show || show[k.id]; });
 		var isOpen = !!kids.length && (filtering || !!this.open[f.id]);
 		var cat = f.cat ? catById(f.cat) : null;
-		var $li = $('<li class="cdm-node" role="treeitem">').attr('data-id', f.id)
+		var $li = $('<li class="cdm-node" role="none">').attr('data-id', f.id)
 			.toggleClass('is-active', this.current === f.id)
 			.toggleClass('has-children', !!kids.length)
 			.toggleClass('is-open', isOpen)
 			.toggleClass('is-dim', filtering && !match[f.id]);
-		var $row = $('<div class="cdm-row" tabindex="0">').css('padding-left', 8 + depth * 14).toggleClass('is-sel', !!this.sel[f.id]).appendTo($li);
+		var $row = $('<div class="cdm-row" role="treeitem" tabindex="-1">').attr({ 'aria-level': depth + 1, 'aria-selected': this.current === f.id ? 'true' : 'false', 'aria-label': f.name + (cat ? ' (' + cat.name + ')' : '') + ', ' + f.count })
+			.css('padding-left', 8 + depth * 14).toggleClass('is-sel', !!this.sel[f.id]).appendTo($li);
+		if (kids.length) { $row.attr('aria-expanded', isOpen ? 'true' : 'false'); }
 		if (C.canManage) { $row.attr('draggable', 'true'); }
 		if (C.canManage && this.selecting) {
 			$('<input type="checkbox" class="cdm-chk" tabindex="-1">').attr('aria-label', f.name).prop('checked', !!this.sel[f.id]).appendTo($row);
 		}
 		if (kids.length) {
-			$('<button type="button" class="cdm-toggle" tabindex="-1" aria-label="">').html('<svg viewBox="0 0 20 20" width="14" height="14"><path fill="currentColor" d="M7 4.5l6 5.5-6 5.5z"/></svg>').appendTo($row);
+			$('<button type="button" class="cdm-toggle" tabindex="-1" aria-hidden="true">').html('<svg viewBox="0 0 20 20" width="14" height="14"><path fill="currentColor" d="M7 4.5l6 5.5-6 5.5z"/></svg>').appendTo($row);
 		} else {
-			$('<span class="cdm-toggle cdm-toggle--empty">').appendTo($row);
+			$('<span class="cdm-toggle cdm-toggle--empty" aria-hidden="true">').appendTo($row);
 		}
-		$('<span class="cdm-ico">').html(ICONS.folder).css('color', cat ? cat.color : '').toggleClass('has-cat', !!cat).appendTo($row);
+		$('<span class="cdm-ico">').html(ICONS.folder).css('color', f.color || (cat ? cat.color : '')).toggleClass('has-cat', !!(cat || f.color)).appendTo($row);
 		$('<span class="cdm-name">').text(f.name).attr('title', f.name + (cat ? ' · ' + cat.name : '')).appendTo($row);
 		$('<span class="cdm-count">').text(f.count).appendTo($row);
 		if (C.canManage) {
-			$('<button type="button" class="cdm-more" tabindex="-1" aria-label="⋯">').text('⋯').appendTo($row);
+			$('<button type="button" class="cdm-more" tabindex="-1" aria-hidden="true">').text('⋯').appendTo($row);
 		}
 		if (isOpen) {
 			var $ul = $('<ul class="cdm-sub" role="group">').appendTo($li);
@@ -783,9 +877,25 @@
 		return $li;
 	};
 
+	/** Un solo punto de tabulación en el árbol (patrón «roving tabindex»); opcionalmente devuelve el foco a un nodo. */
+	Sidebar.prototype.rovingFocus = function (focusId) {
+		var $rows = this.$tree.find('.cdm-row');
+		var $t = null;
+		if (focusId !== null && focusId !== undefined) { $t = this.$tree.find('.cdm-node[data-id="' + focusId + '"]').first().children('.cdm-row'); }
+		if (!$t || !$t.length) { $t = this.$tree.find('.cdm-node.is-active').first().children('.cdm-row'); }
+		if (!$t.length) { $t = $rows.first(); }
+		$rows.attr('tabindex', '-1');
+		$t.attr('tabindex', '0');
+		if (focusId !== null && focusId !== undefined && $t.length) { $t[0].focus({ preventScroll: true }); }
+	};
+
+	/** Filas visibles del árbol, en orden. */
+	Sidebar.prototype.visibleRows = function () { return this.$tree.find('.cdm-row'); };
+
 	Sidebar.prototype.render = function () {
 		var self = this;
 		var scroll = this.$tree.scrollTop();
+		var focused = this.$tree[0].contains(document.activeElement) ? $(document.activeElement).closest('.cdm-node').attr('data-id') : null;
 		Object.keys(this.sel).forEach(function (k) { if (!byId(parseInt(k, 10))) { delete self.sel[k]; } });
 		this.renderChips();
 		this.$tree.empty();
@@ -804,10 +914,19 @@
 			});
 		}
 
-		var $ul = $('<ul class="cdm-list" role="tree">').appendTo(this.$tree);
+		var $ul = $('<ul class="cdm-list" role="tree">').attr('aria-label', T.folders).appendTo(this.$tree);
 		if (!filtering) {
 			$ul.append(this.node('all', T.all, C.counts.all, ICONS.all));
 			$ul.append(this.node('none', T.none, C.counts.none, ICONS.none));
+			var favs = C.folders.filter(function (f) { return f.fav; });
+			if (favs.length) {
+				$('<li class="cdm-fav-sep" role="none" aria-hidden="true">').text(T.favorites).appendTo($ul);
+				favs.forEach(function (f) {
+					var fc = f.color || (f.cat && catById(f.cat) ? catById(f.cat).color : '');
+					$ul.append(self.node(f.id, f.name, f.count, ICONS.folder, fc).addClass('is-fav'));
+				});
+				$('<li class="cdm-fav-sep cdm-fav-end" role="none" aria-hidden="true">').appendTo($ul);
+			}
 		}
 		var roots = childrenOf(0).filter(function (f) { return !show || show[f.id]; });
 		roots.forEach(function (f) { $ul.append(self.folderNode(f, 0, filtering, match, show)); });
@@ -817,6 +936,7 @@
 			$('<p class="cdm-empty">').text(T.empty).appendTo(this.$tree);
 		}
 		this.$tree.scrollTop(scroll);
+		this.rovingFocus(focused);
 
 		var n = this.selCount();
 		this.$el.find('.cdm-selmode').toggleClass('is-on', this.selecting || n > 0).attr('aria-pressed', this.selecting ? 'true' : 'false');
@@ -826,6 +946,7 @@
 				.append($('<span class="cdm-sel-n">').text(fmt(T.selCount, n)))
 				.append($('<button type="button" class="cdm-sel-all">').text(T.selAll))
 				.append($('<button type="button" class="cdm-sel-clear">').text(T.selClear))
+				.append(C.canManage ? $('<button type="button" class="cdm-sel-move">').text(T.moveTo) : null)
 				.append($('<button type="button" class="cdm-sel-del">').text(T.delete))
 				.show();
 		} else {
@@ -965,6 +1086,7 @@
 	/* ------------------------------------------------------------ importar carpetas del equipo (arrastrar y soltar) */
 
 	var importing = false;
+	var impCtl = { paused: false, cancelled: false, resume: null, cancelNow: null };
 
 	function uploadSettings() {
 		var s = window._wpPluploadSettings;
@@ -1026,9 +1148,16 @@
 		if ($p.length) { return $p; }
 		$p = $('<div class="cdm-imp" role="status">').css('z-index', Z)
 			.append('<div class="cdm-imp-head"><strong></strong><button type="button" class="cdm-ibtn cdm-imp-x" aria-label="' + $('<i>').text(T.impClose || '').html() + '">×</button></div>')
-			.append('<div class="cdm-imp-bar"><span></span></div><div class="cdm-imp-txt"></div><ul class="cdm-imp-list"></ul>')
+			.append('<div class="cdm-imp-bar"><span></span></div><div class="cdm-imp-txt"></div><ul class="cdm-imp-list"></ul><div class="cdm-imp-ctl"></div>')
 			.appendTo(document.body);
 		$p.on('click', '.cdm-imp-x', function () { if (!importing) { $p.remove(); } });
+		$p.on('click', '.cdm-imp-pause', function () {
+			impCtl.paused = !impCtl.paused;
+			$(this).text(impCtl.paused ? T.impResume : T.impPause);
+			if (impCtl.paused) { $p.find('.cdm-imp-head strong').append(' · ' + T.impPaused); } else if (impCtl.resume) { impCtl.resume(); }
+		});
+		$p.on('click', '.cdm-imp-cancel', function () { impCtl.cancelled = true; impCtl.paused = false; if (impCtl.cancelNow) { impCtl.cancelNow(); } });
+		$p.on('click', '.cdm-imp-retry', function () { if (impCtl.retry) { impCtl.retry(); } });
 		return $p;
 	}
 
@@ -1084,39 +1213,98 @@
 			var treeDone = dirs.length ? api('import_tree', { parent: parentId, paths: dirs }) : $.Deferred().resolve({ map: {}, created: 0 }).promise();
 			treeDone.fail(function (m) { finish(m, true); }).done(function (r) {
 				var map = r.map || {}, created = r.created || 0;
-				var total = files.length, done = 0, ok = 0, failed = [], idx = 0, running = 0, LIMIT = 3;
+				var dest = function (it) { return it.dir ? (map[it.dir] || parentId) : parentId; };
+				$p.find('.cdm-imp-ctl').empty();
 
-				function paint() {
-					$p.find('.cdm-imp-head strong').text(fmt2(T.impUploading, done, total));
-					$p.find('.cdm-imp-bar span').css('width', (total ? Math.round(done / total * 100) : 100) + '%');
-				}
-				function end() {
-					var txt = fmt2(T.impSummary, ok, created);
-					if (skipped) { txt += ' · ' + fmt(T.impSkipped, skipped); }
-					finish(txt, false);
-					$p.find('.cdm-imp-bar span').css('width', '100%');
-					if (failed.length) {
-						$p.find('.cdm-imp-list').before($('<div class="cdm-imp-txt">').text(fmt(T.impFailed, failed.length)));
-						failed.slice(0, 15).forEach(function (f) { $('<li>').text(f).appendTo($p.find('.cdm-imp-list')); });
+				// Duplicados: se omiten los archivos cuyo nombre ya existe en la carpeta de destino.
+				var items = files.map(function (it) { return [dest(it), it.file.name]; });
+				var dupDone = files.length ? api('dup_check', { items: JSON.stringify(items) }) : $.Deferred().resolve({ dups: [] }).promise();
+				dupDone.always(function (dr) {
+					var dupIdx = (dr && dr.dups) || [], dupN = 0;
+					files = files.filter(function (it, i) { if (dupIdx.indexOf(i) > -1) { dupN++; return false; } return true; });
+					run(files, dupN);
+				});
+
+				function run(queue, dupN) {
+					var total = queue.length, done = 0, okAll = 0, failed = [], idx = 0, running = 0, LIMIT = 3;
+					var $ctl = $p.find('.cdm-imp-ctl').empty();
+
+					function paint() {
+						$p.find('.cdm-imp-head strong').text(fmt2(T.impUploading, done, total));
+						$p.find('.cdm-imp-bar span').css('width', (total ? Math.round(done / total * 100) : 100) + '%');
 					}
-					api('tree');
-					sidebars.forEach(function (s) { if (s.opts.onImported) { s.opts.onImported(); } });
-				}
-				function pump() {
-					while (running < LIMIT && idx < total) {
-						(function (it) {
-							running++;
-							var fid = it.dir ? (map[it.dir] || parentId) : parentId;
-							uploadOne(it, fid, up)
-								.done(function () { ok++; })
-								.fail(function (m) { failed.push(it.file.name + ' — ' + m); })
-								.always(function () { running--; done++; paint(); if (done >= total) { end(); } else { pump(); } });
-						})(files[idx++]);
+					function summary() {
+						var txt = fmt2(T.impSummary, okAll, created);
+						if (skipped) { txt += ' · ' + fmt(T.impSkipped, skipped); }
+						if (dupN) { txt += ' · ' + fmt(T.impDup, dupN); }
+						return txt;
 					}
+					function closeOut(msg) {
+						finish(msg, false);
+						impCtl.resume = null; impCtl.cancelNow = null; impCtl.retry = null;
+						$ctl.empty();
+						$p.find('.cdm-imp-bar span').css('width', '100%');
+						$p.find('.cdm-imp-fail').remove();
+						$p.find('.cdm-imp-list').empty();
+						if (failed.length) {
+							$p.find('.cdm-imp-list').before($('<div class="cdm-imp-txt cdm-imp-fail">').text(fmt(T.impFailed, failed.length)));
+							failed.slice(0, 15).forEach(function (f) { $('<li>').text(f.name + ' — ' + f.msg).appendTo($p.find('.cdm-imp-list')); });
+							$('<button type="button" class="button cdm-imp-retry">').text(T.impRetry).appendTo($ctl);
+							impCtl.retry = function () {
+								queue = failed.map(function (f) { return f.item; });
+								total = queue.length; done = 0; failed = []; idx = 0; running = 0;
+								importing = true;
+								$p.find('.cdm-imp-fail').remove(); $p.find('.cdm-imp-list').empty();
+								controls(); paint(); pump();
+							};
+						}
+						api('tree');
+						sidebars.forEach(function (s) { if (s.opts.onImported) { s.opts.onImported(); } });
+					}
+					function end() { closeOut(summary()); }
+					function cancelled() { closeOut(T.impCancelled + ' · ' + summary()); }
+					function controls() {
+						impCtl.paused = false; impCtl.cancelled = false;
+						$ctl.empty()
+							.append($('<button type="button" class="button cdm-imp-pause">').text(T.impPause))
+							.append($('<button type="button" class="button cdm-imp-cancel">').text(T.impCancel));
+						impCtl.resume = pump;
+						impCtl.cancelNow = function () { if (!running) { cancelled(); } };
+					}
+					function pump() {
+						if (impCtl.cancelled) { if (!running) { cancelled(); } return; }
+						if (impCtl.paused) { return; }
+						while (running < LIMIT && idx < total) {
+							(function (it) {
+								running++;
+								uploadOne(it, dest(it), up)
+									.done(function () { okAll++; })
+									.fail(function (m) { failed.push({ item: it, name: it.file.name, msg: m }); })
+									.always(function () {
+										running--; done++; paint();
+										if (impCtl.cancelled) { if (!running) { cancelled(); } }
+										else if (done >= total) { end(); }
+										else { pump(); }
+									});
+							})(queue[idx++]);
+						}
+					}
+					paint();
+					if (!total) { end(); } else { controls(); pump(); }
 				}
-				paint();
-				if (!total) { end(); } else { pump(); }
 			});
+		});
+	}
+
+	// Vista de lista: recarga solo la tabla de archivos, sin recargar la página.
+	function refreshList() {
+		$.get(window.location.href, function (html) {
+			var $doc = $('<div>').append($.parseHTML(html));
+			var $new = $doc.find('#the-list');
+			if ($new.length && $('#the-list').length) {
+				$('#the-list').html($new.html());
+				$('.tablenav.top, .tablenav.bottom').each(function (i) { var $n = $doc.find('.tablenav').eq(i); if ($n.length) { $(this).html($n.html()); } });
+			}
 		});
 	}
 
@@ -1237,7 +1425,7 @@
 				window.location.href = u.toString();
 			},
 			onMoved: function () { window.location.reload(); },
-			onImported: function () { setTimeout(function () { window.location.reload(); }, 1200); }
+			onImported: function () { refreshList(); }
 		});
 		$side.append(sb.$el);
 		initFolderImport();

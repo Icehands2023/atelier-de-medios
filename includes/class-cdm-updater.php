@@ -111,7 +111,7 @@ class CDM_Updater {
 
 	public static function links( $links ) {
 		$url = wp_nonce_url( admin_url( 'plugins.php?cdm_check=1' ), 'cdm_check' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Buscar actualizaciones', 'atelier-de-medios' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'atelier-de-medios' ) . '</a>' );
 		return $links;
 	}
 

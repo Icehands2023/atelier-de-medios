@@ -99,16 +99,28 @@ class CDM_Undo {
 		return self::save( array( 'type' => 'move', 'id' => (int) $id, 'parent' => (int) $t->parent ) );
 	}
 
+	/** Antes de mover varias carpetas a la vez. */
+	public static function snapshot_move_many( $ids ) {
+		$items = array();
+		foreach ( $ids as $id ) {
+			$t = get_term( (int) $id, CDM_Folders::TAX );
+			if ( $t && ! is_wp_error( $t ) ) {
+				$items[] = array( 'id' => (int) $id, 'parent' => (int) $t->parent );
+			}
+		}
+		return $items ? self::save( array( 'type' => 'move', 'items' => $items ) ) : false;
+	}
+
 	/* ---- restauración ---- */
 
 	/** Devuelve array( 'type' => ..., 'n' => ... ) o WP_Error. */
 	public static function run() {
 		$d = get_transient( self::key() );
 		if ( ! is_array( $d ) || empty( $d['type'] ) ) {
-			return new WP_Error( 'cdm_nothing', __( 'No hay nada que deshacer.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_nothing', __( 'There is nothing to undo.', 'atelier-de-medios' ) );
 		}
 		if ( 'assign' !== $d['type'] && ! CDM_Folders::can_manage() ) {
-			return new WP_Error( 'cdm_cap', __( 'No tienes permiso para esta acción.', 'atelier-de-medios' ) );
+			return new WP_Error( 'cdm_cap', __( 'You do not have permission for this action.', 'atelier-de-medios' ) );
 		}
 		$n = 0;
 		if ( 'delete' === $d['type'] ) {
@@ -127,7 +139,7 @@ class CDM_Undo {
 				$id = CDM_Folders::create( $f['name'], $parent, (int) $f['cat'] );
 				if ( is_wp_error( $id ) ) {
 					/* translators: %s: folder name. */
-					$id = CDM_Folders::create( sprintf( __( '%s (restaurada)', 'atelier-de-medios' ), $f['name'] ), $parent, (int) $f['cat'] );
+					$id = CDM_Folders::create( sprintf( __( '%s (restored)', 'atelier-de-medios' ), $f['name'] ), $parent, (int) $f['cat'] );
 				}
 				if ( is_wp_error( $id ) ) {
 					continue;
@@ -166,11 +178,17 @@ class CDM_Undo {
 				$n += is_wp_error( $r ) ? 0 : (int) $r;
 			}
 		} elseif ( 'move' === $d['type'] ) {
-			$r = CDM_Folders::move( (int) $d['id'], (int) $d['parent'] );
-			if ( is_wp_error( $r ) ) {
-				return $r;
+			$items = isset( $d['items'] ) ? array_reverse( (array) $d['items'] ) : array( array( 'id' => (int) $d['id'], 'parent' => (int) $d['parent'] ) );
+			foreach ( $items as $it ) {
+				$r = CDM_Folders::move( (int) $it['id'], (int) $it['parent'] );
+				if ( is_wp_error( $r ) ) {
+					if ( 1 === count( $items ) ) {
+						return $r;
+					}
+					continue;
+				}
+				++$n;
 			}
-			$n = 1;
 		}
 		self::clear();
 		CDM_Folders::bump();

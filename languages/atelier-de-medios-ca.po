@@ -1,0 +1,1239 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atelier de Medios 1.8.0\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: atelier-de-medios\n"
+
+msgid "%1$d files uploaded · %2$d new folders"
+msgstr "%1$d fitxers pujats · %2$d carpetes noves"
+
+msgid ""
+"%1$d folders · %2$d files in the library · %3$d without a folder. Folders "
+"are virtual: they never move or rename files on the server, so your image "
+"URLs never change."
+msgstr ""
+"%1$d carpetes · %2$d fitxers a la mediateca · %3$d sense carpeta. Les "
+"carpetes són virtuals: mai mouen ni canvien el nom dels fitxers al servidor,"
+" així que els URL de les teves imatges no canvien mai."
+
+msgid "%d file moved to the folder."
+msgid_plural "%d files moved to the folder."
+msgstr[0] "%d fitxer mogut a la carpeta."
+msgstr[1] "%d fitxers moguts a la carpeta."
+
+msgid "%d files"
+msgstr "%d fitxers"
+
+msgid ""
+"%d files could not be deleted due to missing permissions and were left "
+"without a folder"
+msgstr ""
+"%d fitxers no s’han pogut eliminar per falta de permisos i han quedat sense "
+"carpeta"
+
+msgid "%d folders deleted"
+msgstr "%d carpetes eliminades"
+
+msgid "%d selected"
+msgstr "%d seleccionats"
+
+msgid "%s (restored)"
+msgstr "%s (restaurat)"
+
+msgid "(Root)"
+msgstr "(Arrel)"
+
+msgid "1 file"
+msgstr "1 fitxer"
+
+msgid "1. Analyze FileBird"
+msgstr "1. Analitza FileBird"
+
+msgid "2. Import now"
+msgstr "2. Importa ara"
+
+msgid "Open the library"
+msgstr "Obre la mediateca"
+
+msgid "Action undone"
+msgstr "Acció desfeta"
+
+msgid "Updates from the WordPress Plugins screen, through GitHub Releases."
+msgstr ""
+"Actualitzacions des de la pantalla de Connectors de WordPress, mitjançant "
+"les Releases de GitHub."
+
+msgid ""
+"Enable it in Settings, or just drag a folder onto the top or bottom edge of "
+"another one. You can also use “Move up” and “Move down” in the folder menu."
+msgstr ""
+"Activa-ho a Ajustos, o simplement arrossega una carpeta a la vora superior o"
+" inferior d’una altra. També pots fer servir «Mou amunt» i «Mou avall» al "
+"menú de la carpeta."
+
+msgid ""
+"Group folders by Client, Project, Brand… Each category tints its folders, "
+"and the pills above the tree filter by it."
+msgstr ""
+"Agrupa les carpetes per client, projecte, marca… Cada categoria acoloreix "
+"les seves carpetes i les etiquetes damunt de l’arbre filtren per categoria."
+
+msgid ""
+"Right now: %1$d folders · %2$d files in the library · %3$d without a folder."
+msgstr ""
+"Ara mateix: %1$d carpetes · %2$d fitxers a la mediateca · %3$d sense "
+"carpeta."
+
+msgid "Settings"
+msgstr "Ajustos"
+
+msgid "General settings"
+msgstr "Ajustos generals"
+
+msgid "Settings and categories"
+msgstr "Ajustos i categories"
+
+msgid "When opening a folder, also show the files from its subfolders"
+msgstr ""
+"En obrir una carpeta, mostra també els fitxers de les seves subcarpetes"
+
+msgid ""
+"When deleting folders you can also tick the option to delete the files they "
+"contain (by default files are not deleted)."
+msgstr ""
+"En eliminar carpetes pots marcar també l’opció d’eliminar els fitxers que "
+"contenen (per defecte els fitxers no s’eliminen)."
+
+msgid "Alphabetical"
+msgstr "Alfabètic"
+
+msgid "Back up the database before importing."
+msgstr "Abans d’importar, fes una còpia de seguretat de la base de dades."
+
+msgid "Files"
+msgstr "Fitxers"
+
+msgid ""
+"Files onto folders and folders onto folders. Dropping on “All files” moves a"
+" folder to the root; dropping on “No folder” takes files out of their "
+"folder."
+msgstr ""
+"Fitxers sobre carpetes i carpetes sobre carpetes. Deixar anar sobre «Tots "
+"els fitxers» mou una carpeta a l’arrel; deixar anar sobre «Sense carpeta» "
+"treu fitxers de la seva carpeta."
+
+msgid ""
+"Drag a folder from your computer or an external drive onto the tree: folders"
+" and subfolders are created with the same names and the images are uploaded "
+"to each one. If you drop it onto a folder, it is created inside it."
+msgstr ""
+"Arrossega una carpeta del teu ordinador o d’un disc extern a l’arbre: es "
+"creen les carpetes i subcarpetes amb els mateixos noms i les imatges es "
+"pugen a cadascuna. Si la deixes anar sobre una carpeta, es crea dins seu."
+
+msgid ""
+"Drag one or more files onto the folder. With “Multiple selection” you can "
+"move many at once."
+msgstr ""
+"Arrossega un o més fitxers a la carpeta. Amb la «Selecció múltiple» en pots "
+"moure molts alhora."
+
+msgid ""
+"Dragging files from your computer also works in the Media list view: they "
+"are uploaded to the folder you drop onto, or to the current folder if you "
+"drop outside the tree, instead of opening in the browser."
+msgstr ""
+"Arrossegar fitxers des de l’ordinador també funciona a la vista de llista de"
+" la mediateca: es pugen a la carpeta on els deixes anar, o a l’actual si els"
+" deixes fora de l’arbre, en lloc d’obrir-se al navegador."
+
+msgid "Drag and drop"
+msgstr "Arrossega i deixa anar"
+
+msgid "Atelier de Medios"
+msgstr "Atelier de Medios"
+
+msgid "Audio"
+msgstr "Àudio"
+
+msgid "Add category"
+msgstr "Afegeix una categoria"
+
+msgid "There are no folders yet. Create the first one with “+”."
+msgstr "Encara no hi ha carpetes. Crea la primera amb «+»."
+
+msgid "Move down"
+msgstr "Mou avall"
+
+msgid "Folder search"
+msgstr "Cerca de carpetes"
+
+msgid "Check for updates"
+msgstr "Cerca actualitzacions"
+
+msgid "Search folder…"
+msgstr "Cerca una carpeta…"
+
+msgid ""
+"Each folder, “All files” and “No folder” show how many files they contain."
+msgstr ""
+"Cada carpeta, «Tots els fitxers» i «Sense carpeta» mostren quants fitxers "
+"contenen."
+
+msgid "Change category"
+msgstr "Canvia la categoria"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid ""
+"Upload a previously exported file. Folders that already exist are reused "
+"(not duplicated) and files that cannot be found are skipped."
+msgstr ""
+"Puja un fitxer exportat anteriorment. Les carpetes que ja existeixen es "
+"reutilitzen (no es dupliquen) i els fitxers que no es trobin s’ometen."
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Destination folder"
+msgstr "Carpeta de destinació"
+
+msgid "Folder deleted"
+msgstr "Carpeta eliminada"
+
+msgid "Folder moved"
+msgstr "Carpeta moguda"
+
+msgid "Parent folder"
+msgstr "Carpeta superior"
+
+msgid "Folders"
+msgstr "Carpetes"
+
+msgid "Media folders"
+msgstr "Carpetes multimèdia"
+
+msgid "Empty folders"
+msgstr "Carpetes buides"
+
+msgid "Empty folders deleted: %d."
+msgstr "Carpetes buides eliminades: %d."
+
+msgid "Folders and subfolders"
+msgstr "Carpetes i subcarpetes"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Category deleted."
+msgstr "Categoria eliminada."
+
+msgid "Category saved."
+msgstr "Categoria desada."
+
+msgid "Color categories"
+msgstr "Categories de color"
+
+msgid "Folder categories"
+msgstr "Categories de carpetes"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid ""
+"Right-click (or the “⋯” button) on a folder: new subfolder, rename, change "
+"category, move and delete. F2 renames."
+msgstr ""
+"Clic dret (o botó «⋯») sobre una carpeta: nova subcarpeta, canvia el nom, "
+"canvia la categoria, mou i elimina. F2 canvia el nom."
+
+msgid "Color"
+msgstr "Color"
+
+msgid ""
+"“Folder” column and the “Move to folder…” bulk action to reorganize many "
+"files at once."
+msgstr ""
+"Columna «Carpeta» i acció massiva «Mou a la carpeta…» per reorganitzar molts"
+" fitxers alhora."
+
+msgid "Page builder compatibility"
+msgstr "Compatibilitat amb creadors de pàgines"
+
+msgid ""
+"In “Settings and categories”, check that “Visual builders” is enabled and "
+"that you open the “Media Library” tab of the window."
+msgstr ""
+"A «Ajustos i categories», comprova que «Creadors visuals» estigui activat i "
+"que obres la pestanya «Mediateca» de la finestra."
+
+msgid ""
+"With manual order, drag a folder onto the top or bottom edge of another one,"
+" or use “Move up” and “Move down” in its menu."
+msgstr ""
+"Amb l’ordre manual, arrossega una carpeta a la vora superior o inferior "
+"d’una altra, o fes servir «Mou amunt» i «Mou avall» al seu menú."
+
+msgid "Keep the folder order"
+msgstr "Conserva l’ordre de les carpetes"
+
+msgid "Visual builders"
+msgstr "Creadors visuals"
+
+msgid "Counters"
+msgstr "Comptadors"
+
+msgid "Counters recalculated."
+msgstr "Comptadors recalculats."
+
+msgid "Collapse all"
+msgstr "Replega-ho tot"
+
+msgid "Fix"
+msgstr "Correcció"
+
+msgid "Create your first folder"
+msgstr "Crea la teva primera carpeta"
+
+msgid "Creating folders…"
+msgstr "Creant carpetes…"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Anyone who can upload files"
+msgstr "Qualsevol persona que pugui pujar fitxers"
+
+msgid ""
+"Code reviewed with Plugin Check, the official WordPress tool: translatable "
+"strings, input sanitization and documented database queries."
+msgstr ""
+"Codi revisat amb Plugin Check, l’eina oficial de WordPress: cadenes "
+"traduïbles, sanejament de dades d’entrada i consultes a la base de dades "
+"documentades."
+
+msgid "Invalid import data."
+msgstr "Dades d’importació no vàlides."
+
+msgid "Too many folders at once (maximum 500)."
+msgstr "Massa carpetes alhora (màxim 500)."
+
+msgid "Too many folders in a single import (maximum 3000)."
+msgstr "Massa carpetes en una sola importació (màxim 3000)."
+
+msgid "Disabled: new files are left without a folder"
+msgstr "Desactivat: els fitxers nous queden sense carpeta"
+
+msgid ""
+"Download a file with your folders, their categories and their order. It "
+"works as a backup of your organization and to take it to another site. Files"
+" are identified by their path inside uploads, so they are reassigned "
+"automatically if the other site has the same files."
+msgstr ""
+"Descarrega un fitxer amb les teves carpetes, les seves categories i el seu "
+"ordre. Serveix com a còpia de seguretat de la teva organització i per "
+"portar-la a un altre web. Els fitxers s’identifiquen pel seu camí dins "
+"d’uploads, així que es reassignen automàticament si l’altre web té els "
+"mateixos fitxers."
+
+msgid "Download structure (.json)"
+msgstr "Descarrega l’estructura (.json)"
+
+msgid "Undo"
+msgstr "Desfés"
+
+msgid ""
+"Undo: after deleting folders, moving folders or moving files, an “Undo” "
+"notice appears for a few seconds (also with Ctrl+Z)."
+msgstr ""
+"Desfés: després d’eliminar carpetes, moure carpetes o moure fitxers, apareix"
+" uns segons un avís «Desfés» (també amb Ctrl+Z)."
+
+msgid "Uninstall"
+msgstr "Desinstal·lació"
+
+msgid ""
+"After deleting folders or moving folders or files, click “Undo” in the "
+"notice or press Ctrl+Z (available for a few minutes)."
+msgstr ""
+"Després d’eliminar o moure carpetes o fitxers, fes clic a «Desfés» a l’avís "
+"o prem Ctrl+Z (disponible durant uns minuts)."
+
+msgid "File details"
+msgstr "Detalls del fitxer"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Editors and administrators"
+msgstr "Editors i administradors"
+
+msgid "The file is not a valid Atelier de Medios export."
+msgstr "El fitxer no és una exportació vàlida d’Atelier de Medios."
+
+msgid "The plugin author is listed as Ismael GPH."
+msgstr "L’autor del connector consta com a Ismael GPH."
+
+msgid ""
+"Deleting files together with their folders is done in batches with progress,"
+" with no risk of exhausting the server time even with thousands of files."
+msgstr ""
+"L’eliminació de fitxers juntament amb les seves carpetes es fa per lots amb "
+"progrés, sense risc d’esgotar el temps del servidor encara que hi hagi "
+"milers de fitxers."
+
+msgid "The WordPress uploader is not available on this screen."
+msgstr "El carregador de WordPress no està disponible en aquesta pantalla."
+
+msgid ""
+"The internal identifier becomes “atelier-de-medios”: the plugin folder and "
+"its main file are renamed."
+msgstr ""
+"L’identificador intern passa a ser «atelier-de-medios»: la carpeta del "
+"connector i el seu fitxer principal es reanomenen."
+
+msgid "The name cannot be empty."
+msgstr "El nom no pot estar buit."
+
+msgid ""
+"The tree is integrated into the native WordPress media window, the same one "
+"used by Divi (including its Visual Builder), Elementor, Gutenberg and most "
+"plugins. Wherever the “Media Library” opens to pick an image, you will see "
+"your folders."
+msgstr ""
+"L’arbre està integrat a la finestra multimèdia nativa de WordPress, la "
+"mateixa que fan servir Divi (inclòs el Visual Builder), Elementor, Gutenberg"
+" i la majoria de connectors. Allà on s’obri la «Mediateca» per triar una "
+"imatge, veuràs les teves carpetes."
+
+msgid ""
+"The tree and the counters are cached and only recalculated when something "
+"changes: the library loads faster with many folders and files."
+msgstr ""
+"L’arbre i els comptadors es guarden a la memòria cau i només es recalculen "
+"quan alguna cosa canvia: la mediateca carrega més de pressa amb moltes "
+"carpetes i fitxers."
+
+msgid "Choose a destination folder…"
+msgstr "Tria una carpeta de destinació…"
+
+msgid "Choose a destination folder before moving the files."
+msgstr "Tria una carpeta de destinació abans de moure els fitxers."
+
+msgid "Deleting files… %d left"
+msgstr "Eliminant fitxers… en queden %d"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Delete %d selected folders"
+msgstr "Elimina les %d carpetes seleccionades"
+
+msgid "Delete %d empty folders"
+msgstr "Elimina %d carpetes buides"
+
+msgid "Delete folder"
+msgstr "Elimina la carpeta"
+
+msgid ""
+"Delete folders, categories and settings when the plugin is deleted (files "
+"are never deleted)"
+msgstr ""
+"Elimina carpetes, categories i ajustos quan s’elimini el connector (els "
+"fitxers no s’eliminen mai)"
+
+msgid ""
+"Also delete the files in these folders and their subfolders (permanent, "
+"cannot be undone)"
+msgstr ""
+"Elimina també els fitxers d’aquestes carpetes i de les seves subcarpetes "
+"(permanent, no es pot desfer)"
+
+msgid "Get started in 4 steps"
+msgstr "Comença en 4 passos"
+
+msgid ""
+"In Settings you can make new files sort themselves by type, date, user or "
+"WooCommerce product."
+msgstr ""
+"A Ajustos pots fer que els fitxers nous s’ordenin sols per tipus, data, "
+"usuari o producte de WooCommerce."
+
+msgid ""
+"In Divi, Elementor or Gutenberg, when you pick an image you will see the "
+"same tree in the media window: choose a folder and that’s it."
+msgstr ""
+"A Divi, Elementor o Gutenberg, en triar una imatge veuràs el mateix arbre a "
+"la finestra multimèdia: tria una carpeta i ja està."
+
+msgid ""
+"In Media (grid), the folder tree was cut off at the bottom when opening a "
+"folder with few files."
+msgstr ""
+"A Mèdia (graella), l’arbre de carpetes quedava tallat a la part inferior en "
+"obrir una carpeta amb pocs fitxers."
+
+msgid ""
+"In the admin area (Elementor, Divi in backend mode, Gutenberg, ACF…) the "
+"tree always appears."
+msgstr ""
+"A l’àrea d’administració (Elementor, Divi en mode backend, Gutenberg, ACF…) "
+"l’arbre sempre apareix."
+
+msgid ""
+"In the details panel of any file, the “Folder” field lets you change it "
+"without leaving the window."
+msgstr ""
+"Al panell de detalls de qualsevol fitxer, el camp «Carpeta» et permet "
+"canviar-la sense sortir de la finestra."
+
+msgid ""
+"“Check for updates” link in the plugin row to check immediately whether "
+"there is a new version."
+msgstr ""
+"Enllaç «Cerca actualitzacions» a la fila del connector per comprovar a "
+"l’instant si hi ha una versió nova."
+
+msgid "Unexpected error."
+msgstr "Error inesperat."
+
+msgid ""
+"Type in “Search folder…” and the tree narrows down to the matches, with "
+"their path."
+msgstr ""
+"Escriu a «Cerca una carpeta…» i l’arbre es redueix a les coincidències, amb "
+"el seu camí."
+
+msgid ""
+"These are the changes of the last four releases: what is new, improvements "
+"and fixes."
+msgstr ""
+"Aquests són els canvis de les últimes quatre versions: novetats, millores i "
+"correccions."
+
+msgid "Expand all"
+msgstr "Desplega-ho tot"
+
+msgid "Export the structure"
+msgstr "Exporta l’estructura"
+
+msgid "The folders step is missing. Start the import again."
+msgstr "Falta el pas de carpetes. Torna a començar la importació."
+
+msgid "Filter by category"
+msgstr "Filtra per categoria"
+
+msgid "Manage categories"
+msgstr "Gestiona les categories"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "User guide"
+msgstr "Guia d’usuari"
+
+msgid "Tools"
+msgstr "Eines"
+
+msgid "Import complete"
+msgstr "Importació completada"
+
+msgid "Import complete."
+msgstr "Importació completada."
+
+msgid ""
+"Import complete: %1$d new folders, %2$d files assigned, %3$d files not found"
+" in this library."
+msgstr ""
+"Importació completada: %1$d carpetes noves, %2$d fitxers assignats, %3$d "
+"fitxers no trobats en aquesta mediateca."
+
+msgid ""
+"FileBird importer: brings folders, subfolders and the location of each file "
+"without modifying FileBird."
+msgstr ""
+"Importador de FileBird: porta carpetes, subcarpetes i la ubicació de cada "
+"fitxer sense modificar FileBird."
+
+msgid "Importing folders…"
+msgstr "Important carpetes…"
+
+msgid "Importing… %1$d of %2$d"
+msgstr "Important… %1$d de %2$d"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "Import folders from your computer"
+msgstr "Importa carpetes des del teu ordinador"
+
+msgid ""
+"Import folders from your computer: drag a folder from your computer or an "
+"external drive onto the tree and folders and subfolders are created with the"
+" same names, uploading each image to its folder."
+msgstr ""
+"Importa carpetes des del teu ordinador: arrossega una carpeta de l’ordinador"
+" o d’un disc extern a l’arbre i es creen les carpetes i subcarpetes amb els "
+"mateixos noms, pujant cada imatge a la seva carpeta."
+
+msgid "Import from FileBird"
+msgstr "Importa de FileBird"
+
+msgid "Import a structure"
+msgstr "Importa una estructura"
+
+msgid "Images"
+msgstr "Imatges"
+
+msgid "Include which folder each file is in"
+msgstr "Inclou la carpeta de cada fitxer"
+
+msgid "Go to the library"
+msgstr "Ves a la mediateca"
+
+msgid "The destination folder does not exist."
+msgstr "La carpeta de destinació no existeix."
+
+msgid "The folder does not exist."
+msgstr "La carpeta no existeix."
+
+msgid "The parent folder does not exist."
+msgstr "La carpeta superior no existeix."
+
+msgid "The category does not exist."
+msgstr "La categoria no existeix."
+
+msgid "The session has expired. Reload the page."
+msgstr "La sessió ha caducat. Torna a carregar la pàgina."
+
+msgid ""
+"Folders are created automatically when needed. If you upload files with a "
+"folder open, they always go to that folder."
+msgstr ""
+"Les carpetes es creen automàticament quan cal. Si puges fitxers amb una "
+"carpeta oberta, sempre van a aquella carpeta."
+
+msgid ""
+"Categories group folders by color (for example: Client, Project, Brand). In "
+"the tree you can filter folders by category."
+msgstr ""
+"Les categories agrupen les carpetes per color (per exemple: client, "
+"projecte, marca). A l’arbre pots filtrar les carpetes per categoria."
+
+msgid ""
+"Thumbnails overlapped the folder bar in the media window when the list was "
+"short."
+msgstr ""
+"Les miniatures se superposaven a la barra de carpetes a la finestra "
+"multimèdia quan la llista era curta."
+
+msgid "Uploads will go to:"
+msgstr "Les pujades aniran a:"
+
+msgid "Reading folders…"
+msgstr "Llegint carpetes…"
+
+msgid "Take your files with you"
+msgstr "Emporta’t els teus fitxers"
+
+msgid ""
+"You decide in “Settings and categories”: administrators, editors or anyone "
+"who can upload files. Everyone can move their own files."
+msgstr ""
+"Ho decideixes a «Ajustos i categories»: administradors, editors o qualsevol "
+"persona que pugui pujar fitxers. Tothom pot moure els seus propis fitxers."
+
+msgid ""
+"Whatever you upload with a folder open is saved there. The panel footer "
+"reminds you of the destination."
+msgstr ""
+"Tot el que pugis amb una carpeta oberta es desa allà. El peu del panell et "
+"recorda la destinació."
+
+msgid ""
+"Files uploaded from a WooCommerce product go to “Products / product name”"
+msgstr ""
+"Els fitxers pujats des d’un producte de WooCommerce van a «Productes / nom "
+"del producte»"
+
+msgid "Maintenance"
+msgstr "Manteniment"
+
+msgid "Manual (drag folders to order them)"
+msgstr "Manual (arrossega les carpetes per ordenar-les)"
+
+msgid ""
+"Shift+click selects a range, Ctrl/Cmd+click individual folders, or turn on "
+"checkbox mode with the header icon. Then click “Delete” (or Del). Esc "
+"cancels."
+msgstr ""
+"Maj+clic selecciona un interval, Ctrl/Cmd+clic carpetes soltes, o activa el "
+"mode de caselles amb la icona de la capçalera. Després fes clic a «Elimina» "
+"(o Supr). Esc cancel·la."
+
+msgid "Improvement"
+msgstr "Millora"
+
+msgid "Context menu"
+msgstr "Menú contextual"
+
+msgid "Show folders"
+msgstr "Mostra les carpetes"
+
+msgid ""
+"Show the folder tree in the front-end media picker (Divi Visual Builder and "
+"similar)"
+msgstr ""
+"Mostra l’arbre de carpetes al selector multimèdia del front-end (Divi Visual"
+" Builder i similars)"
+
+msgid "Move to folder…"
+msgstr "Mou a la carpeta…"
+
+msgid "Move to this folder"
+msgstr "Mou a aquesta carpeta"
+
+msgid "Move to…"
+msgstr "Mou a…"
+
+msgid "Moved"
+msgstr "Mogut"
+
+msgid "No folder matches."
+msgstr "Cap carpeta coincideix."
+
+msgid "Depth levels"
+msgstr "Nivells de profunditat"
+
+msgid "There are no files to import."
+msgstr "No hi ha fitxers per importar."
+
+msgid "There is nothing to undo."
+msgstr "No hi ha res a desfer."
+
+msgid "The action could not be completed."
+msgstr "No s’ha pogut completar l’acció."
+
+msgid "No FileBird data was found in this database."
+msgstr "No s’han trobat dades de FileBird en aquesta base de dades."
+
+msgid "No FileBird data was found."
+msgstr "No s’han trobat dades de FileBird."
+
+msgid "%d files could not be uploaded:"
+msgstr "%d fitxers no s’han pogut pujar:"
+
+msgid "The import could not be completed."
+msgstr "No s’ha pogut completar la importació."
+
+msgid "A folder cannot be moved inside one of its own subfolders."
+msgstr ""
+"Una carpeta no es pot moure dins d’una de les seves pròpies subcarpetes."
+
+msgid ""
+"You do not have permission to create folders, so a structure cannot be "
+"imported."
+msgstr ""
+"No tens permís per crear carpetes, així que no es pot importar una "
+"estructura."
+
+msgid "You do not have permission for this action."
+msgstr "No tens permís per a aquesta acció."
+
+msgid "I can’t see the tree in the front-end builder"
+msgstr "No veig l’arbre al creador del front-end"
+
+msgid ""
+"No, it belongs to one only. To group them another way, use folder "
+"categories."
+msgstr ""
+"No, pertany només a una. Per agrupar-los d’una altra manera, fes servir les "
+"categories de carpetes."
+
+msgid ""
+"No. Folders are an organization layer; files stay where they were on the "
+"server."
+msgstr ""
+"No. Les carpetes són una capa d’organització; els fitxers continuen on eren "
+"al servidor."
+
+msgid "No. The files become “No folder” and the subfolders move up one level."
+msgstr ""
+"No. Els fitxers passen a «Sense carpeta» i les subcarpetes pugen un nivell."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Category name"
+msgstr "Nom de la categoria"
+
+msgid "What’s new"
+msgstr "Novetats"
+
+msgid "What’s new in recent versions"
+msgstr "Novetats de les últimes versions"
+
+msgid "New folder"
+msgstr "Carpeta nova"
+
+msgid "New category"
+msgstr "Categoria nova"
+
+msgid "New category…"
+msgstr "Categoria nova…"
+
+msgid ""
+"New “Tools” tab: export and import the folder structure, delete empty "
+"folders and recalculate counters."
+msgstr ""
+"Nova pestanya «Eines»: exporta i importa l’estructura de carpetes, elimina "
+"carpetes buides i recalcula comptadors."
+
+msgid "New “What’s new” tab with the change history of recent versions."
+msgstr ""
+"Nova pestanya «Novetats» amb l’historial de canvis de les últimes versions."
+
+msgid "New subfolder"
+msgstr "Subcarpeta nova"
+
+msgid "New"
+msgstr "Nou"
+
+msgid "Hide folders"
+msgstr "Amaga les carpetes"
+
+msgid "Skipped (file type not allowed or too large): %d"
+msgstr "Omesos (tipus de fitxer no permès o massa gran): %d"
+
+msgid "Order updated"
+msgstr "Ordre actualitzat"
+
+msgid "Folder order"
+msgstr "Ordre de les carpetes"
+
+msgid "Manual order"
+msgstr "Ordre manual"
+
+msgid ""
+"Manual folder order: drag a folder onto the edge of another one, or use "
+"“Move up” and “Move down” in its menu."
+msgstr ""
+"Ordre manual de carpetes: arrossega una carpeta a la vora d’una altra, o fes"
+" servir «Mou amunt» i «Mou avall» al seu menú."
+
+msgid ""
+"Progress panel during the import, with a summary of uploaded files, new "
+"folders, skipped and failed."
+msgstr ""
+"Panell de progrés durant la importació, amb un resum de fitxers pujats, "
+"carpetes noves, omesos i fallits."
+
+msgid "Unknown import step."
+msgstr "Pas d’importació desconegut."
+
+msgid "Unknown step."
+msgstr "Pas desconegut."
+
+msgid "By date (year and month)"
+msgstr "Per data (any i mes)"
+
+msgid "By file type (Images, Videos, Audio, Documents)"
+msgstr "Per tipus de fitxer (Imatges, Vídeos, Àudio, Documents)"
+
+msgid "By the user who uploads the file"
+msgstr "Per l’usuari que puja el fitxer"
+
+msgid "Frequently asked questions"
+msgstr "Preguntes freqüents"
+
+msgid ""
+"Ready for the official WordPress.org plugin directory (edition without its "
+"own updater)."
+msgstr ""
+"Preparat per al directori oficial de connectors de WordPress.org (edició "
+"sense actualitzador propi)."
+
+msgid ""
+"First release: folders and subfolders, color categories, drag and drop and a"
+" tree integrated into the media window of Divi, Elementor and Gutenberg."
+msgstr ""
+"Primera versió: carpetes i subcarpetes, categories de color, arrossegar i "
+"deixar anar i un arbre integrat a la finestra multimèdia de Divi, Elementor "
+"i Gutenberg."
+
+msgid "Products"
+msgstr "Productes"
+
+msgid ""
+"Click the “+” button in the panel, name it and, if you want, choose a parent"
+" folder and a category."
+msgstr ""
+"Fes clic al botó «+» del panell, posa-li un nom i, si vols, tria una carpeta"
+" superior i una categoria."
+
+msgid "Who can create, rename and delete folders"
+msgstr "Qui pot crear, canviar el nom i eliminar carpetes"
+
+msgid "What you can do"
+msgstr "Què pots fer"
+
+msgid "Recalculate folder counters"
+msgstr "Recalcula els comptadors de carpetes"
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid ""
+"Folders with the same name and location are reused, without duplicating "
+"them. Files are uploaded again: WordPress does not detect duplicates, so "
+"avoid repeating the same folder."
+msgstr ""
+"Les carpetes amb el mateix nom i ubicació es reutilitzen, sense duplicar-"
+"les. Els fitxers es tornen a pujar: WordPress no detecta duplicats, així que"
+" evita repetir la mateixa carpeta."
+
+msgid "Select several folders"
+msgstr "Selecciona diverses carpetes"
+
+msgid "Multiple selection"
+msgstr "Selecció múltiple"
+
+msgid ""
+"Multiple folder selection: Shift+click for a range, Ctrl/Cmd+click for "
+"individual folders, or the header checkbox mode. Delete all the selected "
+"ones at once (files are not deleted)."
+msgstr ""
+"Selecció múltiple de carpetes: Maj+clic per a un interval, Ctrl/Cmd+clic per"
+" a carpetes soltes, o el mode de caselles de la capçalera. Elimina totes les"
+" seleccionades alhora (els fitxers no s’eliminen)."
+
+msgid "No folder"
+msgstr "Sense carpeta"
+
+msgid "No category"
+msgstr "Sense categoria"
+
+msgid "No permission."
+msgstr "Sense permís."
+
+msgid ""
+"Overwrite files that are already in an Atelier de Medios folder (by default "
+"they are respected)."
+msgstr ""
+"Sobreescriu els fitxers que ja són en una carpeta d’Atelier de Medios (per "
+"defecte es respecten)."
+
+msgid "Administrators only"
+msgstr "Només administradors"
+
+msgid "Subfolders"
+msgstr "Subcarpetes"
+
+msgid "Automatic upload"
+msgstr "Pujada automàtica"
+
+msgid "Automatic upload to folders"
+msgstr "Pujada automàtica a carpetes"
+
+msgid ""
+"Automatic upload to folders: by file type, date, user or, in WooCommerce, to"
+" each product’s folder."
+msgstr ""
+"Pujada automàtica a carpetes: per tipus de fitxer, data, usuari o, a "
+"WooCommerce, a la carpeta de cada producte."
+
+msgid "Uploads to the active folder"
+msgstr "Pujades a la carpeta activa"
+
+msgid "Uploading %1$d of %2$d"
+msgstr "Pujant %1$d de %2$d"
+
+msgid "Move up"
+msgstr "Mou amunt"
+
+msgid ""
+"Yes. Go to the “Import from FileBird” tab, analyze and import. The hierarchy"
+" and the location of each file are kept; FileBird is not modified."
+msgstr ""
+"Sí. Ves a la pestanya «Importa de FileBird», analitza i importa. Es "
+"conserven la jerarquia i la ubicació de cada fitxer; FileBird no es "
+"modifica."
+
+msgid "All"
+msgstr "Totes"
+
+msgid ""
+"As many as you want, at any level. They are virtual: your files and their "
+"URLs never change."
+msgstr ""
+"Tantes com vulguis, al nivell que vulguis. Són virtuals: els teus fitxers i "
+"els seus URL no canvien mai."
+
+msgid "There are no categories yet."
+msgstr "Encara no hi ha categories."
+
+msgid "All files"
+msgstr "Tots els fitxers"
+
+msgid "Everyone who can upload files can move their files between folders."
+msgstr ""
+"Tothom qui pugui pujar fitxers pot moure els seus fitxers entre carpetes."
+
+msgid ""
+"Brings to Atelier de Medios the folders, subfolders and the location of each"
+" file you already have in FileBird. FileBird is not modified or deleted, and"
+" it works even if it is deactivated. If you repeat the import, folders are "
+"not duplicated."
+msgstr ""
+"Porta a Atelier de Medios les carpetes, subcarpetes i la ubicació de cada "
+"fitxer que ja tens a FileBird. FileBird no es modifica ni s’elimina, i "
+"funciona encara que estigui desactivat. Si repeteixes la importació, les "
+"carpetes no es dupliquen."
+
+msgid ""
+"Your media library, organized your way: folders, categories and drag and "
+"drop, also inside Divi, Elementor and Gutenberg."
+msgstr ""
+"La teva mediateca, organitzada a la teva manera: carpetes, categories i "
+"arrossegar i deixar anar, també dins de Divi, Elementor i Gutenberg."
+
+msgid ""
+"A folder is empty when neither it nor its subfolders contain files. No file "
+"is deleted."
+msgstr ""
+"Una carpeta és buida quan ni ella ni les seves subcarpetes contenen fitxers."
+" No s’elimina cap fitxer."
+
+msgid "A folder cannot be inside itself."
+msgstr "Una carpeta no pot estar dins de si mateixa."
+
+msgid ""
+"Go to Media → Library (grid or list). The “Folders” panel appears on the "
+"left."
+msgstr ""
+"Ves a Mèdia → Mediateca (graella o llista). El panell «Carpetes» apareix a "
+"l’esquerra."
+
+msgid "View the library"
+msgstr "Mostra la mediateca"
+
+msgid "Installed version"
+msgstr "Versió instal·lada"
+
+msgid "List view"
+msgstr "Vista de llista"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "A folder with that name already exists in this location."
+msgstr "Ja existeix una carpeta amb aquest nom en aquesta ubicació."
+
+msgid "A category with that name already exists."
+msgstr "Ja existeix una categoria amb aquest nom."
+
+msgid "files assigned"
+msgstr "fitxers assignats"
+
+msgid "organized files found in FileBird."
+msgstr "fitxers organitzats trobats a FileBird."
+
+msgid "folders with errors"
+msgstr "carpetes amb errors"
+
+msgid "folders created"
+msgstr "carpetes creades"
+
+msgid "folders and"
+msgstr "carpetes i"
+
+msgid "respected"
+msgstr "respectats"
+
+msgid "reused"
+msgstr "reutilitzades"
+
+msgid "Do the URLs of my images change?"
+msgstr "Canvien els URL de les meves imatges?"
+
+msgid ""
+"Delete %d folders? Files are NOT deleted: they will become “No folder”. "
+"Subfolders that are not selected will move up one level."
+msgstr ""
+"Eliminar %d carpetes? Els fitxers NO s’eliminen: passaran a «Sense carpeta»."
+" Les subcarpetes no seleccionades pujaran un nivell."
+
+msgid ""
+"Delete this category? Folders using it will be left without a category."
+msgstr ""
+"Eliminar aquesta categoria? Les carpetes que l’usen quedaran sense "
+"categoria."
+
+msgid ""
+"Delete the folder “%s”? Files are NOT deleted: they will become “No folder”."
+" Subfolders will move up one level."
+msgstr ""
+"Eliminar la carpeta «%s»? Els fitxers NO s’eliminen: passaran a «Sense "
+"carpeta». Les subcarpetes pujaran un nivell."
+
+msgid ""
+"Delete the category “%s”? Folders using it will be left without a category."
+msgstr ""
+"Eliminar la categoria «%s»? Les carpetes que l’usen quedaran sense "
+"categoria."
+
+msgid ""
+"Delete all empty folders? Folders with files, or with subfolders that have "
+"them, are not touched."
+msgstr ""
+"Eliminar totes les carpetes buides? Les carpetes amb fitxers, o amb "
+"subcarpetes que en tinguin, no es toquen."
+
+msgid "Can I bring my folders from FileBird?"
+msgstr "Puc portar les meves carpetes de FileBird?"
+
+msgid "Who can create or delete folders?"
+msgstr "Qui pot crear o eliminar carpetes?"
+
+msgid "What happens if I drag a folder that already exists?"
+msgstr "Què passa si arrossego una carpeta que ja existeix?"
+
+msgid "If I delete a folder, do I lose images?"
+msgstr "Si elimino una carpeta, perdo imatges?"
+
+msgid "Can a file be in two folders?"
+msgstr "Un fitxer pot estar en dues carpetes?"
+
+msgid "Use them in your builders"
+msgstr "Fes-les servir als teus creadors"
+
+msgid ""
+"Use it if the number of files shown by a folder does not match its contents."
+msgstr ""
+"Fes-ho servir si el nombre de fitxers que mostra una carpeta no coincideix "
+"amb el seu contingut."
+
+msgid "Checking… %1$d of %2$d"
+msgstr "Comprovant… %1$d de %2$d"
+
+msgid "Files whose file is missing on the server: %d"
+msgstr "Fitxers amb el fitxer absent al servidor: %d"
+
+msgid "No missing files were found."
+msgstr "No s’han trobat fitxers absents."
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Missing files"
+msgstr "Fitxers absents"
+
+msgid "Look for missing files"
+msgstr "Cerca fitxers absents"
+
+msgid ""
+"Finds library entries whose file no longer exists on the server. Files "
+"stored outside the server by an offload plugin may be listed too. Nothing is"
+" deleted."
+msgstr ""
+"Troba les entrades de la mediateca el fitxer de les quals ja no existeix al "
+"servidor. També poden aparèixer fitxers desats fora del servidor per un "
+"connector de descàrrega externa. No s’elimina res."
+
+msgid "Folder color…"
+msgstr "Color de la carpeta…"
+
+msgid "Use the category color"
+msgstr "Usa el color de la categoria"
+
+msgid "Pin to top"
+msgstr "Fixa a dalt"
+
+msgid "Unpin"
+msgstr "Deixa de fixar"
+
+msgid "Favorites"
+msgstr "Preferides"
+
+msgid "%d folders moved"
+msgstr "%d carpetes mogudes"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Resume"
+msgstr "Reprèn"
+
+msgid "Cancel import"
+msgstr "Cancel·la la importació"
+
+msgid "Retry failed"
+msgstr "Reintenta els fallits"
+
+msgid "Import cancelled"
+msgstr "Importació cancel·lada"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "Already in the folder (skipped): %d"
+msgstr "Ja són a la carpeta (omesos): %d"
+
+msgid "Also allow these roles"
+msgstr "Permet també aquests rols"
+
+msgid ""
+"These roles can also create, rename and delete folders, whatever you chose "
+"above. They must be able to upload files."
+msgstr ""
+"Aquests rols també poden crear, canviar el nom i eliminar carpetes, sigui "
+"quina sigui l’opció triada a dalt. Han de poder pujar fitxers."
+
+msgid ""
+"The interface is now in English by default with the Spanish translation "
+"included; the plugin follows the WordPress language."
+msgstr ""
+"La interfície ara és en anglès per defecte amb la traducció al castellà "
+"inclosa; el connector segueix l’idioma de WordPress."
+
+msgid ""
+"Accessibility: the tree uses WAI-ARIA roles, can be navigated with the arrow"
+" keys and its menus work from the keyboard."
+msgstr ""
+"Accessibilitat: l’arbre usa rols WAI-ARIA, es pot recórrer amb les fletxes "
+"del teclat i els seus menús funcionen amb el teclat."
+
+msgid "Move several selected folders at once with “Move to…”."
+msgstr "Mou diverses carpetes seleccionades alhora amb «Mou a…»."
+
+msgid ""
+"Own color for each folder, and a “Favorites” block at the top of the tree."
+msgstr ""
+"Color propi per a cada carpeta i un bloc «Preferides» a dalt de l’arbre."
+
+msgid ""
+"Permissions by role: choose which roles can create, rename and delete "
+"folders."
+msgstr ""
+"Permisos per rol: tria quins rols poden crear, canviar el nom i eliminar "
+"carpetes."
+
+msgid "Tools: look for library entries whose file is missing on the server."
+msgstr ""
+"Eines: cerca entrades de la mediateca el fitxer de les quals falta al "
+"servidor."
+
+msgid ""
+"Importing from your computer can be paused, cancelled and retried, skips "
+"files that already exist in the folder, and the list view refreshes without "
+"reloading the page."
+msgstr ""
+"La importació des de l’ordinador es pot posar en pausa, cancel·lar i "
+"reintentar, omet els fitxers que ja existeixen a la carpeta, i la vista de "
+"llista s’actualitza sense recarregar la pàgina."

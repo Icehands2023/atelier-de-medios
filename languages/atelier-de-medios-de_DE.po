@@ -1,0 +1,1244 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atelier de Medios 1.8.0\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: atelier-de-medios\n"
+
+msgid "%1$d files uploaded · %2$d new folders"
+msgstr "%1$d Dateien hochgeladen · %2$d neue Ordner"
+
+msgid ""
+"%1$d folders · %2$d files in the library · %3$d without a folder. Folders "
+"are virtual: they never move or rename files on the server, so your image "
+"URLs never change."
+msgstr ""
+"%1$d Ordner · %2$d Dateien in der Mediathek · %3$d ohne Ordner. Ordner sind "
+"virtuell: Sie verschieben oder benennen nie Dateien auf dem Server um, daher"
+" ändern sich die URLs Ihrer Bilder nie."
+
+msgid "%d file moved to the folder."
+msgid_plural "%d files moved to the folder."
+msgstr[0] "%d Datei in den Ordner verschoben."
+msgstr[1] "%d Dateien in den Ordner verschoben."
+
+msgid "%d files"
+msgstr "%d Dateien"
+
+msgid ""
+"%d files could not be deleted due to missing permissions and were left "
+"without a folder"
+msgstr ""
+"%d Dateien konnten wegen fehlender Berechtigungen nicht gelöscht werden und "
+"blieben ohne Ordner"
+
+msgid "%d folders deleted"
+msgstr "%d Ordner gelöscht"
+
+msgid "%d selected"
+msgstr "%d ausgewählt"
+
+msgid "%s (restored)"
+msgstr "%s (wiederhergestellt)"
+
+msgid "(Root)"
+msgstr "(Stammverzeichnis)"
+
+msgid "1 file"
+msgstr "1 Datei"
+
+msgid "1. Analyze FileBird"
+msgstr "1. FileBird analysieren"
+
+msgid "2. Import now"
+msgstr "2. Jetzt importieren"
+
+msgid "Open the library"
+msgstr "Mediathek öffnen"
+
+msgid "Action undone"
+msgstr "Aktion rückgängig gemacht"
+
+msgid "Updates from the WordPress Plugins screen, through GitHub Releases."
+msgstr "Updates über die WordPress-Plugin-Seite, per GitHub Releases."
+
+msgid ""
+"Enable it in Settings, or just drag a folder onto the top or bottom edge of "
+"another one. You can also use “Move up” and “Move down” in the folder menu."
+msgstr ""
+"Aktivieren Sie sie in den Einstellungen oder ziehen Sie einen Ordner einfach"
+" auf den oberen oder unteren Rand eines anderen. Sie können auch „Nach oben“"
+" und „Nach unten“ im Ordnermenü verwenden."
+
+msgid ""
+"Group folders by Client, Project, Brand… Each category tints its folders, "
+"and the pills above the tree filter by it."
+msgstr ""
+"Gruppieren Sie Ordner nach Kunde, Projekt, Marke … Jede Kategorie färbt ihre"
+" Ordner ein, und die Chips über dem Baum filtern danach."
+
+msgid ""
+"Right now: %1$d folders · %2$d files in the library · %3$d without a folder."
+msgstr ""
+"Aktuell: %1$d Ordner · %2$d Dateien in der Mediathek · %3$d ohne Ordner."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "General settings"
+msgstr "Allgemeine Einstellungen"
+
+msgid "Settings and categories"
+msgstr "Einstellungen und Kategorien"
+
+msgid "When opening a folder, also show the files from its subfolders"
+msgstr ""
+"Beim Öffnen eines Ordners auch die Dateien seiner Unterordner anzeigen"
+
+msgid ""
+"When deleting folders you can also tick the option to delete the files they "
+"contain (by default files are not deleted)."
+msgstr ""
+"Beim Löschen von Ordnern können Sie auch die enthaltenen Dateien löschen "
+"(standardmäßig werden Dateien nicht gelöscht)."
+
+msgid "Alphabetical"
+msgstr "Alphabetisch"
+
+msgid "Back up the database before importing."
+msgstr "Sichern Sie vor dem Import die Datenbank."
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid ""
+"Files onto folders and folders onto folders. Dropping on “All files” moves a"
+" folder to the root; dropping on “No folder” takes files out of their "
+"folder."
+msgstr ""
+"Dateien auf Ordner und Ordner auf Ordner. Ablegen auf „Alle Dateien“ "
+"verschiebt einen Ordner in die Stammebene; Ablegen auf „Kein Ordner“ nimmt "
+"Dateien aus ihrem Ordner."
+
+msgid ""
+"Drag a folder from your computer or an external drive onto the tree: folders"
+" and subfolders are created with the same names and the images are uploaded "
+"to each one. If you drop it onto a folder, it is created inside it."
+msgstr ""
+"Ziehen Sie einen Ordner von Ihrem Computer oder einer externen Festplatte "
+"auf den Baum: Ordner und Unterordner werden mit denselben Namen angelegt und"
+" die Bilder in jeden hochgeladen. Wenn Sie ihn auf einen Ordner ziehen, wird"
+" er darin angelegt."
+
+msgid ""
+"Drag one or more files onto the folder. With “Multiple selection” you can "
+"move many at once."
+msgstr ""
+"Ziehen Sie eine oder mehrere Dateien auf den Ordner. Mit „Mehrfachauswahl“ "
+"können Sie viele auf einmal verschieben."
+
+msgid ""
+"Dragging files from your computer also works in the Media list view: they "
+"are uploaded to the folder you drop onto, or to the current folder if you "
+"drop outside the tree, instead of opening in the browser."
+msgstr ""
+"Das Ziehen von Dateien vom Computer funktioniert auch in der Listenansicht "
+"der Mediathek: Sie werden in den Ordner hochgeladen, auf den Sie ziehen, "
+"oder in den aktuellen Ordner, wenn Sie außerhalb des Baums ablegen, statt im"
+" Browser geöffnet zu werden."
+
+msgid "Drag and drop"
+msgstr "Drag & Drop"
+
+msgid "Atelier de Medios"
+msgstr "Atelier de Medios"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Add category"
+msgstr "Kategorie hinzufügen"
+
+msgid "There are no folders yet. Create the first one with “+”."
+msgstr "Es gibt noch keine Ordner. Legen Sie den ersten mit „+“ an."
+
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Folder search"
+msgstr "Ordnersuche"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Search folder…"
+msgstr "Ordner suchen …"
+
+msgid ""
+"Each folder, “All files” and “No folder” show how many files they contain."
+msgstr ""
+"Jeder Ordner, „Alle Dateien“ und „Kein Ordner“ zeigen die Anzahl der "
+"enthaltenen Dateien."
+
+msgid "Change category"
+msgstr "Kategorie ändern"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid ""
+"Upload a previously exported file. Folders that already exist are reused "
+"(not duplicated) and files that cannot be found are skipped."
+msgstr ""
+"Laden Sie eine zuvor exportierte Datei hoch. Bereits vorhandene Ordner "
+"werden wiederverwendet (nicht dupliziert), nicht auffindbare Dateien werden "
+"übersprungen."
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "Destination folder"
+msgstr "Zielordner"
+
+msgid "Folder deleted"
+msgstr "Ordner gelöscht"
+
+msgid "Folder moved"
+msgstr "Ordner verschoben"
+
+msgid "Parent folder"
+msgstr "Übergeordneter Ordner"
+
+msgid "Folders"
+msgstr "Ordner"
+
+msgid "Media folders"
+msgstr "Medienordner"
+
+msgid "Empty folders"
+msgstr "Leere Ordner"
+
+msgid "Empty folders deleted: %d."
+msgstr "Leere Ordner gelöscht: %d."
+
+msgid "Folders and subfolders"
+msgstr "Ordner und Unterordner"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Category deleted."
+msgstr "Kategorie gelöscht."
+
+msgid "Category saved."
+msgstr "Kategorie gespeichert."
+
+msgid "Color categories"
+msgstr "Farbkategorien"
+
+msgid "Folder categories"
+msgstr "Ordnerkategorien"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid ""
+"Right-click (or the “⋯” button) on a folder: new subfolder, rename, change "
+"category, move and delete. F2 renames."
+msgstr ""
+"Rechtsklick (oder Schaltfläche „⋯“) auf einen Ordner: neuer Unterordner, "
+"umbenennen, Kategorie ändern, verschieben und löschen. F2 benennt um."
+
+msgid "Color"
+msgstr "Farbe"
+
+msgid ""
+"“Folder” column and the “Move to folder…” bulk action to reorganize many "
+"files at once."
+msgstr ""
+"Spalte „Ordner“ und Sammelaktion „In Ordner verschieben …“, um viele Dateien"
+" auf einmal neu zu organisieren."
+
+msgid "Page builder compatibility"
+msgstr "Kompatibilität mit Page-Buildern"
+
+msgid ""
+"In “Settings and categories”, check that “Visual builders” is enabled and "
+"that you open the “Media Library” tab of the window."
+msgstr ""
+"Prüfen Sie unter „Einstellungen und Kategorien“, ob „Visuelle Builder“ "
+"aktiviert ist und Sie den Tab „Mediathek“ des Fensters öffnen."
+
+msgid ""
+"With manual order, drag a folder onto the top or bottom edge of another one,"
+" or use “Move up” and “Move down” in its menu."
+msgstr ""
+"Ziehen Sie bei manueller Reihenfolge einen Ordner auf den oberen oder "
+"unteren Rand eines anderen oder verwenden Sie „Nach oben“ und „Nach unten“ "
+"in seinem Menü."
+
+msgid "Keep the folder order"
+msgstr "Ordnerreihenfolge beibehalten"
+
+msgid "Visual builders"
+msgstr "Visuelle Builder"
+
+msgid "Counters"
+msgstr "Zähler"
+
+msgid "Counters recalculated."
+msgstr "Zähler neu berechnet."
+
+msgid "Collapse all"
+msgstr "Alle einklappen"
+
+msgid "Fix"
+msgstr "Korrektur"
+
+msgid "Create your first folder"
+msgstr "Legen Sie Ihren ersten Ordner an"
+
+msgid "Creating folders…"
+msgstr "Ordner werden angelegt …"
+
+msgid "Create"
+msgstr "Erstellen"
+
+msgid "Anyone who can upload files"
+msgstr "Jeder, der Dateien hochladen darf"
+
+msgid ""
+"Code reviewed with Plugin Check, the official WordPress tool: translatable "
+"strings, input sanitization and documented database queries."
+msgstr ""
+"Code mit Plugin Check geprüft, dem offiziellen WordPress-Werkzeug: "
+"übersetzbare Texte, Bereinigung von Eingaben und dokumentierte "
+"Datenbankabfragen."
+
+msgid "Invalid import data."
+msgstr "Ungültige Importdaten."
+
+msgid "Too many folders at once (maximum 500)."
+msgstr "Zu viele Ordner auf einmal (maximal 500)."
+
+msgid "Too many folders in a single import (maximum 3000)."
+msgstr "Zu viele Ordner in einem einzigen Import (maximal 3000)."
+
+msgid "Disabled: new files are left without a folder"
+msgstr "Deaktiviert: Neue Dateien bleiben ohne Ordner"
+
+msgid ""
+"Download a file with your folders, their categories and their order. It "
+"works as a backup of your organization and to take it to another site. Files"
+" are identified by their path inside uploads, so they are reassigned "
+"automatically if the other site has the same files."
+msgstr ""
+"Laden Sie eine Datei mit Ihren Ordnern, deren Kategorien und Reihenfolge "
+"herunter. Sie dient als Sicherung Ihrer Organisation und zum Mitnehmen auf "
+"eine andere Website. Dateien werden über ihren Pfad in uploads identifiziert"
+" und daher automatisch zugeordnet, wenn die andere Website dieselben Dateien"
+" hat."
+
+msgid "Download structure (.json)"
+msgstr "Struktur herunterladen (.json)"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid ""
+"Undo: after deleting folders, moving folders or moving files, an “Undo” "
+"notice appears for a few seconds (also with Ctrl+Z)."
+msgstr ""
+"Rückgängig: Nach dem Löschen von Ordnern, dem Verschieben von Ordnern oder "
+"Dateien erscheint einige Sekunden lang ein Hinweis „Rückgängig“ (auch mit "
+"Strg+Z)."
+
+msgid "Uninstall"
+msgstr "Deinstallation"
+
+msgid ""
+"After deleting folders or moving folders or files, click “Undo” in the "
+"notice or press Ctrl+Z (available for a few minutes)."
+msgstr ""
+"Klicken Sie nach dem Löschen oder Verschieben von Ordnern oder Dateien im "
+"Hinweis auf „Rückgängig“ oder drücken Sie Strg+Z (einige Minuten lang "
+"verfügbar)."
+
+msgid "File details"
+msgstr "Dateidetails"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Editors and administrators"
+msgstr "Redakteure und Administratoren"
+
+msgid "The file is not a valid Atelier de Medios export."
+msgstr "Die Datei ist kein gültiger Export von Atelier de Medios."
+
+msgid "The plugin author is listed as Ismael GPH."
+msgstr "Der Plugin-Autor wird als Ismael GPH geführt."
+
+msgid ""
+"Deleting files together with their folders is done in batches with progress,"
+" with no risk of exhausting the server time even with thousands of files."
+msgstr ""
+"Das Löschen von Dateien samt Ordnern erfolgt stapelweise mit "
+"Fortschrittsanzeige, ohne Risiko, die Serverzeit selbst bei Tausenden "
+"Dateien zu überschreiten."
+
+msgid "The WordPress uploader is not available on this screen."
+msgstr "Der WordPress-Uploader ist auf diesem Bildschirm nicht verfügbar."
+
+msgid ""
+"The internal identifier becomes “atelier-de-medios”: the plugin folder and "
+"its main file are renamed."
+msgstr ""
+"Die interne Kennung wird zu „atelier-de-medios“: Plugin-Ordner und "
+"Hauptdatei werden umbenannt."
+
+msgid "The name cannot be empty."
+msgstr "Der Name darf nicht leer sein."
+
+msgid ""
+"The tree is integrated into the native WordPress media window, the same one "
+"used by Divi (including its Visual Builder), Elementor, Gutenberg and most "
+"plugins. Wherever the “Media Library” opens to pick an image, you will see "
+"your folders."
+msgstr ""
+"Der Baum ist in das native WordPress-Medienfenster integriert, das auch Divi"
+" (einschließlich Visual Builder), Elementor, Gutenberg und die meisten "
+"Plugins verwenden. Überall, wo sich die „Mediathek“ zur Bildauswahl öffnet, "
+"sehen Sie Ihre Ordner."
+
+msgid ""
+"The tree and the counters are cached and only recalculated when something "
+"changes: the library loads faster with many folders and files."
+msgstr ""
+"Baum und Zähler werden zwischengespeichert und nur bei Änderungen neu "
+"berechnet: Die Mediathek lädt mit vielen Ordnern und Dateien schneller."
+
+msgid "Choose a destination folder…"
+msgstr "Zielordner auswählen …"
+
+msgid "Choose a destination folder before moving the files."
+msgstr "Wählen Sie vor dem Verschieben der Dateien einen Zielordner aus."
+
+msgid "Deleting files… %d left"
+msgstr "Dateien werden gelöscht … noch %d"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete %d selected folders"
+msgstr "%d ausgewählte Ordner löschen"
+
+msgid "Delete %d empty folders"
+msgstr "%d leere Ordner löschen"
+
+msgid "Delete folder"
+msgstr "Ordner löschen"
+
+msgid ""
+"Delete folders, categories and settings when the plugin is deleted (files "
+"are never deleted)"
+msgstr ""
+"Ordner, Kategorien und Einstellungen beim Löschen des Plugins entfernen "
+"(Dateien werden nie gelöscht)"
+
+msgid ""
+"Also delete the files in these folders and their subfolders (permanent, "
+"cannot be undone)"
+msgstr ""
+"Auch die Dateien in diesen Ordnern und ihren Unterordnern löschen "
+"(endgültig, nicht rückgängig zu machen)"
+
+msgid "Get started in 4 steps"
+msgstr "In 4 Schritten loslegen"
+
+msgid ""
+"In Settings you can make new files sort themselves by type, date, user or "
+"WooCommerce product."
+msgstr ""
+"In den Einstellungen können neue Dateien automatisch nach Typ, Datum, "
+"Benutzer oder WooCommerce-Produkt einsortiert werden."
+
+msgid ""
+"In Divi, Elementor or Gutenberg, when you pick an image you will see the "
+"same tree in the media window: choose a folder and that’s it."
+msgstr ""
+"Wenn Sie in Divi, Elementor oder Gutenberg ein Bild auswählen, sehen Sie im "
+"Medienfenster denselben Baum: Ordner wählen, fertig."
+
+msgid ""
+"In Media (grid), the folder tree was cut off at the bottom when opening a "
+"folder with few files."
+msgstr ""
+"In Medien (Raster) wurde der Ordnerbaum beim Öffnen eines Ordners mit "
+"wenigen Dateien unten abgeschnitten."
+
+msgid ""
+"In the admin area (Elementor, Divi in backend mode, Gutenberg, ACF…) the "
+"tree always appears."
+msgstr ""
+"Im Admin-Bereich (Elementor, Divi im Backend-Modus, Gutenberg, ACF …) "
+"erscheint der Baum immer."
+
+msgid ""
+"In the details panel of any file, the “Folder” field lets you change it "
+"without leaving the window."
+msgstr ""
+"Im Detailbereich jeder Datei können Sie über das Feld „Ordner“ den Ordner "
+"ändern, ohne das Fenster zu verlassen."
+
+msgid ""
+"“Check for updates” link in the plugin row to check immediately whether "
+"there is a new version."
+msgstr ""
+"Link „Nach Updates suchen“ in der Plugin-Zeile, um sofort zu prüfen, ob es "
+"eine neue Version gibt."
+
+msgid "Unexpected error."
+msgstr "Unerwarteter Fehler."
+
+msgid ""
+"Type in “Search folder…” and the tree narrows down to the matches, with "
+"their path."
+msgstr ""
+"Tippen Sie in „Ordner suchen …“ und der Baum reduziert sich auf die Treffer "
+"samt Pfad."
+
+msgid ""
+"These are the changes of the last four releases: what is new, improvements "
+"and fixes."
+msgstr ""
+"Dies sind die Änderungen der letzten vier Versionen: Neuheiten, "
+"Verbesserungen und Korrekturen."
+
+msgid "Expand all"
+msgstr "Alle ausklappen"
+
+msgid "Export the structure"
+msgstr "Struktur exportieren"
+
+msgid "The folders step is missing. Start the import again."
+msgstr "Der Ordnerschritt fehlt. Starten Sie den Import erneut."
+
+msgid "Filter by category"
+msgstr "Nach Kategorie filtern"
+
+msgid "Manage categories"
+msgstr "Kategorien verwalten"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "User guide"
+msgstr "Benutzerhandbuch"
+
+msgid "Tools"
+msgstr "Werkzeuge"
+
+msgid "Import complete"
+msgstr "Import abgeschlossen"
+
+msgid "Import complete."
+msgstr "Import abgeschlossen."
+
+msgid ""
+"Import complete: %1$d new folders, %2$d files assigned, %3$d files not found"
+" in this library."
+msgstr ""
+"Import abgeschlossen: %1$d neue Ordner, %2$d Dateien zugeordnet, %3$d "
+"Dateien in dieser Mediathek nicht gefunden."
+
+msgid ""
+"FileBird importer: brings folders, subfolders and the location of each file "
+"without modifying FileBird."
+msgstr ""
+"FileBird-Importer: übernimmt Ordner, Unterordner und den Speicherort jeder "
+"Datei, ohne FileBird zu verändern."
+
+msgid "Importing folders…"
+msgstr "Ordner werden importiert …"
+
+msgid "Importing… %1$d of %2$d"
+msgstr "Import … %1$d von %2$d"
+
+msgid "Import"
+msgstr "Importieren"
+
+msgid "Import folders from your computer"
+msgstr "Ordner von Ihrem Computer importieren"
+
+msgid ""
+"Import folders from your computer: drag a folder from your computer or an "
+"external drive onto the tree and folders and subfolders are created with the"
+" same names, uploading each image to its folder."
+msgstr ""
+"Ordner von Ihrem Computer importieren: Ziehen Sie einen Ordner von Ihrem "
+"Computer oder einer externen Festplatte auf den Baum; Ordner und Unterordner"
+" werden mit denselben Namen angelegt und jedes Bild in seinen Ordner "
+"hochgeladen."
+
+msgid "Import from FileBird"
+msgstr "Aus FileBird importieren"
+
+msgid "Import a structure"
+msgstr "Struktur importieren"
+
+msgid "Images"
+msgstr "Bilder"
+
+msgid "Include which folder each file is in"
+msgstr "Ordner jeder Datei einschließen"
+
+msgid "Go to the library"
+msgstr "Zur Mediathek"
+
+msgid "The destination folder does not exist."
+msgstr "Der Zielordner existiert nicht."
+
+msgid "The folder does not exist."
+msgstr "Der Ordner existiert nicht."
+
+msgid "The parent folder does not exist."
+msgstr "Der übergeordnete Ordner existiert nicht."
+
+msgid "The category does not exist."
+msgstr "Die Kategorie existiert nicht."
+
+msgid "The session has expired. Reload the page."
+msgstr "Die Sitzung ist abgelaufen. Laden Sie die Seite neu."
+
+msgid ""
+"Folders are created automatically when needed. If you upload files with a "
+"folder open, they always go to that folder."
+msgstr ""
+"Ordner werden bei Bedarf automatisch angelegt. Wenn Sie Dateien bei "
+"geöffnetem Ordner hochladen, landen sie immer in diesem Ordner."
+
+msgid ""
+"Categories group folders by color (for example: Client, Project, Brand). In "
+"the tree you can filter folders by category."
+msgstr ""
+"Kategorien gruppieren Ordner nach Farbe (zum Beispiel: Kunde, Projekt, "
+"Marke). Im Baum können Sie Ordner nach Kategorie filtern."
+
+msgid ""
+"Thumbnails overlapped the folder bar in the media window when the list was "
+"short."
+msgstr ""
+"Miniaturen überlagerten im Medienfenster die Ordnerleiste, wenn die Liste "
+"kurz war."
+
+msgid "Uploads will go to:"
+msgstr "Uploads gehen nach:"
+
+msgid "Reading folders…"
+msgstr "Ordner werden gelesen …"
+
+msgid "Take your files with you"
+msgstr "Nehmen Sie Ihre Dateien mit"
+
+msgid ""
+"You decide in “Settings and categories”: administrators, editors or anyone "
+"who can upload files. Everyone can move their own files."
+msgstr ""
+"Sie entscheiden unter „Einstellungen und Kategorien“: Administratoren, "
+"Redakteure oder jeder, der Dateien hochladen darf. Jeder kann seine eigenen "
+"Dateien verschieben."
+
+msgid ""
+"Whatever you upload with a folder open is saved there. The panel footer "
+"reminds you of the destination."
+msgstr ""
+"Alles, was Sie bei geöffnetem Ordner hochladen, wird dort gespeichert. Die "
+"Fußzeile des Panels erinnert Sie an das Ziel."
+
+msgid ""
+"Files uploaded from a WooCommerce product go to “Products / product name”"
+msgstr ""
+"Dateien, die von einem WooCommerce-Produkt hochgeladen werden, landen in "
+"„Produkte / Produktname“"
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "Manual (drag folders to order them)"
+msgstr "Manuell (Ordner zum Sortieren ziehen)"
+
+msgid ""
+"Shift+click selects a range, Ctrl/Cmd+click individual folders, or turn on "
+"checkbox mode with the header icon. Then click “Delete” (or Del). Esc "
+"cancels."
+msgstr ""
+"Umschalt+Klick wählt einen Bereich, Strg/Cmd+Klick einzelne Ordner, oder "
+"aktivieren Sie den Kontrollkästchen-Modus über das Symbol in der Kopfzeile. "
+"Dann auf „Löschen“ klicken (oder Entf). Esc bricht ab."
+
+msgid "Improvement"
+msgstr "Verbesserung"
+
+msgid "Context menu"
+msgstr "Kontextmenü"
+
+msgid "Show folders"
+msgstr "Ordner anzeigen"
+
+msgid ""
+"Show the folder tree in the front-end media picker (Divi Visual Builder and "
+"similar)"
+msgstr ""
+"Ordnerbaum in der Frontend-Medienauswahl anzeigen (Divi Visual Builder und "
+"ähnliche)"
+
+msgid "Move to folder…"
+msgstr "In Ordner verschieben …"
+
+msgid "Move to this folder"
+msgstr "In diesen Ordner verschieben"
+
+msgid "Move to…"
+msgstr "Verschieben nach …"
+
+msgid "Moved"
+msgstr "Verschoben"
+
+msgid "No folder matches."
+msgstr "Kein Ordner passt."
+
+msgid "Depth levels"
+msgstr "Verschachtelungstiefe"
+
+msgid "There are no files to import."
+msgstr "Es gibt keine Dateien zu importieren."
+
+msgid "There is nothing to undo."
+msgstr "Es gibt nichts rückgängig zu machen."
+
+msgid "The action could not be completed."
+msgstr "Die Aktion konnte nicht abgeschlossen werden."
+
+msgid "No FileBird data was found in this database."
+msgstr "In dieser Datenbank wurden keine FileBird-Daten gefunden."
+
+msgid "No FileBird data was found."
+msgstr "Es wurden keine FileBird-Daten gefunden."
+
+msgid "%d files could not be uploaded:"
+msgstr "%d Dateien konnten nicht hochgeladen werden:"
+
+msgid "The import could not be completed."
+msgstr "Der Import konnte nicht abgeschlossen werden."
+
+msgid "A folder cannot be moved inside one of its own subfolders."
+msgstr ""
+"Ein Ordner kann nicht in einen seiner eigenen Unterordner verschoben werden."
+
+msgid ""
+"You do not have permission to create folders, so a structure cannot be "
+"imported."
+msgstr ""
+"Sie haben keine Berechtigung, Ordner anzulegen, daher kann keine Struktur "
+"importiert werden."
+
+msgid "You do not have permission for this action."
+msgstr "Sie haben keine Berechtigung für diese Aktion."
+
+msgid "I can’t see the tree in the front-end builder"
+msgstr "Ich sehe den Baum im Frontend-Builder nicht"
+
+msgid ""
+"No, it belongs to one only. To group them another way, use folder "
+"categories."
+msgstr ""
+"Nein, sie gehört nur zu einem. Um anders zu gruppieren, nutzen Sie "
+"Ordnerkategorien."
+
+msgid ""
+"No. Folders are an organization layer; files stay where they were on the "
+"server."
+msgstr ""
+"Nein. Ordner sind eine Organisationsebene; die Dateien bleiben auf dem "
+"Server dort, wo sie waren."
+
+msgid "No. The files become “No folder” and the subfolders move up one level."
+msgstr ""
+"Nein. Die Dateien werden zu „Kein Ordner“ und die Unterordner rücken eine "
+"Ebene nach oben."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Category name"
+msgstr "Kategoriename"
+
+msgid "What’s new"
+msgstr "Neuigkeiten"
+
+msgid "What’s new in recent versions"
+msgstr "Neuigkeiten der letzten Versionen"
+
+msgid "New folder"
+msgstr "Neuer Ordner"
+
+msgid "New category"
+msgstr "Neue Kategorie"
+
+msgid "New category…"
+msgstr "Neue Kategorie …"
+
+msgid ""
+"New “Tools” tab: export and import the folder structure, delete empty "
+"folders and recalculate counters."
+msgstr ""
+"Neuer Tab „Werkzeuge“: Ordnerstruktur exportieren und importieren, leere "
+"Ordner löschen und Zähler neu berechnen."
+
+msgid "New “What’s new” tab with the change history of recent versions."
+msgstr ""
+"Neuer Tab „Neuigkeiten“ mit dem Änderungsverlauf der letzten Versionen."
+
+msgid "New subfolder"
+msgstr "Neuer Unterordner"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "Hide folders"
+msgstr "Ordner ausblenden"
+
+msgid "Skipped (file type not allowed or too large): %d"
+msgstr "Übersprungen (Dateityp nicht erlaubt oder zu groß): %d"
+
+msgid "Order updated"
+msgstr "Reihenfolge aktualisiert"
+
+msgid "Folder order"
+msgstr "Ordnerreihenfolge"
+
+msgid "Manual order"
+msgstr "Manuelle Reihenfolge"
+
+msgid ""
+"Manual folder order: drag a folder onto the edge of another one, or use "
+"“Move up” and “Move down” in its menu."
+msgstr ""
+"Manuelle Ordnerreihenfolge: Ziehen Sie einen Ordner auf den Rand eines "
+"anderen oder verwenden Sie „Nach oben“ und „Nach unten“ in seinem Menü."
+
+msgid ""
+"Progress panel during the import, with a summary of uploaded files, new "
+"folders, skipped and failed."
+msgstr ""
+"Fortschrittsanzeige während des Imports mit Zusammenfassung der "
+"hochgeladenen Dateien, neuen Ordner, übersprungenen und fehlgeschlagenen."
+
+msgid "Unknown import step."
+msgstr "Unbekannter Importschritt."
+
+msgid "Unknown step."
+msgstr "Unbekannter Schritt."
+
+msgid "By date (year and month)"
+msgstr "Nach Datum (Jahr und Monat)"
+
+msgid "By file type (Images, Videos, Audio, Documents)"
+msgstr "Nach Dateityp (Bilder, Videos, Audio, Dokumente)"
+
+msgid "By the user who uploads the file"
+msgstr "Nach dem Benutzer, der die Datei hochlädt"
+
+msgid "Frequently asked questions"
+msgstr "Häufig gestellte Fragen"
+
+msgid ""
+"Ready for the official WordPress.org plugin directory (edition without its "
+"own updater)."
+msgstr ""
+"Bereit für das offizielle WordPress.org-Plugin-Verzeichnis (Edition ohne "
+"eigenen Updater)."
+
+msgid ""
+"First release: folders and subfolders, color categories, drag and drop and a"
+" tree integrated into the media window of Divi, Elementor and Gutenberg."
+msgstr ""
+"Erste Version: Ordner und Unterordner, Farbkategorien, Drag & Drop und ein "
+"in das Medienfenster von Divi, Elementor und Gutenberg integrierter Baum."
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid ""
+"Click the “+” button in the panel, name it and, if you want, choose a parent"
+" folder and a category."
+msgstr ""
+"Klicken Sie im Panel auf „+“, geben Sie einen Namen ein und wählen Sie "
+"optional einen übergeordneten Ordner und eine Kategorie."
+
+msgid "Who can create, rename and delete folders"
+msgstr "Wer Ordner erstellen, umbenennen und löschen darf"
+
+msgid "What you can do"
+msgstr "Was Sie tun können"
+
+msgid "Recalculate folder counters"
+msgstr "Ordnerzähler neu berechnen"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid ""
+"Folders with the same name and location are reused, without duplicating "
+"them. Files are uploaded again: WordPress does not detect duplicates, so "
+"avoid repeating the same folder."
+msgstr ""
+"Ordner mit gleichem Namen und Speicherort werden wiederverwendet, ohne sie "
+"zu duplizieren. Dateien werden erneut hochgeladen: WordPress erkennt keine "
+"Duplikate, vermeiden Sie also, denselben Ordner zu wiederholen."
+
+msgid "Select several folders"
+msgstr "Mehrere Ordner auswählen"
+
+msgid "Multiple selection"
+msgstr "Mehrfachauswahl"
+
+msgid ""
+"Multiple folder selection: Shift+click for a range, Ctrl/Cmd+click for "
+"individual folders, or the header checkbox mode. Delete all the selected "
+"ones at once (files are not deleted)."
+msgstr ""
+"Mehrfachauswahl von Ordnern: Umschalt+Klick für einen Bereich, "
+"Strg/Cmd+Klick für einzelne Ordner oder der Kontrollkästchen-Modus der "
+"Kopfzeile. Alle ausgewählten auf einmal löschen (Dateien werden nicht "
+"gelöscht)."
+
+msgid "No folder"
+msgstr "Kein Ordner"
+
+msgid "No category"
+msgstr "Keine Kategorie"
+
+msgid "No permission."
+msgstr "Keine Berechtigung."
+
+msgid ""
+"Overwrite files that are already in an Atelier de Medios folder (by default "
+"they are respected)."
+msgstr ""
+"Dateien überschreiben, die bereits in einem Atelier-de-Medios-Ordner liegen "
+"(standardmäßig werden sie beibehalten)."
+
+msgid "Administrators only"
+msgstr "Nur Administratoren"
+
+msgid "Subfolders"
+msgstr "Unterordner"
+
+msgid "Automatic upload"
+msgstr "Automatischer Upload"
+
+msgid "Automatic upload to folders"
+msgstr "Automatischer Upload in Ordner"
+
+msgid ""
+"Automatic upload to folders: by file type, date, user or, in WooCommerce, to"
+" each product’s folder."
+msgstr ""
+"Automatischer Upload in Ordner: nach Dateityp, Datum, Benutzer oder, in "
+"WooCommerce, in den Ordner jedes Produkts."
+
+msgid "Uploads to the active folder"
+msgstr "Uploads in den aktiven Ordner"
+
+msgid "Uploading %1$d of %2$d"
+msgstr "Lade %1$d von %2$d hoch"
+
+msgid "Move up"
+msgstr "Nach oben"
+
+msgid ""
+"Yes. Go to the “Import from FileBird” tab, analyze and import. The hierarchy"
+" and the location of each file are kept; FileBird is not modified."
+msgstr ""
+"Ja. Gehen Sie zum Tab „Aus FileBird importieren“, analysieren und "
+"importieren Sie. Hierarchie und Speicherort jeder Datei bleiben erhalten; "
+"FileBird wird nicht verändert."
+
+msgid "All"
+msgstr "Alle"
+
+msgid ""
+"As many as you want, at any level. They are virtual: your files and their "
+"URLs never change."
+msgstr ""
+"So viele Sie möchten, auf jeder Ebene. Sie sind virtuell: Ihre Dateien und "
+"deren URLs ändern sich nie."
+
+msgid "There are no categories yet."
+msgstr "Es gibt noch keine Kategorien."
+
+msgid "All files"
+msgstr "Alle Dateien"
+
+msgid "Everyone who can upload files can move their files between folders."
+msgstr ""
+"Jeder, der Dateien hochladen darf, kann seine Dateien zwischen Ordnern "
+"verschieben."
+
+msgid ""
+"Brings to Atelier de Medios the folders, subfolders and the location of each"
+" file you already have in FileBird. FileBird is not modified or deleted, and"
+" it works even if it is deactivated. If you repeat the import, folders are "
+"not duplicated."
+msgstr ""
+"Übernimmt in Atelier de Medios die Ordner, Unterordner und den Speicherort "
+"jeder Datei, die Sie bereits in FileBird haben. FileBird wird weder "
+"verändert noch gelöscht und funktioniert auch deaktiviert. Wenn Sie den "
+"Import wiederholen, werden Ordner nicht dupliziert."
+
+msgid ""
+"Your media library, organized your way: folders, categories and drag and "
+"drop, also inside Divi, Elementor and Gutenberg."
+msgstr ""
+"Ihre Mediathek, so organisiert, wie Sie es wollen: Ordner, Kategorien und "
+"Drag & Drop, auch in Divi, Elementor und Gutenberg."
+
+msgid ""
+"A folder is empty when neither it nor its subfolders contain files. No file "
+"is deleted."
+msgstr ""
+"Ein Ordner ist leer, wenn weder er noch seine Unterordner Dateien enthalten."
+" Es wird keine Datei gelöscht."
+
+msgid "A folder cannot be inside itself."
+msgstr "Ein Ordner kann nicht in sich selbst liegen."
+
+msgid ""
+"Go to Media → Library (grid or list). The “Folders” panel appears on the "
+"left."
+msgstr ""
+"Gehen Sie zu Medien → Mediathek (Raster oder Liste). Links erscheint das "
+"Panel „Ordner“."
+
+msgid "View the library"
+msgstr "Mediathek ansehen"
+
+msgid "Installed version"
+msgstr "Installierte Version"
+
+msgid "List view"
+msgstr "Listenansicht"
+
+msgid "Videos"
+msgstr "Videos"
+
+msgid "A folder with that name already exists in this location."
+msgstr "Ein Ordner mit diesem Namen existiert an dieser Stelle bereits."
+
+msgid "A category with that name already exists."
+msgstr "Eine Kategorie mit diesem Namen existiert bereits."
+
+msgid "files assigned"
+msgstr "Dateien zugeordnet"
+
+msgid "organized files found in FileBird."
+msgstr "organisierte Dateien in FileBird gefunden."
+
+msgid "folders with errors"
+msgstr "Ordner mit Fehlern"
+
+msgid "folders created"
+msgstr "Ordner angelegt"
+
+msgid "folders and"
+msgstr "Ordner und"
+
+msgid "respected"
+msgstr "beibehalten"
+
+msgid "reused"
+msgstr "wiederverwendet"
+
+msgid "Do the URLs of my images change?"
+msgstr "Ändern sich die URLs meiner Bilder?"
+
+msgid ""
+"Delete %d folders? Files are NOT deleted: they will become “No folder”. "
+"Subfolders that are not selected will move up one level."
+msgstr ""
+"%d Ordner löschen? Dateien werden NICHT gelöscht: Sie werden zu „Kein "
+"Ordner“. Nicht ausgewählte Unterordner rücken eine Ebene nach oben."
+
+msgid ""
+"Delete this category? Folders using it will be left without a category."
+msgstr ""
+"Diese Kategorie löschen? Ordner, die sie verwenden, bleiben ohne Kategorie."
+
+msgid ""
+"Delete the folder “%s”? Files are NOT deleted: they will become “No folder”."
+" Subfolders will move up one level."
+msgstr ""
+"Den Ordner „%s“ löschen? Dateien werden NICHT gelöscht: Sie werden zu „Kein "
+"Ordner“. Unterordner rücken eine Ebene nach oben."
+
+msgid ""
+"Delete the category “%s”? Folders using it will be left without a category."
+msgstr ""
+"Die Kategorie „%s“ löschen? Ordner, die sie verwenden, bleiben ohne "
+"Kategorie."
+
+msgid ""
+"Delete all empty folders? Folders with files, or with subfolders that have "
+"them, are not touched."
+msgstr ""
+"Alle leeren Ordner löschen? Ordner mit Dateien oder mit Unterordnern, die "
+"welche enthalten, bleiben unberührt."
+
+msgid "Can I bring my folders from FileBird?"
+msgstr "Kann ich meine Ordner aus FileBird übernehmen?"
+
+msgid "Who can create or delete folders?"
+msgstr "Wer darf Ordner erstellen oder löschen?"
+
+msgid "What happens if I drag a folder that already exists?"
+msgstr "Was passiert, wenn ich einen bereits vorhandenen Ordner ziehe?"
+
+msgid "If I delete a folder, do I lose images?"
+msgstr "Verliere ich Bilder, wenn ich einen Ordner lösche?"
+
+msgid "Can a file be in two folders?"
+msgstr "Kann eine Datei in zwei Ordnern sein?"
+
+msgid "Use them in your builders"
+msgstr "Nutzen Sie sie in Ihren Buildern"
+
+msgid ""
+"Use it if the number of files shown by a folder does not match its contents."
+msgstr ""
+"Verwenden Sie es, wenn die von einem Ordner angezeigte Dateianzahl nicht zu "
+"seinem Inhalt passt."
+
+msgid "Checking… %1$d of %2$d"
+msgstr "Prüfe … %1$d von %2$d"
+
+msgid "Files whose file is missing on the server: %d"
+msgstr "Dateien, deren Datei auf dem Server fehlt: %d"
+
+msgid "No missing files were found."
+msgstr "Es wurden keine fehlenden Dateien gefunden."
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Missing files"
+msgstr "Fehlende Dateien"
+
+msgid "Look for missing files"
+msgstr "Nach fehlenden Dateien suchen"
+
+msgid ""
+"Finds library entries whose file no longer exists on the server. Files "
+"stored outside the server by an offload plugin may be listed too. Nothing is"
+" deleted."
+msgstr ""
+"Findet Mediathek-Einträge, deren Datei auf dem Server nicht mehr existiert. "
+"Dateien, die ein Offload-Plugin außerhalb des Servers speichert, können "
+"ebenfalls aufgelistet werden. Es wird nichts gelöscht."
+
+msgid "Folder color…"
+msgstr "Ordnerfarbe …"
+
+msgid "Use the category color"
+msgstr "Kategoriefarbe verwenden"
+
+msgid "Pin to top"
+msgstr "Oben anheften"
+
+msgid "Unpin"
+msgstr "Lösen"
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "%d folders moved"
+msgstr "%d Ordner verschoben"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "Cancel import"
+msgstr "Import abbrechen"
+
+msgid "Retry failed"
+msgstr "Fehlgeschlagene wiederholen"
+
+msgid "Import cancelled"
+msgstr "Import abgebrochen"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Already in the folder (skipped): %d"
+msgstr "Bereits im Ordner (übersprungen): %d"
+
+msgid "Also allow these roles"
+msgstr "Auch diese Rollen zulassen"
+
+msgid ""
+"These roles can also create, rename and delete folders, whatever you chose "
+"above. They must be able to upload files."
+msgstr ""
+"Diese Rollen dürfen unabhängig von der obigen Auswahl ebenfalls Ordner "
+"erstellen, umbenennen und löschen. Sie müssen Dateien hochladen können."
+
+msgid ""
+"The interface is now in English by default with the Spanish translation "
+"included; the plugin follows the WordPress language."
+msgstr ""
+"Die Oberfläche ist jetzt standardmäßig auf Englisch, die spanische "
+"Übersetzung ist enthalten; das Plugin folgt der WordPress-Sprache."
+
+msgid ""
+"Accessibility: the tree uses WAI-ARIA roles, can be navigated with the arrow"
+" keys and its menus work from the keyboard."
+msgstr ""
+"Barrierefreiheit: Der Baum nutzt WAI-ARIA-Rollen, ist mit den Pfeiltasten "
+"bedienbar und seine Menüs funktionieren per Tastatur."
+
+msgid "Move several selected folders at once with “Move to…”."
+msgstr ""
+"Verschieben Sie mehrere ausgewählte Ordner auf einmal mit „Verschieben nach "
+"…“."
+
+msgid ""
+"Own color for each folder, and a “Favorites” block at the top of the tree."
+msgstr "Eigene Farbe für jeden Ordner und ein Block „Favoriten“ oben im Baum."
+
+msgid ""
+"Permissions by role: choose which roles can create, rename and delete "
+"folders."
+msgstr ""
+"Berechtigungen nach Rolle: Legen Sie fest, welche Rollen Ordner erstellen, "
+"umbenennen und löschen dürfen."
+
+msgid "Tools: look for library entries whose file is missing on the server."
+msgstr ""
+"Werkzeuge: Suchen Sie Mediathek-Einträge, deren Datei auf dem Server fehlt."
+
+msgid ""
+"Importing from your computer can be paused, cancelled and retried, skips "
+"files that already exist in the folder, and the list view refreshes without "
+"reloading the page."
+msgstr ""
+"Der Import vom Computer kann pausiert, abgebrochen und wiederholt werden, "
+"überspringt bereits im Ordner vorhandene Dateien, und die Listenansicht "
+"aktualisiert sich ohne Neuladen der Seite."

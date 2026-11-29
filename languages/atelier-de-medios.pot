@@ -1,0 +1,1054 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atelier de Medios 1.8.0\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: atelier-de-medios\n"
+
+msgid "%1$d files uploaded · %2$d new folders"
+msgstr ""
+
+msgid ""
+"%1$d folders · %2$d files in the library · %3$d without a folder. Folders "
+"are virtual: they never move or rename files on the server, so your image "
+"URLs never change."
+msgstr ""
+
+msgid "%d file moved to the folder."
+msgid_plural "%d files moved to the folder."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d files"
+msgstr ""
+
+msgid ""
+"%d files could not be deleted due to missing permissions and were left "
+"without a folder"
+msgstr ""
+
+msgid "%d folders deleted"
+msgstr ""
+
+msgid "%d selected"
+msgstr ""
+
+msgid "%s (restored)"
+msgstr ""
+
+msgid "(Root)"
+msgstr ""
+
+msgid "1 file"
+msgstr ""
+
+msgid "1. Analyze FileBird"
+msgstr ""
+
+msgid "2. Import now"
+msgstr ""
+
+msgid "Open the library"
+msgstr ""
+
+msgid "Action undone"
+msgstr ""
+
+msgid "Updates from the WordPress Plugins screen, through GitHub Releases."
+msgstr ""
+
+msgid ""
+"Enable it in Settings, or just drag a folder onto the top or bottom edge of "
+"another one. You can also use “Move up” and “Move down” in the folder menu."
+msgstr ""
+
+msgid ""
+"Group folders by Client, Project, Brand… Each category tints its folders, "
+"and the pills above the tree filter by it."
+msgstr ""
+
+msgid ""
+"Right now: %1$d folders · %2$d files in the library · %3$d without a folder."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "General settings"
+msgstr ""
+
+msgid "Settings and categories"
+msgstr ""
+
+msgid "When opening a folder, also show the files from its subfolders"
+msgstr ""
+
+msgid ""
+"When deleting folders you can also tick the option to delete the files they "
+"contain (by default files are not deleted)."
+msgstr ""
+
+msgid "Alphabetical"
+msgstr ""
+
+msgid "Back up the database before importing."
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid ""
+"Files onto folders and folders onto folders. Dropping on “All files” moves a"
+" folder to the root; dropping on “No folder” takes files out of their "
+"folder."
+msgstr ""
+
+msgid ""
+"Drag a folder from your computer or an external drive onto the tree: folders"
+" and subfolders are created with the same names and the images are uploaded "
+"to each one. If you drop it onto a folder, it is created inside it."
+msgstr ""
+
+msgid ""
+"Drag one or more files onto the folder. With “Multiple selection” you can "
+"move many at once."
+msgstr ""
+
+msgid ""
+"Dragging files from your computer also works in the Media list view: they "
+"are uploaded to the folder you drop onto, or to the current folder if you "
+"drop outside the tree, instead of opening in the browser."
+msgstr ""
+
+msgid "Drag and drop"
+msgstr ""
+
+msgid "Atelier de Medios"
+msgstr ""
+
+msgid "Audio"
+msgstr ""
+
+msgid "Add category"
+msgstr ""
+
+msgid "There are no folders yet. Create the first one with “+”."
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Folder search"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Search folder…"
+msgstr ""
+
+msgid ""
+"Each folder, “All files” and “No folder” show how many files they contain."
+msgstr ""
+
+msgid "Change category"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid ""
+"Upload a previously exported file. Folders that already exist are reused "
+"(not duplicated) and files that cannot be found are skipped."
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Destination folder"
+msgstr ""
+
+msgid "Folder deleted"
+msgstr ""
+
+msgid "Folder moved"
+msgstr ""
+
+msgid "Parent folder"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Media folders"
+msgstr ""
+
+msgid "Empty folders"
+msgstr ""
+
+msgid "Empty folders deleted: %d."
+msgstr ""
+
+msgid "Folders and subfolders"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Category deleted."
+msgstr ""
+
+msgid "Category saved."
+msgstr ""
+
+msgid "Color categories"
+msgstr ""
+
+msgid "Folder categories"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid ""
+"Right-click (or the “⋯” button) on a folder: new subfolder, rename, change "
+"category, move and delete. F2 renames."
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid ""
+"“Folder” column and the “Move to folder…” bulk action to reorganize many "
+"files at once."
+msgstr ""
+
+msgid "Page builder compatibility"
+msgstr ""
+
+msgid ""
+"In “Settings and categories”, check that “Visual builders” is enabled and "
+"that you open the “Media Library” tab of the window."
+msgstr ""
+
+msgid ""
+"With manual order, drag a folder onto the top or bottom edge of another one,"
+" or use “Move up” and “Move down” in its menu."
+msgstr ""
+
+msgid "Keep the folder order"
+msgstr ""
+
+msgid "Visual builders"
+msgstr ""
+
+msgid "Counters"
+msgstr ""
+
+msgid "Counters recalculated."
+msgstr ""
+
+msgid "Collapse all"
+msgstr ""
+
+msgid "Fix"
+msgstr ""
+
+msgid "Create your first folder"
+msgstr ""
+
+msgid "Creating folders…"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Anyone who can upload files"
+msgstr ""
+
+msgid ""
+"Code reviewed with Plugin Check, the official WordPress tool: translatable "
+"strings, input sanitization and documented database queries."
+msgstr ""
+
+msgid "Invalid import data."
+msgstr ""
+
+msgid "Too many folders at once (maximum 500)."
+msgstr ""
+
+msgid "Too many folders in a single import (maximum 3000)."
+msgstr ""
+
+msgid "Disabled: new files are left without a folder"
+msgstr ""
+
+msgid ""
+"Download a file with your folders, their categories and their order. It "
+"works as a backup of your organization and to take it to another site. Files"
+" are identified by their path inside uploads, so they are reassigned "
+"automatically if the other site has the same files."
+msgstr ""
+
+msgid "Download structure (.json)"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid ""
+"Undo: after deleting folders, moving folders or moving files, an “Undo” "
+"notice appears for a few seconds (also with Ctrl+Z)."
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid ""
+"After deleting folders or moving folders or files, click “Undo” in the "
+"notice or press Ctrl+Z (available for a few minutes)."
+msgstr ""
+
+msgid "File details"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Editors and administrators"
+msgstr ""
+
+msgid "The file is not a valid Atelier de Medios export."
+msgstr ""
+
+msgid "The plugin author is listed as Ismael GPH."
+msgstr ""
+
+msgid ""
+"Deleting files together with their folders is done in batches with progress,"
+" with no risk of exhausting the server time even with thousands of files."
+msgstr ""
+
+msgid "The WordPress uploader is not available on this screen."
+msgstr ""
+
+msgid ""
+"The internal identifier becomes “atelier-de-medios”: the plugin folder and "
+"its main file are renamed."
+msgstr ""
+
+msgid "The name cannot be empty."
+msgstr ""
+
+msgid ""
+"The tree is integrated into the native WordPress media window, the same one "
+"used by Divi (including its Visual Builder), Elementor, Gutenberg and most "
+"plugins. Wherever the “Media Library” opens to pick an image, you will see "
+"your folders."
+msgstr ""
+
+msgid ""
+"The tree and the counters are cached and only recalculated when something "
+"changes: the library loads faster with many folders and files."
+msgstr ""
+
+msgid "Choose a destination folder…"
+msgstr ""
+
+msgid "Choose a destination folder before moving the files."
+msgstr ""
+
+msgid "Deleting files… %d left"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete %d selected folders"
+msgstr ""
+
+msgid "Delete %d empty folders"
+msgstr ""
+
+msgid "Delete folder"
+msgstr ""
+
+msgid ""
+"Delete folders, categories and settings when the plugin is deleted (files "
+"are never deleted)"
+msgstr ""
+
+msgid ""
+"Also delete the files in these folders and their subfolders (permanent, "
+"cannot be undone)"
+msgstr ""
+
+msgid "Get started in 4 steps"
+msgstr ""
+
+msgid ""
+"In Settings you can make new files sort themselves by type, date, user or "
+"WooCommerce product."
+msgstr ""
+
+msgid ""
+"In Divi, Elementor or Gutenberg, when you pick an image you will see the "
+"same tree in the media window: choose a folder and that’s it."
+msgstr ""
+
+msgid ""
+"In Media (grid), the folder tree was cut off at the bottom when opening a "
+"folder with few files."
+msgstr ""
+
+msgid ""
+"In the admin area (Elementor, Divi in backend mode, Gutenberg, ACF…) the "
+"tree always appears."
+msgstr ""
+
+msgid ""
+"In the details panel of any file, the “Folder” field lets you change it "
+"without leaving the window."
+msgstr ""
+
+msgid ""
+"“Check for updates” link in the plugin row to check immediately whether "
+"there is a new version."
+msgstr ""
+
+msgid "Unexpected error."
+msgstr ""
+
+msgid ""
+"Type in “Search folder…” and the tree narrows down to the matches, with "
+"their path."
+msgstr ""
+
+msgid ""
+"These are the changes of the last four releases: what is new, improvements "
+"and fixes."
+msgstr ""
+
+msgid "Expand all"
+msgstr ""
+
+msgid "Export the structure"
+msgstr ""
+
+msgid "The folders step is missing. Start the import again."
+msgstr ""
+
+msgid "Filter by category"
+msgstr ""
+
+msgid "Manage categories"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "User guide"
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "Import complete"
+msgstr ""
+
+msgid "Import complete."
+msgstr ""
+
+msgid ""
+"Import complete: %1$d new folders, %2$d files assigned, %3$d files not found"
+" in this library."
+msgstr ""
+
+msgid ""
+"FileBird importer: brings folders, subfolders and the location of each file "
+"without modifying FileBird."
+msgstr ""
+
+msgid "Importing folders…"
+msgstr ""
+
+msgid "Importing… %1$d of %2$d"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Import folders from your computer"
+msgstr ""
+
+msgid ""
+"Import folders from your computer: drag a folder from your computer or an "
+"external drive onto the tree and folders and subfolders are created with the"
+" same names, uploading each image to its folder."
+msgstr ""
+
+msgid "Import from FileBird"
+msgstr ""
+
+msgid "Import a structure"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Include which folder each file is in"
+msgstr ""
+
+msgid "Go to the library"
+msgstr ""
+
+msgid "The destination folder does not exist."
+msgstr ""
+
+msgid "The folder does not exist."
+msgstr ""
+
+msgid "The parent folder does not exist."
+msgstr ""
+
+msgid "The category does not exist."
+msgstr ""
+
+msgid "The session has expired. Reload the page."
+msgstr ""
+
+msgid ""
+"Folders are created automatically when needed. If you upload files with a "
+"folder open, they always go to that folder."
+msgstr ""
+
+msgid ""
+"Categories group folders by color (for example: Client, Project, Brand). In "
+"the tree you can filter folders by category."
+msgstr ""
+
+msgid ""
+"Thumbnails overlapped the folder bar in the media window when the list was "
+"short."
+msgstr ""
+
+msgid "Uploads will go to:"
+msgstr ""
+
+msgid "Reading folders…"
+msgstr ""
+
+msgid "Take your files with you"
+msgstr ""
+
+msgid ""
+"You decide in “Settings and categories”: administrators, editors or anyone "
+"who can upload files. Everyone can move their own files."
+msgstr ""
+
+msgid ""
+"Whatever you upload with a folder open is saved there. The panel footer "
+"reminds you of the destination."
+msgstr ""
+
+msgid ""
+"Files uploaded from a WooCommerce product go to “Products / product name”"
+msgstr ""
+
+msgid "Maintenance"
+msgstr ""
+
+msgid "Manual (drag folders to order them)"
+msgstr ""
+
+msgid ""
+"Shift+click selects a range, Ctrl/Cmd+click individual folders, or turn on "
+"checkbox mode with the header icon. Then click “Delete” (or Del). Esc "
+"cancels."
+msgstr ""
+
+msgid "Improvement"
+msgstr ""
+
+msgid "Context menu"
+msgstr ""
+
+msgid "Show folders"
+msgstr ""
+
+msgid ""
+"Show the folder tree in the front-end media picker (Divi Visual Builder and "
+"similar)"
+msgstr ""
+
+msgid "Move to folder…"
+msgstr ""
+
+msgid "Move to this folder"
+msgstr ""
+
+msgid "Move to…"
+msgstr ""
+
+msgid "Moved"
+msgstr ""
+
+msgid "No folder matches."
+msgstr ""
+
+msgid "Depth levels"
+msgstr ""
+
+msgid "There are no files to import."
+msgstr ""
+
+msgid "There is nothing to undo."
+msgstr ""
+
+msgid "The action could not be completed."
+msgstr ""
+
+msgid "No FileBird data was found in this database."
+msgstr ""
+
+msgid "No FileBird data was found."
+msgstr ""
+
+msgid "%d files could not be uploaded:"
+msgstr ""
+
+msgid "The import could not be completed."
+msgstr ""
+
+msgid "A folder cannot be moved inside one of its own subfolders."
+msgstr ""
+
+msgid ""
+"You do not have permission to create folders, so a structure cannot be "
+"imported."
+msgstr ""
+
+msgid "You do not have permission for this action."
+msgstr ""
+
+msgid "I can’t see the tree in the front-end builder"
+msgstr ""
+
+msgid ""
+"No, it belongs to one only. To group them another way, use folder "
+"categories."
+msgstr ""
+
+msgid ""
+"No. Folders are an organization layer; files stay where they were on the "
+"server."
+msgstr ""
+
+msgid "No. The files become “No folder” and the subfolders move up one level."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Category name"
+msgstr ""
+
+msgid "What’s new"
+msgstr ""
+
+msgid "What’s new in recent versions"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "New category"
+msgstr ""
+
+msgid "New category…"
+msgstr ""
+
+msgid ""
+"New “Tools” tab: export and import the folder structure, delete empty "
+"folders and recalculate counters."
+msgstr ""
+
+msgid "New “What’s new” tab with the change history of recent versions."
+msgstr ""
+
+msgid "New subfolder"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Hide folders"
+msgstr ""
+
+msgid "Skipped (file type not allowed or too large): %d"
+msgstr ""
+
+msgid "Order updated"
+msgstr ""
+
+msgid "Folder order"
+msgstr ""
+
+msgid "Manual order"
+msgstr ""
+
+msgid ""
+"Manual folder order: drag a folder onto the edge of another one, or use "
+"“Move up” and “Move down” in its menu."
+msgstr ""
+
+msgid ""
+"Progress panel during the import, with a summary of uploaded files, new "
+"folders, skipped and failed."
+msgstr ""
+
+msgid "Unknown import step."
+msgstr ""
+
+msgid "Unknown step."
+msgstr ""
+
+msgid "By date (year and month)"
+msgstr ""
+
+msgid "By file type (Images, Videos, Audio, Documents)"
+msgstr ""
+
+msgid "By the user who uploads the file"
+msgstr ""
+
+msgid "Frequently asked questions"
+msgstr ""
+
+msgid ""
+"Ready for the official WordPress.org plugin directory (edition without its "
+"own updater)."
+msgstr ""
+
+msgid ""
+"First release: folders and subfolders, color categories, drag and drop and a"
+" tree integrated into the media window of Divi, Elementor and Gutenberg."
+msgstr ""
+
+msgid "Products"
+msgstr ""
+
+msgid ""
+"Click the “+” button in the panel, name it and, if you want, choose a parent"
+" folder and a category."
+msgstr ""
+
+msgid "Who can create, rename and delete folders"
+msgstr ""
+
+msgid "What you can do"
+msgstr ""
+
+msgid "Recalculate folder counters"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid ""
+"Folders with the same name and location are reused, without duplicating "
+"them. Files are uploaded again: WordPress does not detect duplicates, so "
+"avoid repeating the same folder."
+msgstr ""
+
+msgid "Select several folders"
+msgstr ""
+
+msgid "Multiple selection"
+msgstr ""
+
+msgid ""
+"Multiple folder selection: Shift+click for a range, Ctrl/Cmd+click for "
+"individual folders, or the header checkbox mode. Delete all the selected "
+"ones at once (files are not deleted)."
+msgstr ""
+
+msgid "No folder"
+msgstr ""
+
+msgid "No category"
+msgstr ""
+
+msgid "No permission."
+msgstr ""
+
+msgid ""
+"Overwrite files that are already in an Atelier de Medios folder (by default "
+"they are respected)."
+msgstr ""
+
+msgid "Administrators only"
+msgstr ""
+
+msgid "Subfolders"
+msgstr ""
+
+msgid "Automatic upload"
+msgstr ""
+
+msgid "Automatic upload to folders"
+msgstr ""
+
+msgid ""
+"Automatic upload to folders: by file type, date, user or, in WooCommerce, to"
+" each product’s folder."
+msgstr ""
+
+msgid "Uploads to the active folder"
+msgstr ""
+
+msgid "Uploading %1$d of %2$d"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid ""
+"Yes. Go to the “Import from FileBird” tab, analyze and import. The hierarchy"
+" and the location of each file are kept; FileBird is not modified."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid ""
+"As many as you want, at any level. They are virtual: your files and their "
+"URLs never change."
+msgstr ""
+
+msgid "There are no categories yet."
+msgstr ""
+
+msgid "All files"
+msgstr ""
+
+msgid "Everyone who can upload files can move their files between folders."
+msgstr ""
+
+msgid ""
+"Brings to Atelier de Medios the folders, subfolders and the location of each"
+" file you already have in FileBird. FileBird is not modified or deleted, and"
+" it works even if it is deactivated. If you repeat the import, folders are "
+"not duplicated."
+msgstr ""
+
+msgid ""
+"Your media library, organized your way: folders, categories and drag and "
+"drop, also inside Divi, Elementor and Gutenberg."
+msgstr ""
+
+msgid ""
+"A folder is empty when neither it nor its subfolders contain files. No file "
+"is deleted."
+msgstr ""
+
+msgid "A folder cannot be inside itself."
+msgstr ""
+
+msgid ""
+"Go to Media → Library (grid or list). The “Folders” panel appears on the "
+"left."
+msgstr ""
+
+msgid "View the library"
+msgstr ""
+
+msgid "Installed version"
+msgstr ""
+
+msgid "List view"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "A folder with that name already exists in this location."
+msgstr ""
+
+msgid "A category with that name already exists."
+msgstr ""
+
+msgid "files assigned"
+msgstr ""
+
+msgid "organized files found in FileBird."
+msgstr ""
+
+msgid "folders with errors"
+msgstr ""
+
+msgid "folders created"
+msgstr ""
+
+msgid "folders and"
+msgstr ""
+
+msgid "respected"
+msgstr ""
+
+msgid "reused"
+msgstr ""
+
+msgid "Do the URLs of my images change?"
+msgstr ""
+
+msgid ""
+"Delete %d folders? Files are NOT deleted: they will become “No folder”. "
+"Subfolders that are not selected will move up one level."
+msgstr ""
+
+msgid ""
+"Delete this category? Folders using it will be left without a category."
+msgstr ""
+
+msgid ""
+"Delete the folder “%s”? Files are NOT deleted: they will become “No folder”."
+" Subfolders will move up one level."
+msgstr ""
+
+msgid ""
+"Delete the category “%s”? Folders using it will be left without a category."
+msgstr ""
+
+msgid ""
+"Delete all empty folders? Folders with files, or with subfolders that have "
+"them, are not touched."
+msgstr ""
+
+msgid "Can I bring my folders from FileBird?"
+msgstr ""
+
+msgid "Who can create or delete folders?"
+msgstr ""
+
+msgid "What happens if I drag a folder that already exists?"
+msgstr ""
+
+msgid "If I delete a folder, do I lose images?"
+msgstr ""
+
+msgid "Can a file be in two folders?"
+msgstr ""
+
+msgid "Use them in your builders"
+msgstr ""
+
+msgid ""
+"Use it if the number of files shown by a folder does not match its contents."
+msgstr ""
+
+msgid "Checking… %1$d of %2$d"
+msgstr ""
+
+msgid "Files whose file is missing on the server: %d"
+msgstr ""
+
+msgid "No missing files were found."
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Missing files"
+msgstr ""
+
+msgid "Look for missing files"
+msgstr ""
+
+msgid ""
+"Finds library entries whose file no longer exists on the server. Files "
+"stored outside the server by an offload plugin may be listed too. Nothing is"
+" deleted."
+msgstr ""
+
+msgid "Folder color…"
+msgstr ""
+
+msgid "Use the category color"
+msgstr ""
+
+msgid "Pin to top"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "%d folders moved"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Cancel import"
+msgstr ""
+
+msgid "Retry failed"
+msgstr ""
+
+msgid "Import cancelled"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Already in the folder (skipped): %d"
+msgstr ""
+
+msgid "Also allow these roles"
+msgstr ""
+
+msgid ""
+"These roles can also create, rename and delete folders, whatever you chose "
+"above. They must be able to upload files."
+msgstr ""
+
+msgid ""
+"The interface is now in English by default with the Spanish translation "
+"included; the plugin follows the WordPress language."
+msgstr ""
+
+msgid ""
+"Accessibility: the tree uses WAI-ARIA roles, can be navigated with the arrow"
+" keys and its menus work from the keyboard."
+msgstr ""
+
+msgid "Move several selected folders at once with “Move to…”."
+msgstr ""
+
+msgid ""
+"Own color for each folder, and a “Favorites” block at the top of the tree."
+msgstr ""
+
+msgid ""
+"Permissions by role: choose which roles can create, rename and delete "
+"folders."
+msgstr ""
+
+msgid "Tools: look for library entries whose file is missing on the server."
+msgstr ""
+
+msgid ""
+"Importing from your computer can be paused, cancelled and retried, skips "
+"files that already exist in the folder, and the list view refreshes without "
+"reloading the page."
+msgstr ""

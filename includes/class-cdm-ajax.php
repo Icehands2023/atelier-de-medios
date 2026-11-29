@@ -7,17 +7,17 @@ defined( 'ABSPATH' ) || exit;
 class CDM_Ajax {
 
 	public static function init() {
-		foreach ( array( 'tree', 'create', 'rename', 'move_folder', 'delete', 'set_cat', 'assign', 'cat_save', 'cat_delete', 'import_tree', 'delete_many', 'purge_batch', 'undo', 'reorder' ) as $a ) {
+		foreach ( array( 'tree', 'create', 'rename', 'move_folder', 'delete', 'set_cat', 'assign', 'cat_save', 'cat_delete', 'import_tree', 'delete_many', 'purge_batch', 'undo', 'reorder', 'move_many', 'dup_check', 'set_color', 'set_fav' ) as $a ) {
 			add_action( 'wp_ajax_cdm_' . $a, array( __CLASS__, $a ) );
 		}
 	}
 
 	private static function guard( $manage = false ) {
 		if ( ! check_ajax_referer( 'cdm_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'La sesión ha caducado. Recarga la página.', 'atelier-de-medios' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'The session has expired. Reload the page.', 'atelier-de-medios' ) ), 403 );
 		}
 		if ( ! current_user_can( 'upload_files' ) || ( $manage && ! CDM_Folders::can_manage() ) ) {
-			wp_send_json_error( array( 'message' => __( 'No tienes permiso para esta acción.', 'atelier-de-medios' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'atelier-de-medios' ) ), 403 );
 		}
 	}
 
@@ -56,6 +56,74 @@ class CDM_Ajax {
 		self::done( $r, ( ! is_wp_error( $r ) && $undo ) ? array( 'undo' => $undo ) : array() );
 	}
 
+	/**
+	 * Indica qué archivos de una lista ya existen (mismo nombre) en su carpeta de destino.
+	 * Recibe items = JSON [[carpeta, nombre], ...] y devuelve los índices duplicados.
+	 */
+	public static function dup_check() {
+		self::guard();
+		$items = json_decode( (string) self::req( 'items', '[]' ), true );
+		$dups  = array();
+		if ( is_array( $items ) && count( $items ) <= 5000 ) {
+			$names = array();
+			foreach ( $items as $i => $it ) {
+				$folder = isset( $it[0] ) ? absint( $it[0] ) : 0;
+				if ( $folder && isset( $it[1] ) ) {
+					$names[ $folder ][ strtolower( sanitize_file_name( (string) $it[1] ) ) ][] = (int) $i;
+				}
+			}
+			foreach ( $names as $folder => $by_name ) {
+				$ids = get_posts(
+					array(
+						'post_type'      => 'attachment',
+						'post_status'    => 'inherit',
+						'posts_per_page' => 5000,
+						'fields'         => 'ids',
+						'no_found_rows'  => true,
+						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- comprobación puntual de duplicados en una carpeta.
+							array(
+								'taxonomy'         => CDM_Folders::TAX,
+								'terms'            => array( $folder ),
+								'include_children' => false,
+							),
+						),
+					)
+				);
+				foreach ( $ids as $pid ) {
+					$file = strtolower( str_replace( '-scaled.', '.', basename( (string) get_post_meta( $pid, '_wp_attached_file', true ) ) ) );
+					if ( isset( $by_name[ $file ] ) ) {
+						$dups = array_merge( $dups, $by_name[ $file ] );
+					}
+				}
+			}
+		}
+		wp_send_json_success( array( 'dups' => array_values( array_unique( $dups ) ) ) );
+	}
+
+	public static function move_many() {
+		self::guard( true );
+		$ids    = array_values( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) );
+		$parent = absint( self::req( 'parent', 0 ) );
+		if ( ! $ids ) {
+			self::done( new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) ) );
+		}
+		$undo  = CDM_Undo::snapshot_move_many( $ids );
+		$moved = 0;
+		$err   = null;
+		foreach ( $ids as $id ) {
+			$r = CDM_Folders::move( $id, $parent );
+			if ( is_wp_error( $r ) ) {
+				$err = $r;
+			} else {
+				++$moved;
+			}
+		}
+		if ( ! $moved && $err ) {
+			self::done( $err );
+		}
+		self::done( true, array_merge( array( 'moved' => $moved ), $undo ? array( 'undo' => $undo ) : array() ) );
+	}
+
 	public static function delete() {
 		self::guard( true );
 		$id   = absint( self::req( 'id', 0 ) );
@@ -67,6 +135,16 @@ class CDM_Ajax {
 	public static function set_cat() {
 		self::guard( true );
 		self::done( CDM_Folders::set_category( absint( self::req( 'id', 0 ) ), absint( self::req( 'cat', 0 ) ) ) );
+	}
+
+	public static function set_color() {
+		self::guard( true );
+		self::done( CDM_Folders::set_color( absint( self::req( 'id', 0 ) ), sanitize_text_field( (string) self::req( 'color', '' ) ) ) );
+	}
+
+	public static function set_fav() {
+		self::guard( true );
+		self::done( CDM_Folders::set_fav( absint( self::req( 'id', 0 ) ), absint( self::req( 'fav', 0 ) ) ) );
 	}
 
 	public static function assign() {
@@ -100,11 +178,11 @@ class CDM_Ajax {
 		self::guard( true );
 		$parent = absint( self::req( 'parent', 0 ) );
 		if ( $parent && ! CDM_Folders::exists( $parent ) ) {
-			wp_send_json_error( array( 'message' => __( 'La carpeta de destino no existe.', 'atelier-de-medios' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'The destination folder does not exist.', 'atelier-de-medios' ) ), 400 );
 		}
 		$paths = array_values( array_unique( array_filter( array_map( 'strval', (array) self::req( 'paths', array() ) ), 'strlen' ) ) );
 		if ( count( $paths ) > 3000 ) {
-			wp_send_json_error( array( 'message' => __( 'Demasiadas carpetas en una sola importación (máximo 3000).', 'atelier-de-medios' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Too many folders in a single import (maximum 3000).', 'atelier-de-medios' ) ), 400 );
 		}
 		usort( $paths, function ( $a, $b ) {
 			return substr_count( $a, '/' ) - substr_count( $b, '/' );
@@ -150,7 +228,7 @@ class CDM_Ajax {
 		self::guard( true );
 		$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) ) );
 		if ( count( $ids ) > 500 ) {
-			wp_send_json_error( array( 'message' => __( 'Demasiadas carpetas a la vez (máximo 500).', 'atelier-de-medios' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Too many folders at once (maximum 500).', 'atelier-de-medios' ) ), 400 );
 		}
 		$undo  = self::req( 'purge', 0 ) ? CDM_Undo::clear() : CDM_Undo::snapshot_delete( $ids );
 		$depth = array();

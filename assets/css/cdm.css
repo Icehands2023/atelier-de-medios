@@ -62,6 +62,11 @@
 }
 .cdm-row:hover { background: #e9ecf1; }
 .cdm-row:focus { outline: 0; border-color: var(--cdm-accent); }
+.cdm-row:focus-visible { outline: 2px solid var(--cdm-accent); outline-offset: -2px; }
+.cdm-menu [role=menuitem]:focus-visible { outline: 2px solid var(--cdm-accent); outline-offset: -2px; }
+.cdm-fav-sep { margin: 8px 8px 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--cdm-muted); }
+.cdm-fav-end { margin: 4px 8px; height: 1px; padding: 0; background: #dfe3ea; }
+.cdm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .cdm-node.is-active > .cdm-row { background: var(--cdm-accent-soft); color: #1e3a8a; font-weight: 600; }
 .cdm-node.is-dim > .cdm-row { opacity: .55; }
 .cdm-row.is-drop { background: #d6e4ff; border-color: var(--cdm-accent); border-style: dashed; }
@@ -251,6 +256,8 @@ body.cdm-dragging .uploader-editor { display: none !important; pointer-events: n
 .cdm-imp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cdm-imp-bar { height: 8px; margin: 8px 0; border-radius: 999px; background: #e4e7ec; overflow: hidden; }
 .cdm-imp-bar span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width .2s; }
+.cdm-imp-ctl { display: flex; gap: 6px; margin-top: 8px; }
+.cdm-imp-ctl:empty { display: none; }
 .cdm-imp-txt { color: var(--cdm-muted); margin-top: 4px; }
 .cdm-imp-list { margin: 6px 0 0; padding-left: 16px; max-height: 120px; overflow: auto; color: #b32d2e; font-size: 12px; }
 
@@ -281,6 +288,8 @@ body.cdm-dragging .uploader-editor { display: none !important; pointer-events: n
 .cdm-selbar button {
 	padding: 3px 10px; border: 1px solid var(--cdm-border); border-radius: 4px; background: #fff; color: var(--cdm-text); cursor: pointer; font-size: 12px;
 }
+.cdm-selbar .cdm-sel-move { margin-left: auto; }
+.cdm-selbar .cdm-sel-move + .cdm-sel-del { margin-left: 0; }
 .cdm-selbar .cdm-sel-del { margin-left: auto; border-color: #b32d2e; background: #b32d2e; color: #fff; font-weight: 600; }
 
 .cdm-field-chk { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 8px; color: #b32d2e; font-weight: 600; }

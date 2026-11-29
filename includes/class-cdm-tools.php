@@ -13,6 +13,7 @@ class CDM_Tools {
 		add_action( 'admin_post_cdm_tools_empty', array( __CLASS__, 'post_empty' ) );
 		add_action( 'admin_post_cdm_tools_export', array( __CLASS__, 'post_export' ) );
 		add_action( 'wp_ajax_cdm_tools_import', array( __CLASS__, 'ajax_import' ) );
+		add_action( 'wp_ajax_cdm_tools_orphans', array( __CLASS__, 'ajax_orphans' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 	}
 
@@ -23,7 +24,7 @@ class CDM_Tools {
 	private static function guard_post( $action ) {
 		check_admin_referer( $action );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sin permisos.', 'atelier-de-medios' ), 403 );
+			wp_die( esc_html__( 'No permission.', 'atelier-de-medios' ), 403 );
 		}
 	}
 
@@ -79,6 +80,7 @@ class CDM_Tools {
 			$folders[] = array(
 				'path' => self::path_of( $f['id'], $by ),
 				'cat'  => isset( $catname[ $f['cat'] ] ) ? $catname[ $f['cat'] ] : '',
+				'color' => $f['color'],
 				'i'    => $f['i'],
 			);
 		}
@@ -120,14 +122,14 @@ class CDM_Tools {
 	/** Importación por tandas: `step` = folders (categorías y carpetas) o files (asignaciones). */
 	public static function ajax_import() {
 		if ( ! check_ajax_referer( 'cdm_tools', 'nonce', false ) || ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'No tienes permiso para esta acción.', 'atelier-de-medios' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'atelier-de-medios' ) ), 403 );
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- nonce comprobado arriba; los datos se sanean al usarlos.
 		$step  = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : '';
 		$items = isset( $_POST['items'] ) ? json_decode( wp_unslash( $_POST['items'] ), true ) : null;
 		// phpcs:enable
 		if ( ! is_array( $items ) || count( $items ) > 1000 ) {
-			wp_send_json_error( array( 'message' => __( 'Datos de importación no válidos.', 'atelier-de-medios' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid import data.', 'atelier-de-medios' ) ), 400 );
 		}
 		if ( 'folders' === $step ) {
 			$cat_ids = array();
@@ -160,6 +162,9 @@ class CDM_Tools {
 				$cn = isset( $it['cat'] ) ? mb_strtolower( (string) $it['cat'] ) : '';
 				if ( '' !== $cn && isset( $cat_ids[ $cn ] ) && ! get_term_meta( $id, CDM_Folders::META_CAT, true ) ) {
 					update_term_meta( $id, CDM_Folders::META_CAT, $cat_ids[ $cn ] );
+				}
+				if ( ! empty( $it['color'] ) && sanitize_hex_color( (string) $it['color'] ) && ! get_term_meta( $id, CDM_Folders::META_COLOR, true ) ) {
+					CDM_Folders::set_color( $id, (string) $it['color'] );
 				}
 				if ( isset( $it['i'] ) && ! empty( $_POST['keep_order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 					update_term_meta( $id, CDM_Folders::META_ORD, (int) $it['i'] );
@@ -203,7 +208,52 @@ class CDM_Tools {
 			CDM_Folders::bump();
 			wp_send_json_success( array( 'matched' => $matched, 'missing' => $missing ) );
 		}
-		wp_send_json_error( array( 'message' => __( 'Paso de importación desconocido.', 'atelier-de-medios' ) ), 400 );
+		wp_send_json_error( array( 'message' => __( 'Unknown import step.', 'atelier-de-medios' ) ), 400 );
+	}
+
+	/**
+	 * Busca adjuntos cuyo archivo ya no existe en el servidor (por tandas).
+	 * Recibe offset y devuelve los que faltan, el total y el siguiente offset (o 0 si terminó).
+	 */
+	public static function ajax_orphans() {
+		check_ajax_referer( 'cdm_tools', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'No permission.', 'atelier-de-medios' ) ), 403 );
+		}
+		$offset = isset( $_POST['offset'] ) ? absint( wp_unslash( $_POST['offset'] ) ) : 0;
+		$batch  = 300;
+		$ids    = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => $batch,
+				'offset'         => $offset,
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		$missing = array();
+		foreach ( $ids as $id ) {
+			$file = get_attached_file( $id );
+			if ( $file && ! file_exists( $file ) ) {
+				$missing[] = array(
+					'id'    => (int) $id,
+					'title' => get_the_title( $id ),
+					'file'  => (string) get_post_meta( $id, '_wp_attached_file', true ),
+					'url'   => get_edit_post_link( $id, 'raw' ),
+				);
+			}
+		}
+		$counts = wp_count_posts( 'attachment' );
+		wp_send_json_success(
+			array(
+				'missing' => $missing,
+				'total'   => isset( $counts->inherit ) ? (int) $counts->inherit : 0,
+				'next'    => count( $ids ) < $batch ? 0 : $offset + $batch,
+			)
+		);
 	}
 
 	/* ------------------------------------------------------------------ Interfaz */
@@ -218,13 +268,19 @@ class CDM_Tools {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'cdm_tools' ),
 			'i18n'    => array(
-				'badFile'  => __( 'El archivo no es una exportación válida de Atelier de Medios.', 'atelier-de-medios' ),
-				'reading'  => __( 'Importando carpetas…', 'atelier-de-medios' ),
+				'badFile'  => __( 'The file is not a valid Atelier de Medios export.', 'atelier-de-medios' ),
+				'reading'  => __( 'Importing folders…', 'atelier-de-medios' ),
 				/* translators: 1: processed items, 2: total items. */
-				'progress' => __( 'Importando… %1$d de %2$d', 'atelier-de-medios' ),
+				'progress' => __( 'Importing… %1$d of %2$d', 'atelier-de-medios' ),
 				/* translators: 1: folders created, 2: files assigned, 3: files not found. */
-				'done'     => __( 'Importación completada: %1$d carpetas nuevas, %2$d archivos asignados, %3$d archivos no encontrados en esta biblioteca.', 'atelier-de-medios' ),
-				'error'    => __( 'No se pudo completar la importación.', 'atelier-de-medios' ),
+				'done'     => __( 'Import complete: %1$d new folders, %2$d files assigned, %3$d files not found in this library.', 'atelier-de-medios' ),
+				'error'    => __( 'The import could not be completed.', 'atelier-de-medios' ),
+				/* translators: 1: files checked so far, 2: total files. */
+				'scanning' => __( 'Checking… %1$d of %2$d', 'atelier-de-medios' ),
+				/* translators: %d: number of files whose file is missing. */
+				'foundN'   => __( 'Files whose file is missing on the server: %d', 'atelier-de-medios' ),
+				'none'     => __( 'No missing files were found.', 'atelier-de-medios' ),
+				'edit'     => __( 'Edit', 'atelier-de-medios' ),
 			),
 		) );
 	}
@@ -233,60 +289,68 @@ class CDM_Tools {
 		$st = CDM_Folders::stats();
 		?>
 		<div class="cdm-stats">
-			<div><strong><?php echo (int) $st['folders']; ?></strong><span><?php esc_html_e( 'Carpetas', 'atelier-de-medios' ); ?></span></div>
-			<div><strong><?php echo (int) $st['empty']; ?></strong><span><?php esc_html_e( 'Carpetas vacías', 'atelier-de-medios' ); ?></span></div>
-			<div><strong><?php echo (int) $st['depth']; ?></strong><span><?php esc_html_e( 'Niveles de profundidad', 'atelier-de-medios' ); ?></span></div>
-			<div><strong><?php echo (int) $st['files']; ?></strong><span><?php esc_html_e( 'Archivos', 'atelier-de-medios' ); ?></span></div>
-			<div><strong><?php echo (int) $st['unfiled']; ?></strong><span><?php esc_html_e( 'Sin carpeta', 'atelier-de-medios' ); ?></span></div>
+			<div><strong><?php echo (int) $st['folders']; ?></strong><span><?php esc_html_e( 'Folders', 'atelier-de-medios' ); ?></span></div>
+			<div><strong><?php echo (int) $st['empty']; ?></strong><span><?php esc_html_e( 'Empty folders', 'atelier-de-medios' ); ?></span></div>
+			<div><strong><?php echo (int) $st['depth']; ?></strong><span><?php esc_html_e( 'Depth levels', 'atelier-de-medios' ); ?></span></div>
+			<div><strong><?php echo (int) $st['files']; ?></strong><span><?php esc_html_e( 'Files', 'atelier-de-medios' ); ?></span></div>
+			<div><strong><?php echo (int) $st['unfiled']; ?></strong><span><?php esc_html_e( 'No folder', 'atelier-de-medios' ); ?></span></div>
 		</div>
 
-		<h2><?php esc_html_e( 'Mantenimiento', 'atelier-de-medios' ); ?></h2>
+		<h2><?php esc_html_e( 'Maintenance', 'atelier-de-medios' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Contadores', 'atelier-de-medios' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Counters', 'atelier-de-medios' ); ?></th>
 				<td>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<?php wp_nonce_field( 'cdm_recount' ); ?>
 						<input type="hidden" name="action" value="cdm_recount">
-						<button type="submit" class="button"><?php esc_html_e( 'Recalcular contadores de carpetas', 'atelier-de-medios' ); ?></button>
-						<p class="description"><?php esc_html_e( 'Úsalo si el número de archivos que muestra una carpeta no coincide con su contenido.', 'atelier-de-medios' ); ?></p>
+						<button type="submit" class="button"><?php esc_html_e( 'Recalculate folder counters', 'atelier-de-medios' ); ?></button>
+						<p class="description"><?php esc_html_e( 'Use it if the number of files shown by a folder does not match its contents.', 'atelier-de-medios' ); ?></p>
 					</form>
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Carpetas vacías', 'atelier-de-medios' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Empty folders', 'atelier-de-medios' ); ?></th>
 				<td>
 					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 						<?php wp_nonce_field( 'cdm_tools_empty' ); ?>
 						<input type="hidden" name="action" value="cdm_tools_empty">
-						<button type="submit" class="button" <?php disabled( 0, (int) $st['empty'] ); ?> onclick="return confirm('<?php echo esc_js( __( '¿Eliminar todas las carpetas vacías? Las carpetas con archivos, o con subcarpetas que los tengan, no se tocan.', 'atelier-de-medios' ) ); ?>');">
+						<button type="submit" class="button" <?php disabled( 0, (int) $st['empty'] ); ?> onclick="return confirm('<?php echo esc_js( __( 'Delete all empty folders? Folders with files, or with subfolders that have them, are not touched.', 'atelier-de-medios' ) ); ?>');">
 							<?php
 							/* translators: %d: number of empty folders. */
-							echo esc_html( sprintf( __( 'Eliminar %d carpetas vacías', 'atelier-de-medios' ), (int) $st['empty'] ) );
+							echo esc_html( sprintf( __( 'Delete %d empty folders', 'atelier-de-medios' ), (int) $st['empty'] ) );
 							?>
 						</button>
-						<p class="description"><?php esc_html_e( 'Una carpeta está vacía cuando ni ella ni sus subcarpetas contienen archivos. No se borra ningún archivo.', 'atelier-de-medios' ); ?></p>
+						<p class="description"><?php esc_html_e( 'A folder is empty when neither it nor its subfolders contain files. No file is deleted.', 'atelier-de-medios' ); ?></p>
 					</form>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Missing files', 'atelier-de-medios' ); ?></th>
+				<td>
+					<button type="button" class="button" id="cdm-t-scan"><?php esc_html_e( 'Look for missing files', 'atelier-de-medios' ); ?></button>
+					<p class="description"><?php esc_html_e( 'Finds library entries whose file no longer exists on the server. Files stored outside the server by an offload plugin may be listed too. Nothing is deleted.', 'atelier-de-medios' ); ?></p>
+					<div id="cdm-t-scan-out" class="cdm-callout" style="display:none"></div>
 				</td>
 			</tr>
 		</table>
 
-		<h2><?php esc_html_e( 'Exportar la estructura', 'atelier-de-medios' ); ?></h2>
-		<p><?php esc_html_e( 'Descarga un archivo con tus carpetas, sus categorías y el orden. Sirve de copia de la organización y para llevarla a otra web. Los archivos se identifican por su ruta dentro de uploads, de modo que se reasignan solos si la otra web tiene los mismos archivos.', 'atelier-de-medios' ); ?></p>
+		<h2><?php esc_html_e( 'Export the structure', 'atelier-de-medios' ); ?></h2>
+		<p><?php esc_html_e( 'Download a file with your folders, their categories and their order. It works as a backup of your organization and to take it to another site. Files are identified by their path inside uploads, so they are reassigned automatically if the other site has the same files.', 'atelier-de-medios' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'cdm_tools_export' ); ?>
 			<input type="hidden" name="action" value="cdm_tools_export">
-			<p><label><input type="checkbox" name="files" value="1" checked> <?php esc_html_e( 'Incluir en qué carpeta está cada archivo', 'atelier-de-medios' ); ?></label></p>
-			<button type="submit" class="button button-primary"><?php esc_html_e( 'Descargar estructura (.json)', 'atelier-de-medios' ); ?></button>
+			<p><label><input type="checkbox" name="files" value="1" checked> <?php esc_html_e( 'Include which folder each file is in', 'atelier-de-medios' ); ?></label></p>
+			<button type="submit" class="button button-primary"><?php esc_html_e( 'Download structure (.json)', 'atelier-de-medios' ); ?></button>
 		</form>
 
-		<h2><?php esc_html_e( 'Importar una estructura', 'atelier-de-medios' ); ?></h2>
-		<p><?php esc_html_e( 'Carga un archivo exportado antes. Las carpetas que ya existen se reutilizan (no se duplican) y los archivos que no se encuentren se omiten.', 'atelier-de-medios' ); ?></p>
+		<h2><?php esc_html_e( 'Import a structure', 'atelier-de-medios' ); ?></h2>
+		<p><?php esc_html_e( 'Upload a previously exported file. Folders that already exist are reused (not duplicated) and files that cannot be found are skipped.', 'atelier-de-medios' ); ?></p>
 		<p>
 			<input type="file" id="cdm-t-file" accept=".json,application/json">
 		</p>
-		<p><label><input type="checkbox" id="cdm-t-order" checked> <?php esc_html_e( 'Conservar el orden de las carpetas', 'atelier-de-medios' ); ?></label></p>
-		<p><button type="button" class="button button-primary" id="cdm-t-go" disabled><?php esc_html_e( 'Importar', 'atelier-de-medios' ); ?></button></p>
+		<p><label><input type="checkbox" id="cdm-t-order" checked> <?php esc_html_e( 'Keep the folder order', 'atelier-de-medios' ); ?></label></p>
+		<p><button type="button" class="button button-primary" id="cdm-t-go" disabled><?php esc_html_e( 'Import', 'atelier-de-medios' ); ?></button></p>
 		<div id="cdm-t-out" class="cdm-callout" style="display:none"></div>
 		<?php
 	}

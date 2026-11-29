@@ -114,7 +114,7 @@ class CDM_Media {
 		if ( get_option( 'cdm_rule_product', 0 ) && $post->post_parent && 'product' === get_post_type( $post->post_parent ) ) {
 			$title = get_the_title( $post->post_parent );
 			if ( '' !== trim( $title ) ) {
-				return array( __( 'Productos', 'atelier-de-medios' ), $title );
+				return array( __( 'Products', 'atelier-de-medios' ), $title );
 			}
 		}
 		$mode = get_option( 'cdm_rule_mode', 'none' );
@@ -122,11 +122,11 @@ class CDM_Media {
 			$mime = (string) get_post_mime_type( $post_id );
 			$type = strstr( $mime, '/', true );
 			$map  = array(
-				'image' => __( 'Imágenes', 'atelier-de-medios' ),
-				'video' => __( 'Vídeos', 'atelier-de-medios' ),
+				'image' => __( 'Images', 'atelier-de-medios' ),
+				'video' => __( 'Videos', 'atelier-de-medios' ),
 				'audio' => __( 'Audio', 'atelier-de-medios' ),
 			);
-			return array( isset( $map[ $type ] ) ? $map[ $type ] : __( 'Documentos', 'atelier-de-medios' ) );
+			return array( isset( $map[ $type ] ) ? $map[ $type ] : __( 'Documents', 'atelier-de-medios' ) );
 		}
 		if ( 'date' === $mode ) {
 			return array( gmdate( 'Y' ), gmdate( 'm' ) );
@@ -145,11 +145,11 @@ class CDM_Media {
 		foreach ( $cols as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'title' === $k ) {
-				$out['cdm_folder'] = __( 'Carpeta', 'atelier-de-medios' );
+				$out['cdm_folder'] = __( 'Folder', 'atelier-de-medios' );
 			}
 		}
 		if ( ! isset( $out['cdm_folder'] ) ) {
-			$out['cdm_folder'] = __( 'Carpeta', 'atelier-de-medios' );
+			$out['cdm_folder'] = __( 'Folder', 'atelier-de-medios' );
 		}
 		return $out;
 	}
@@ -181,7 +181,7 @@ class CDM_Media {
 
 	public static function bulk_actions( $actions ) {
 		if ( current_user_can( 'upload_files' ) ) {
-			$actions['cdm_move'] = __( 'Mover a carpeta…', 'atelier-de-medios' );
+			$actions['cdm_move'] = __( 'Move to folder…', 'atelier-de-medios' );
 		}
 		return $actions;
 	}
@@ -195,7 +195,7 @@ class CDM_Media {
 		}
 		$html = '';
 		if ( $with_none ) {
-			$html .= '<option value="0">' . esc_html__( 'Sin carpeta', 'atelier-de-medios' ) . '</option>';
+			$html .= '<option value="0">' . esc_html__( 'No folder', 'atelier-de-medios' ) . '</option>';
 		}
 		$walk = function ( $parent, $depth ) use ( &$walk, $by, $selected, &$html ) {
 			if ( empty( $by[ $parent ] ) ) {
@@ -225,8 +225,8 @@ class CDM_Media {
 		if ( ! $screen || 'upload' !== $screen->id || 'bar' !== $which || ! current_user_can( 'upload_files' ) ) {
 			return;
 		}
-		echo '<span class="cdm-bulk-target" style="display:none"><label class="screen-reader-text" for="cdm_bulk_target">' . esc_html__( 'Carpeta de destino', 'atelier-de-medios' ) . '</label>';
-		echo '<select name="cdm_bulk_target" id="cdm_bulk_target"><option value="">' . esc_html__( 'Elige carpeta de destino…', 'atelier-de-medios' ) . '</option>' . self::folder_options() . '</select></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya escapado.
+		echo '<span class="cdm-bulk-target" style="display:none"><label class="screen-reader-text" for="cdm_bulk_target">' . esc_html__( 'Destination folder', 'atelier-de-medios' ) . '</label>';
+		echo '<select name="cdm_bulk_target" id="cdm_bulk_target"><option value="">' . esc_html__( 'Choose a destination folder…', 'atelier-de-medios' ) . '</option>' . self::folder_options() . '</select></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya escapado.
 	}
 
 	public static function handle_bulk( $location, $action, $ids ) {
@@ -253,10 +253,10 @@ class CDM_Media {
 		if ( 'moved' === $code ) {
 			$n = isset( $_GET['cdm_n'] ) ? absint( $_GET['cdm_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			/* translators: %d: número de archivos. */
-			$msg = sprintf( _n( '%d archivo movido a la carpeta.', '%d archivos movidos a la carpeta.', $n, 'atelier-de-medios' ), $n );
+			$msg = sprintf( _n( '%d file moved to the folder.', '%d files moved to the folder.', $n, 'atelier-de-medios' ), $n );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 		} else {
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'Elige una carpeta de destino antes de mover los archivos.', 'atelier-de-medios' ) . '</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'Choose a destination folder before moving the files.', 'atelier-de-medios' ) . '</p></div>';
 		}
 	}
 
@@ -268,7 +268,7 @@ class CDM_Media {
 		}
 		$t = CDM_Folders::folder_of( $post->ID );
 		$fields['cdm_folder_id'] = array(
-			'label' => __( 'Carpeta', 'atelier-de-medios' ),
+			'label' => __( 'Folder', 'atelier-de-medios' ),
 			'input' => 'html',
 			'html'  => sprintf(
 				'<select class="cdm-field-select" name="attachments[%1$d][cdm_folder_id]" id="attachments-%1$d-cdm_folder_id" data-id="%1$d">%2$s</select>',

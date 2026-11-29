@@ -1,0 +1,1257 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Atelier de Medios 1.8.0\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: atelier-de-medios\n"
+
+msgid "%1$d files uploaded · %2$d new folders"
+msgstr "%1$d fichiers envoyés · %2$d nouveaux dossiers"
+
+msgid ""
+"%1$d folders · %2$d files in the library · %3$d without a folder. Folders "
+"are virtual: they never move or rename files on the server, so your image "
+"URLs never change."
+msgstr ""
+"%1$d dossiers · %2$d fichiers dans la médiathèque · %3$d sans dossier. Les "
+"dossiers sont virtuels : ils ne déplacent ni ne renomment jamais les "
+"fichiers sur le serveur, donc les URL de vos images ne changent jamais."
+
+msgid "%d file moved to the folder."
+msgid_plural "%d files moved to the folder."
+msgstr[0] "%d fichier déplacé vers le dossier."
+msgstr[1] "%d fichiers déplacés vers le dossier."
+
+msgid "%d files"
+msgstr "%d fichiers"
+
+msgid ""
+"%d files could not be deleted due to missing permissions and were left "
+"without a folder"
+msgstr ""
+"%d fichiers n’ont pas pu être supprimés faute d’autorisations et sont restés"
+" sans dossier"
+
+msgid "%d folders deleted"
+msgstr "%d dossiers supprimés"
+
+msgid "%d selected"
+msgstr "%d sélectionnés"
+
+msgid "%s (restored)"
+msgstr "%s (restauré)"
+
+msgid "(Root)"
+msgstr "(Racine)"
+
+msgid "1 file"
+msgstr "1 fichier"
+
+msgid "1. Analyze FileBird"
+msgstr "1. Analyser FileBird"
+
+msgid "2. Import now"
+msgstr "2. Importer maintenant"
+
+msgid "Open the library"
+msgstr "Ouvrez la médiathèque"
+
+msgid "Action undone"
+msgstr "Action annulée"
+
+msgid "Updates from the WordPress Plugins screen, through GitHub Releases."
+msgstr ""
+"Mises à jour depuis la page Extensions de WordPress, via les Releases de "
+"GitHub."
+
+msgid ""
+"Enable it in Settings, or just drag a folder onto the top or bottom edge of "
+"another one. You can also use “Move up” and “Move down” in the folder menu."
+msgstr ""
+"Activez-le dans Réglages, ou faites simplement glisser un dossier sur le "
+"bord supérieur ou inférieur d’un autre. Vous pouvez aussi utiliser « Monter "
+"» et « Descendre » dans le menu du dossier."
+
+msgid ""
+"Group folders by Client, Project, Brand… Each category tints its folders, "
+"and the pills above the tree filter by it."
+msgstr ""
+"Regroupez les dossiers par client, projet, marque… Chaque catégorie colore "
+"ses dossiers et les pastilles au-dessus de l’arborescence filtrent par "
+"catégorie."
+
+msgid ""
+"Right now: %1$d folders · %2$d files in the library · %3$d without a folder."
+msgstr ""
+"En ce moment : %1$d dossiers · %2$d fichiers dans la médiathèque · %3$d sans"
+" dossier."
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "General settings"
+msgstr "Réglages généraux"
+
+msgid "Settings and categories"
+msgstr "Réglages et catégories"
+
+msgid "When opening a folder, also show the files from its subfolders"
+msgstr ""
+"À l’ouverture d’un dossier, afficher aussi les fichiers de ses sous-dossiers"
+
+msgid ""
+"When deleting folders you can also tick the option to delete the files they "
+"contain (by default files are not deleted)."
+msgstr ""
+"Lors de la suppression de dossiers, vous pouvez cocher l’option de supprimer"
+" aussi les fichiers qu’ils contiennent (par défaut, les fichiers ne sont pas"
+" supprimés)."
+
+msgid "Alphabetical"
+msgstr "Alphabétique"
+
+msgid "Back up the database before importing."
+msgstr "Avant d’importer, faites une sauvegarde de la base de données."
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid ""
+"Files onto folders and folders onto folders. Dropping on “All files” moves a"
+" folder to the root; dropping on “No folder” takes files out of their "
+"folder."
+msgstr ""
+"Fichiers sur dossiers et dossiers sur dossiers. Déposer sur « Tous les "
+"fichiers » place un dossier à la racine ; déposer sur « Sans dossier » sort "
+"des fichiers de leur dossier."
+
+msgid ""
+"Drag a folder from your computer or an external drive onto the tree: folders"
+" and subfolders are created with the same names and the images are uploaded "
+"to each one. If you drop it onto a folder, it is created inside it."
+msgstr ""
+"Faites glisser un dossier de votre ordinateur ou d’un disque externe sur "
+"l’arborescence : les dossiers et sous-dossiers sont créés avec les mêmes "
+"noms et les images sont envoyées dans chacun. Si vous le déposez sur un "
+"dossier, il est créé à l’intérieur."
+
+msgid ""
+"Drag one or more files onto the folder. With “Multiple selection” you can "
+"move many at once."
+msgstr ""
+"Faites glisser un ou plusieurs fichiers sur le dossier. Avec la « Sélection "
+"multiple », vous pouvez en déplacer beaucoup d’un coup."
+
+msgid ""
+"Dragging files from your computer also works in the Media list view: they "
+"are uploaded to the folder you drop onto, or to the current folder if you "
+"drop outside the tree, instead of opening in the browser."
+msgstr ""
+"Faire glisser des fichiers depuis l’ordinateur fonctionne aussi dans la vue "
+"liste de la médiathèque : ils sont envoyés dans le dossier sur lequel vous "
+"déposez, ou dans le dossier actuel si vous déposez en dehors de "
+"l’arborescence, au lieu de s’ouvrir dans le navigateur."
+
+msgid "Drag and drop"
+msgstr "Glisser-déposer"
+
+msgid "Atelier de Medios"
+msgstr "Atelier de Medios"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Add category"
+msgstr "Ajouter une catégorie"
+
+msgid "There are no folders yet. Create the first one with “+”."
+msgstr "Il n’y a pas encore de dossiers. Créez le premier avec « + »."
+
+msgid "Move down"
+msgstr "Descendre"
+
+msgid "Folder search"
+msgstr "Recherche de dossiers"
+
+msgid "Check for updates"
+msgstr "Rechercher des mises à jour"
+
+msgid "Search folder…"
+msgstr "Rechercher un dossier…"
+
+msgid ""
+"Each folder, “All files” and “No folder” show how many files they contain."
+msgstr ""
+"Chaque dossier, « Tous les fichiers » et « Sans dossier » indiquent combien "
+"de fichiers ils contiennent."
+
+msgid "Change category"
+msgstr "Changer de catégorie"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid ""
+"Upload a previously exported file. Folders that already exist are reused "
+"(not duplicated) and files that cannot be found are skipped."
+msgstr ""
+"Importez un fichier exporté auparavant. Les dossiers qui existent déjà sont "
+"réutilisés (pas de doublons) et les fichiers introuvables sont ignorés."
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Destination folder"
+msgstr "Dossier de destination"
+
+msgid "Folder deleted"
+msgstr "Dossier supprimé"
+
+msgid "Folder moved"
+msgstr "Dossier déplacé"
+
+msgid "Parent folder"
+msgstr "Dossier parent"
+
+msgid "Folders"
+msgstr "Dossiers"
+
+msgid "Media folders"
+msgstr "Dossiers de médias"
+
+msgid "Empty folders"
+msgstr "Dossiers vides"
+
+msgid "Empty folders deleted: %d."
+msgstr "Dossiers vides supprimés : %d."
+
+msgid "Folders and subfolders"
+msgstr "Dossiers et sous-dossiers"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Category deleted."
+msgstr "Catégorie supprimée."
+
+msgid "Category saved."
+msgstr "Catégorie enregistrée."
+
+msgid "Color categories"
+msgstr "Catégories de couleur"
+
+msgid "Folder categories"
+msgstr "Catégories de dossiers"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid ""
+"Right-click (or the “⋯” button) on a folder: new subfolder, rename, change "
+"category, move and delete. F2 renames."
+msgstr ""
+"Clic droit (ou bouton « ⋯ ») sur un dossier : nouveau sous-dossier, "
+"renommer, changer de catégorie, déplacer et supprimer. F2 renomme."
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid ""
+"“Folder” column and the “Move to folder…” bulk action to reorganize many "
+"files at once."
+msgstr ""
+"Colonne « Dossier » et action groupée « Déplacer vers le dossier… » pour "
+"réorganiser de nombreux fichiers à la fois."
+
+msgid "Page builder compatibility"
+msgstr "Compatibilité avec les constructeurs de pages"
+
+msgid ""
+"In “Settings and categories”, check that “Visual builders” is enabled and "
+"that you open the “Media Library” tab of the window."
+msgstr ""
+"Dans « Réglages et catégories », vérifiez que « Constructeurs visuels » est "
+"activé et que vous ouvrez l’onglet « Médiathèque » de la fenêtre."
+
+msgid ""
+"With manual order, drag a folder onto the top or bottom edge of another one,"
+" or use “Move up” and “Move down” in its menu."
+msgstr ""
+"Avec l’ordre manuel, faites glisser un dossier sur le bord supérieur ou "
+"inférieur d’un autre, ou utilisez « Monter » et « Descendre » dans son menu."
+
+msgid "Keep the folder order"
+msgstr "Conserver l’ordre des dossiers"
+
+msgid "Visual builders"
+msgstr "Constructeurs visuels"
+
+msgid "Counters"
+msgstr "Compteurs"
+
+msgid "Counters recalculated."
+msgstr "Compteurs recalculés."
+
+msgid "Collapse all"
+msgstr "Tout replier"
+
+msgid "Fix"
+msgstr "Correction"
+
+msgid "Create your first folder"
+msgstr "Créez votre premier dossier"
+
+msgid "Creating folders…"
+msgstr "Création des dossiers…"
+
+msgid "Create"
+msgstr "Créer"
+
+msgid "Anyone who can upload files"
+msgstr "Toute personne pouvant envoyer des fichiers"
+
+msgid ""
+"Code reviewed with Plugin Check, the official WordPress tool: translatable "
+"strings, input sanitization and documented database queries."
+msgstr ""
+"Code vérifié avec Plugin Check, l’outil officiel de WordPress : textes "
+"traduisibles, nettoyage des données saisies et requêtes de base de données "
+"documentées."
+
+msgid "Invalid import data."
+msgstr "Données d’importation non valides."
+
+msgid "Too many folders at once (maximum 500)."
+msgstr "Trop de dossiers à la fois (maximum 500)."
+
+msgid "Too many folders in a single import (maximum 3000)."
+msgstr "Trop de dossiers dans une seule importation (maximum 3000)."
+
+msgid "Disabled: new files are left without a folder"
+msgstr "Désactivée : les nouveaux fichiers restent sans dossier"
+
+msgid ""
+"Download a file with your folders, their categories and their order. It "
+"works as a backup of your organization and to take it to another site. Files"
+" are identified by their path inside uploads, so they are reassigned "
+"automatically if the other site has the same files."
+msgstr ""
+"Téléchargez un fichier avec vos dossiers, leurs catégories et leur ordre. Il"
+" sert de sauvegarde de votre organisation et pour l’emporter vers un autre "
+"site. Les fichiers sont identifiés par leur chemin dans uploads, donc ils "
+"sont réaffectés automatiquement si l’autre site a les mêmes fichiers."
+
+msgid "Download structure (.json)"
+msgstr "Télécharger la structure (.json)"
+
+msgid "Undo"
+msgstr "Annuler l’action"
+
+msgid ""
+"Undo: after deleting folders, moving folders or moving files, an “Undo” "
+"notice appears for a few seconds (also with Ctrl+Z)."
+msgstr ""
+"Annuler : après avoir supprimé des dossiers, déplacé des dossiers ou déplacé"
+" des fichiers, un avis « Annuler » apparaît quelques secondes (aussi avec "
+"Ctrl+Z)."
+
+msgid "Uninstall"
+msgstr "Désinstallation"
+
+msgid ""
+"After deleting folders or moving folders or files, click “Undo” in the "
+"notice or press Ctrl+Z (available for a few minutes)."
+msgstr ""
+"Après avoir supprimé des dossiers ou déplacé des dossiers ou des fichiers, "
+"cliquez sur « Annuler » dans l’avis ou appuyez sur Ctrl+Z (disponible "
+"quelques minutes)."
+
+msgid "File details"
+msgstr "Détails du fichier"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Editors and administrators"
+msgstr "Éditeurs et administrateurs"
+
+msgid "The file is not a valid Atelier de Medios export."
+msgstr "Le fichier n’est pas une exportation valide d’Atelier de Medios."
+
+msgid "The plugin author is listed as Ismael GPH."
+msgstr "L’auteur de l’extension figure comme Ismael GPH."
+
+msgid ""
+"Deleting files together with their folders is done in batches with progress,"
+" with no risk of exhausting the server time even with thousands of files."
+msgstr ""
+"La suppression des fichiers avec leurs dossiers se fait par lots avec "
+"progression, sans risque d’épuiser le temps du serveur même avec des "
+"milliers de fichiers."
+
+msgid "The WordPress uploader is not available on this screen."
+msgstr "Le chargeur de WordPress n’est pas disponible sur cet écran."
+
+msgid ""
+"The internal identifier becomes “atelier-de-medios”: the plugin folder and "
+"its main file are renamed."
+msgstr ""
+"L’identifiant interne devient « atelier-de-medios » : le dossier de "
+"l’extension et son fichier principal sont renommés."
+
+msgid "The name cannot be empty."
+msgstr "Le nom ne peut pas être vide."
+
+msgid ""
+"The tree is integrated into the native WordPress media window, the same one "
+"used by Divi (including its Visual Builder), Elementor, Gutenberg and most "
+"plugins. Wherever the “Media Library” opens to pick an image, you will see "
+"your folders."
+msgstr ""
+"L’arborescence s’intègre à la fenêtre de médias native de WordPress, celle "
+"qu’utilisent Divi (y compris son Visual Builder), Elementor, Gutenberg et la"
+" plupart des extensions. Partout où la « Médiathèque » s’ouvre pour choisir "
+"une image, vous verrez vos dossiers."
+
+msgid ""
+"The tree and the counters are cached and only recalculated when something "
+"changes: the library loads faster with many folders and files."
+msgstr ""
+"L’arborescence et les compteurs sont mis en cache et recalculés uniquement "
+"quand quelque chose change : la médiathèque se charge plus vite avec de "
+"nombreux dossiers et fichiers."
+
+msgid "Choose a destination folder…"
+msgstr "Choisissez un dossier de destination…"
+
+msgid "Choose a destination folder before moving the files."
+msgstr "Choisissez un dossier de destination avant de déplacer les fichiers."
+
+msgid "Deleting files… %d left"
+msgstr "Suppression des fichiers… %d restants"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete %d selected folders"
+msgstr "Supprimer les %d dossiers sélectionnés"
+
+msgid "Delete %d empty folders"
+msgstr "Supprimer %d dossiers vides"
+
+msgid "Delete folder"
+msgstr "Supprimer le dossier"
+
+msgid ""
+"Delete folders, categories and settings when the plugin is deleted (files "
+"are never deleted)"
+msgstr ""
+"Supprimer les dossiers, catégories et réglages à la suppression de "
+"l’extension (les fichiers ne sont jamais supprimés)"
+
+msgid ""
+"Also delete the files in these folders and their subfolders (permanent, "
+"cannot be undone)"
+msgstr ""
+"Supprimer aussi les fichiers de ces dossiers et de leurs sous-dossiers "
+"(définitif, impossible à annuler)"
+
+msgid "Get started in 4 steps"
+msgstr "Démarrez en 4 étapes"
+
+msgid ""
+"In Settings you can make new files sort themselves by type, date, user or "
+"WooCommerce product."
+msgstr ""
+"Dans Réglages, vous pouvez faire classer automatiquement les nouveaux "
+"fichiers par type, date, utilisateur ou produit WooCommerce."
+
+msgid ""
+"In Divi, Elementor or Gutenberg, when you pick an image you will see the "
+"same tree in the media window: choose a folder and that’s it."
+msgstr ""
+"Dans Divi, Elementor ou Gutenberg, en choisissant une image vous verrez la "
+"même arborescence dans la fenêtre de médias : choisissez un dossier et c’est"
+" tout."
+
+msgid ""
+"In Media (grid), the folder tree was cut off at the bottom when opening a "
+"folder with few files."
+msgstr ""
+"Dans Médias (grille), l’arborescence des dossiers était coupée en bas à "
+"l’ouverture d’un dossier contenant peu de fichiers."
+
+msgid ""
+"In the admin area (Elementor, Divi in backend mode, Gutenberg, ACF…) the "
+"tree always appears."
+msgstr ""
+"Dans l’administration (Elementor, Divi en mode backend, Gutenberg, ACF…), "
+"l’arborescence apparaît toujours."
+
+msgid ""
+"In the details panel of any file, the “Folder” field lets you change it "
+"without leaving the window."
+msgstr ""
+"Dans le panneau de détails de n’importe quel fichier, le champ « Dossier » "
+"permet de le changer sans quitter la fenêtre."
+
+msgid ""
+"“Check for updates” link in the plugin row to check immediately whether "
+"there is a new version."
+msgstr ""
+"Lien « Rechercher des mises à jour » dans la ligne de l’extension pour "
+"vérifier immédiatement s’il existe une nouvelle version."
+
+msgid "Unexpected error."
+msgstr "Erreur inattendue."
+
+msgid ""
+"Type in “Search folder…” and the tree narrows down to the matches, with "
+"their path."
+msgstr ""
+"Saisissez dans « Rechercher un dossier… » et l’arborescence se réduit aux "
+"résultats, avec leur chemin."
+
+msgid ""
+"These are the changes of the last four releases: what is new, improvements "
+"and fixes."
+msgstr ""
+"Voici les changements des quatre dernières versions : nouveautés, "
+"améliorations et corrections."
+
+msgid "Expand all"
+msgstr "Tout déplier"
+
+msgid "Export the structure"
+msgstr "Exporter la structure"
+
+msgid "The folders step is missing. Start the import again."
+msgstr "L’étape des dossiers est manquante. Recommencez l’importation."
+
+msgid "Filter by category"
+msgstr "Filtrer par catégorie"
+
+msgid "Manage categories"
+msgstr "Gérer les catégories"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "User guide"
+msgstr "Guide d’utilisation"
+
+msgid "Tools"
+msgstr "Outils"
+
+msgid "Import complete"
+msgstr "Importation terminée"
+
+msgid "Import complete."
+msgstr "Importation terminée."
+
+msgid ""
+"Import complete: %1$d new folders, %2$d files assigned, %3$d files not found"
+" in this library."
+msgstr ""
+"Importation terminée : %1$d nouveaux dossiers, %2$d fichiers affectés, %3$d "
+"fichiers introuvables dans cette médiathèque."
+
+msgid ""
+"FileBird importer: brings folders, subfolders and the location of each file "
+"without modifying FileBird."
+msgstr ""
+"Importateur FileBird : récupère les dossiers, sous-dossiers et l’emplacement"
+" de chaque fichier sans modifier FileBird."
+
+msgid "Importing folders…"
+msgstr "Importation des dossiers…"
+
+msgid "Importing… %1$d of %2$d"
+msgstr "Importation… %1$d sur %2$d"
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Import folders from your computer"
+msgstr "Importer des dossiers depuis votre ordinateur"
+
+msgid ""
+"Import folders from your computer: drag a folder from your computer or an "
+"external drive onto the tree and folders and subfolders are created with the"
+" same names, uploading each image to its folder."
+msgstr ""
+"Importer des dossiers depuis votre ordinateur : faites glisser un dossier de"
+" votre ordinateur ou d’un disque externe sur l’arborescence et les dossiers "
+"et sous-dossiers sont créés avec les mêmes noms, chaque image étant envoyée "
+"dans son dossier."
+
+msgid "Import from FileBird"
+msgstr "Importer depuis FileBird"
+
+msgid "Import a structure"
+msgstr "Importer une structure"
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Include which folder each file is in"
+msgstr "Inclure le dossier de chaque fichier"
+
+msgid "Go to the library"
+msgstr "Aller à la médiathèque"
+
+msgid "The destination folder does not exist."
+msgstr "Le dossier de destination n’existe pas."
+
+msgid "The folder does not exist."
+msgstr "Le dossier n’existe pas."
+
+msgid "The parent folder does not exist."
+msgstr "Le dossier parent n’existe pas."
+
+msgid "The category does not exist."
+msgstr "La catégorie n’existe pas."
+
+msgid "The session has expired. Reload the page."
+msgstr "La session a expiré. Rechargez la page."
+
+msgid ""
+"Folders are created automatically when needed. If you upload files with a "
+"folder open, they always go to that folder."
+msgstr ""
+"Les dossiers sont créés automatiquement quand c’est nécessaire. Si vous "
+"envoyez des fichiers avec un dossier ouvert, ils vont toujours dans ce "
+"dossier."
+
+msgid ""
+"Categories group folders by color (for example: Client, Project, Brand). In "
+"the tree you can filter folders by category."
+msgstr ""
+"Les catégories regroupent les dossiers par couleur (par exemple : client, "
+"projet, marque). Dans l’arborescence, vous pouvez filtrer les dossiers par "
+"catégorie."
+
+msgid ""
+"Thumbnails overlapped the folder bar in the media window when the list was "
+"short."
+msgstr ""
+"Les miniatures chevauchaient la barre de dossiers dans la fenêtre de médias "
+"quand la liste était courte."
+
+msgid "Uploads will go to:"
+msgstr "Les envois iront vers :"
+
+msgid "Reading folders…"
+msgstr "Lecture des dossiers…"
+
+msgid "Take your files with you"
+msgstr "Emportez vos fichiers"
+
+msgid ""
+"You decide in “Settings and categories”: administrators, editors or anyone "
+"who can upload files. Everyone can move their own files."
+msgstr ""
+"Vous le décidez dans « Réglages et catégories » : administrateurs, éditeurs "
+"ou toute personne pouvant envoyer des fichiers. Tout le monde peut déplacer "
+"ses propres fichiers."
+
+msgid ""
+"Whatever you upload with a folder open is saved there. The panel footer "
+"reminds you of the destination."
+msgstr ""
+"Ce que vous envoyez avec un dossier ouvert y est enregistré. Le bas du "
+"panneau vous rappelle la destination."
+
+msgid ""
+"Files uploaded from a WooCommerce product go to “Products / product name”"
+msgstr ""
+"Les fichiers envoyés depuis un produit WooCommerce vont dans « Produits / "
+"nom du produit »"
+
+msgid "Maintenance"
+msgstr "Maintenance"
+
+msgid "Manual (drag folders to order them)"
+msgstr "Manuel (faites glisser les dossiers pour les ordonner)"
+
+msgid ""
+"Shift+click selects a range, Ctrl/Cmd+click individual folders, or turn on "
+"checkbox mode with the header icon. Then click “Delete” (or Del). Esc "
+"cancels."
+msgstr ""
+"Maj+clic sélectionne une plage, Ctrl/Cmd+clic des dossiers isolés, ou "
+"activez le mode cases à cocher avec l’icône de l’en-tête. Puis cliquez sur «"
+" Supprimer » (ou Suppr). Échap annule."
+
+msgid "Improvement"
+msgstr "Amélioration"
+
+msgid "Context menu"
+msgstr "Menu contextuel"
+
+msgid "Show folders"
+msgstr "Afficher les dossiers"
+
+msgid ""
+"Show the folder tree in the front-end media picker (Divi Visual Builder and "
+"similar)"
+msgstr ""
+"Afficher l’arborescence des dossiers dans le sélecteur de médias du front-"
+"end (Divi Visual Builder et similaires)"
+
+msgid "Move to folder…"
+msgstr "Déplacer vers le dossier…"
+
+msgid "Move to this folder"
+msgstr "Déplacer vers ce dossier"
+
+msgid "Move to…"
+msgstr "Déplacer vers…"
+
+msgid "Moved"
+msgstr "Déplacé"
+
+msgid "No folder matches."
+msgstr "Aucun dossier ne correspond."
+
+msgid "Depth levels"
+msgstr "Niveaux de profondeur"
+
+msgid "There are no files to import."
+msgstr "Il n’y a pas de fichiers à importer."
+
+msgid "There is nothing to undo."
+msgstr "Il n’y a rien à annuler."
+
+msgid "The action could not be completed."
+msgstr "L’action n’a pas pu être terminée."
+
+msgid "No FileBird data was found in this database."
+msgstr "Aucune donnée FileBird n’a été trouvée dans cette base de données."
+
+msgid "No FileBird data was found."
+msgstr "Aucune donnée FileBird n’a été trouvée."
+
+msgid "%d files could not be uploaded:"
+msgstr "%d fichiers n’ont pas pu être envoyés :"
+
+msgid "The import could not be completed."
+msgstr "L’importation n’a pas pu être terminée."
+
+msgid "A folder cannot be moved inside one of its own subfolders."
+msgstr ""
+"Un dossier ne peut pas être déplacé dans l’un de ses propres sous-dossiers."
+
+msgid ""
+"You do not have permission to create folders, so a structure cannot be "
+"imported."
+msgstr ""
+"Vous n’avez pas l’autorisation de créer des dossiers, une structure ne peut "
+"donc pas être importée."
+
+msgid "You do not have permission for this action."
+msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
+
+msgid "I can’t see the tree in the front-end builder"
+msgstr "Je ne vois pas l’arborescence dans le constructeur front-end"
+
+msgid ""
+"No, it belongs to one only. To group them another way, use folder "
+"categories."
+msgstr ""
+"Non, il n’appartient qu’à un seul. Pour regrouper autrement, utilisez les "
+"catégories de dossiers."
+
+msgid ""
+"No. Folders are an organization layer; files stay where they were on the "
+"server."
+msgstr ""
+"Non. Les dossiers sont une couche d’organisation ; les fichiers restent là "
+"où ils étaient sur le serveur."
+
+msgid "No. The files become “No folder” and the subfolders move up one level."
+msgstr ""
+"Non. Les fichiers passent à « Sans dossier » et les sous-dossiers remontent "
+"d’un niveau."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Category name"
+msgstr "Nom de la catégorie"
+
+msgid "What’s new"
+msgstr "Nouveautés"
+
+msgid "What’s new in recent versions"
+msgstr "Nouveautés des dernières versions"
+
+msgid "New folder"
+msgstr "Nouveau dossier"
+
+msgid "New category"
+msgstr "Nouvelle catégorie"
+
+msgid "New category…"
+msgstr "Nouvelle catégorie…"
+
+msgid ""
+"New “Tools” tab: export and import the folder structure, delete empty "
+"folders and recalculate counters."
+msgstr ""
+"Nouvel onglet « Outils » : exporter et importer la structure des dossiers, "
+"supprimer les dossiers vides et recalculer les compteurs."
+
+msgid "New “What’s new” tab with the change history of recent versions."
+msgstr ""
+"Nouvel onglet « Nouveautés » avec l’historique des changements des dernières"
+" versions."
+
+msgid "New subfolder"
+msgstr "Nouveau sous-dossier"
+
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Hide folders"
+msgstr "Masquer les dossiers"
+
+msgid "Skipped (file type not allowed or too large): %d"
+msgstr "Ignorés (type de fichier non autorisé ou trop volumineux) : %d"
+
+msgid "Order updated"
+msgstr "Ordre mis à jour"
+
+msgid "Folder order"
+msgstr "Ordre des dossiers"
+
+msgid "Manual order"
+msgstr "Ordre manuel"
+
+msgid ""
+"Manual folder order: drag a folder onto the edge of another one, or use "
+"“Move up” and “Move down” in its menu."
+msgstr ""
+"Ordre manuel des dossiers : faites glisser un dossier sur le bord d’un "
+"autre, ou utilisez « Monter » et « Descendre » dans son menu."
+
+msgid ""
+"Progress panel during the import, with a summary of uploaded files, new "
+"folders, skipped and failed."
+msgstr ""
+"Panneau de progression pendant l’importation, avec un résumé des fichiers "
+"envoyés, des nouveaux dossiers, des ignorés et des échecs."
+
+msgid "Unknown import step."
+msgstr "Étape d’importation inconnue."
+
+msgid "Unknown step."
+msgstr "Étape inconnue."
+
+msgid "By date (year and month)"
+msgstr "Par date (année et mois)"
+
+msgid "By file type (Images, Videos, Audio, Documents)"
+msgstr "Par type de fichier (Images, Vidéos, Audio, Documents)"
+
+msgid "By the user who uploads the file"
+msgstr "Par l’utilisateur qui envoie le fichier"
+
+msgid "Frequently asked questions"
+msgstr "Questions fréquentes"
+
+msgid ""
+"Ready for the official WordPress.org plugin directory (edition without its "
+"own updater)."
+msgstr ""
+"Prête pour le répertoire officiel d’extensions de WordPress.org (édition "
+"sans mise à jour propre)."
+
+msgid ""
+"First release: folders and subfolders, color categories, drag and drop and a"
+" tree integrated into the media window of Divi, Elementor and Gutenberg."
+msgstr ""
+"Première version : dossiers et sous-dossiers, catégories de couleur, "
+"glisser-déposer et arborescence intégrée à la fenêtre de médias de Divi, "
+"Elementor et Gutenberg."
+
+msgid "Products"
+msgstr "Produits"
+
+msgid ""
+"Click the “+” button in the panel, name it and, if you want, choose a parent"
+" folder and a category."
+msgstr ""
+"Cliquez sur le bouton « + » du panneau, donnez-lui un nom et, si vous le "
+"souhaitez, choisissez un dossier parent et une catégorie."
+
+msgid "Who can create, rename and delete folders"
+msgstr "Qui peut créer, renommer et supprimer des dossiers"
+
+msgid "What you can do"
+msgstr "Ce que vous pouvez faire"
+
+msgid "Recalculate folder counters"
+msgstr "Recalculer les compteurs des dossiers"
+
+msgid "Rename"
+msgstr "Renommer"
+
+msgid ""
+"Folders with the same name and location are reused, without duplicating "
+"them. Files are uploaded again: WordPress does not detect duplicates, so "
+"avoid repeating the same folder."
+msgstr ""
+"Les dossiers de même nom et de même emplacement sont réutilisés, sans "
+"doublons. Les fichiers sont renvoyés : WordPress ne détecte pas les "
+"doublons, évitez donc de répéter le même dossier."
+
+msgid "Select several folders"
+msgstr "Sélectionner plusieurs dossiers"
+
+msgid "Multiple selection"
+msgstr "Sélection multiple"
+
+msgid ""
+"Multiple folder selection: Shift+click for a range, Ctrl/Cmd+click for "
+"individual folders, or the header checkbox mode. Delete all the selected "
+"ones at once (files are not deleted)."
+msgstr ""
+"Sélection multiple de dossiers : Maj+clic pour une plage, Ctrl/Cmd+clic pour"
+" des dossiers isolés, ou le mode cases à cocher de l’en-tête. Supprimez d’un"
+" coup tous ceux sélectionnés (les fichiers ne sont pas supprimés)."
+
+msgid "No folder"
+msgstr "Sans dossier"
+
+msgid "No category"
+msgstr "Sans catégorie"
+
+msgid "No permission."
+msgstr "Aucune autorisation."
+
+msgid ""
+"Overwrite files that are already in an Atelier de Medios folder (by default "
+"they are respected)."
+msgstr ""
+"Écraser les fichiers déjà présents dans un dossier d’Atelier de Medios (par "
+"défaut, ils sont respectés)."
+
+msgid "Administrators only"
+msgstr "Administrateurs uniquement"
+
+msgid "Subfolders"
+msgstr "Sous-dossiers"
+
+msgid "Automatic upload"
+msgstr "Envoi automatique"
+
+msgid "Automatic upload to folders"
+msgstr "Envoi automatique vers des dossiers"
+
+msgid ""
+"Automatic upload to folders: by file type, date, user or, in WooCommerce, to"
+" each product’s folder."
+msgstr ""
+"Envoi automatique vers des dossiers : par type de fichier, par date, par "
+"utilisateur ou, dans WooCommerce, vers le dossier de chaque produit."
+
+msgid "Uploads to the active folder"
+msgstr "Envois vers le dossier actif"
+
+msgid "Uploading %1$d of %2$d"
+msgstr "Envoi de %1$d sur %2$d"
+
+msgid "Move up"
+msgstr "Monter"
+
+msgid ""
+"Yes. Go to the “Import from FileBird” tab, analyze and import. The hierarchy"
+" and the location of each file are kept; FileBird is not modified."
+msgstr ""
+"Oui. Allez dans l’onglet « Importer depuis FileBird », analysez et importez."
+" La hiérarchie et l’emplacement de chaque fichier sont conservés ; FileBird "
+"n’est pas modifié."
+
+msgid "All"
+msgstr "Toutes"
+
+msgid ""
+"As many as you want, at any level. They are virtual: your files and their "
+"URLs never change."
+msgstr ""
+"Autant que vous voulez, au niveau que vous voulez. Elles sont virtuelles : "
+"vos fichiers et leurs URL ne changent jamais."
+
+msgid "There are no categories yet."
+msgstr "Il n’y a pas encore de catégories."
+
+msgid "All files"
+msgstr "Tous les fichiers"
+
+msgid "Everyone who can upload files can move their files between folders."
+msgstr ""
+"Toutes les personnes pouvant envoyer des fichiers peuvent déplacer leurs "
+"fichiers entre dossiers."
+
+msgid ""
+"Brings to Atelier de Medios the folders, subfolders and the location of each"
+" file you already have in FileBird. FileBird is not modified or deleted, and"
+" it works even if it is deactivated. If you repeat the import, folders are "
+"not duplicated."
+msgstr ""
+"Importe dans Atelier de Medios les dossiers, sous-dossiers et l’emplacement "
+"de chaque fichier que vous avez déjà dans FileBird. FileBird n’est ni "
+"modifié ni supprimé, et fonctionne même désactivé. Si vous répétez "
+"l’importation, les dossiers ne sont pas dupliqués."
+
+msgid ""
+"Your media library, organized your way: folders, categories and drag and "
+"drop, also inside Divi, Elementor and Gutenberg."
+msgstr ""
+"Votre médiathèque, organisée à votre façon : dossiers, catégories et "
+"glisser-déposer, y compris dans Divi, Elementor et Gutenberg."
+
+msgid ""
+"A folder is empty when neither it nor its subfolders contain files. No file "
+"is deleted."
+msgstr ""
+"Un dossier est vide quand ni lui ni ses sous-dossiers ne contiennent de "
+"fichiers. Aucun fichier n’est supprimé."
+
+msgid "A folder cannot be inside itself."
+msgstr "Un dossier ne peut pas se trouver à l’intérieur de lui-même."
+
+msgid ""
+"Go to Media → Library (grid or list). The “Folders” panel appears on the "
+"left."
+msgstr ""
+"Allez dans Médias → Bibliothèque (grille ou liste). Le panneau « Dossiers » "
+"apparaît à gauche."
+
+msgid "View the library"
+msgstr "Voir la médiathèque"
+
+msgid "Installed version"
+msgstr "Version installée"
+
+msgid "List view"
+msgstr "Vue liste"
+
+msgid "Videos"
+msgstr "Vidéos"
+
+msgid "A folder with that name already exists in this location."
+msgstr "Un dossier portant ce nom existe déjà à cet emplacement."
+
+msgid "A category with that name already exists."
+msgstr "Une catégorie portant ce nom existe déjà."
+
+msgid "files assigned"
+msgstr "fichiers affectés"
+
+msgid "organized files found in FileBird."
+msgstr "fichiers organisés trouvés dans FileBird."
+
+msgid "folders with errors"
+msgstr "dossiers avec erreur"
+
+msgid "folders created"
+msgstr "dossiers créés"
+
+msgid "folders and"
+msgstr "dossiers et"
+
+msgid "respected"
+msgstr "respectés"
+
+msgid "reused"
+msgstr "réutilisés"
+
+msgid "Do the URLs of my images change?"
+msgstr "Les URL de mes images changent-elles ?"
+
+msgid ""
+"Delete %d folders? Files are NOT deleted: they will become “No folder”. "
+"Subfolders that are not selected will move up one level."
+msgstr ""
+"Supprimer %d dossiers ? Les fichiers ne sont PAS supprimés : ils passeront à"
+" « Sans dossier ». Les sous-dossiers non sélectionnés remonteront d’un "
+"niveau."
+
+msgid ""
+"Delete this category? Folders using it will be left without a category."
+msgstr ""
+"Supprimer cette catégorie ? Les dossiers qui l’utilisent resteront sans "
+"catégorie."
+
+msgid ""
+"Delete the folder “%s”? Files are NOT deleted: they will become “No folder”."
+" Subfolders will move up one level."
+msgstr ""
+"Supprimer le dossier « %s » ? Les fichiers ne sont PAS supprimés : ils "
+"passeront à « Sans dossier ». Les sous-dossiers remonteront d’un niveau."
+
+msgid ""
+"Delete the category “%s”? Folders using it will be left without a category."
+msgstr ""
+"Supprimer la catégorie « %s » ? Les dossiers qui l’utilisent resteront sans "
+"catégorie."
+
+msgid ""
+"Delete all empty folders? Folders with files, or with subfolders that have "
+"them, are not touched."
+msgstr ""
+"Supprimer tous les dossiers vides ? Les dossiers contenant des fichiers, ou "
+"des sous-dossiers qui en contiennent, ne sont pas touchés."
+
+msgid "Can I bring my folders from FileBird?"
+msgstr "Puis-je récupérer mes dossiers de FileBird ?"
+
+msgid "Who can create or delete folders?"
+msgstr "Qui peut créer ou supprimer des dossiers ?"
+
+msgid "What happens if I drag a folder that already exists?"
+msgstr "Que se passe-t-il si je fais glisser un dossier qui existe déjà ?"
+
+msgid "If I delete a folder, do I lose images?"
+msgstr "Si je supprime un dossier, est-ce que je perds des images ?"
+
+msgid "Can a file be in two folders?"
+msgstr "Un fichier peut-il être dans deux dossiers ?"
+
+msgid "Use them in your builders"
+msgstr "Utilisez-les dans vos constructeurs"
+
+msgid ""
+"Use it if the number of files shown by a folder does not match its contents."
+msgstr ""
+"Utilisez-le si le nombre de fichiers affiché par un dossier ne correspond "
+"pas à son contenu."
+
+msgid "Checking… %1$d of %2$d"
+msgstr "Vérification… %1$d sur %2$d"
+
+msgid "Files whose file is missing on the server: %d"
+msgstr "Fichiers dont le fichier est manquant sur le serveur : %d"
+
+msgid "No missing files were found."
+msgstr "Aucun fichier manquant n’a été trouvé."
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Missing files"
+msgstr "Fichiers manquants"
+
+msgid "Look for missing files"
+msgstr "Rechercher les fichiers manquants"
+
+msgid ""
+"Finds library entries whose file no longer exists on the server. Files "
+"stored outside the server by an offload plugin may be listed too. Nothing is"
+" deleted."
+msgstr ""
+"Trouve les entrées de la médiathèque dont le fichier n’existe plus sur le "
+"serveur. Les fichiers stockés hors du serveur par une extension de déport "
+"peuvent aussi apparaître. Rien n’est supprimé."
+
+msgid "Folder color…"
+msgstr "Couleur du dossier…"
+
+msgid "Use the category color"
+msgstr "Utiliser la couleur de la catégorie"
+
+msgid "Pin to top"
+msgstr "Épingler en haut"
+
+msgid "Unpin"
+msgstr "Désépingler"
+
+msgid "Favorites"
+msgstr "Favoris"
+
+msgid "%d folders moved"
+msgstr "%d dossiers déplacés"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Resume"
+msgstr "Reprendre"
+
+msgid "Cancel import"
+msgstr "Annuler l’importation"
+
+msgid "Retry failed"
+msgstr "Réessayer les échecs"
+
+msgid "Import cancelled"
+msgstr "Importation annulée"
+
+msgid "Paused"
+msgstr "En pause"
+
+msgid "Already in the folder (skipped): %d"
+msgstr "Déjà dans le dossier (ignorés) : %d"
+
+msgid "Also allow these roles"
+msgstr "Autoriser aussi ces rôles"
+
+msgid ""
+"These roles can also create, rename and delete folders, whatever you chose "
+"above. They must be able to upload files."
+msgstr ""
+"Ces rôles peuvent aussi créer, renommer et supprimer des dossiers, quelle "
+"que soit l’option choisie ci-dessus. Ils doivent pouvoir envoyer des "
+"fichiers."
+
+msgid ""
+"The interface is now in English by default with the Spanish translation "
+"included; the plugin follows the WordPress language."
+msgstr ""
+"L’interface est désormais en anglais par défaut avec la traduction espagnole"
+" incluse ; l’extension suit la langue de WordPress."
+
+msgid ""
+"Accessibility: the tree uses WAI-ARIA roles, can be navigated with the arrow"
+" keys and its menus work from the keyboard."
+msgstr ""
+"Accessibilité : l’arborescence utilise des rôles WAI-ARIA, se parcourt avec "
+"les flèches du clavier et ses menus fonctionnent au clavier."
+
+msgid "Move several selected folders at once with “Move to…”."
+msgstr ""
+"Déplacez plusieurs dossiers sélectionnés en une fois avec « Déplacer vers… "
+"»."
+
+msgid ""
+"Own color for each folder, and a “Favorites” block at the top of the tree."
+msgstr ""
+"Couleur propre à chaque dossier et bloc « Favoris » en haut de "
+"l’arborescence."
+
+msgid ""
+"Permissions by role: choose which roles can create, rename and delete "
+"folders."
+msgstr ""
+"Autorisations par rôle : choisissez quels rôles peuvent créer, renommer et "
+"supprimer des dossiers."
+
+msgid "Tools: look for library entries whose file is missing on the server."
+msgstr ""
+"Outils : recherchez les entrées de la médiathèque dont le fichier est "
+"manquant sur le serveur."
+
+msgid ""
+"Importing from your computer can be paused, cancelled and retried, skips "
+"files that already exist in the folder, and the list view refreshes without "
+"reloading the page."
+msgstr ""
+"L’importation depuis l’ordinateur peut être mise en pause, annulée et "
+"relancée, ignore les fichiers déjà présents dans le dossier, et la vue liste"
+" s’actualise sans recharger la page."

@@ -4,7 +4,7 @@ Tags: media library, folders, media folders, organize, page builder
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,15 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 
 == Changelog ==
 
+= 1.8.0 =
+* New: English source strings with the Spanish translation included; the plugin follows the WordPress language.
+* New: accessibility: WAI-ARIA tree, arrow-key navigation and keyboard-operable menus.
+* New: move several selected folders at once.
+* New: own color per folder and a Favorites block at the top of the tree.
+* New: choose which roles can manage folders.
+* New: Tools: find library entries whose file is missing on the server.
+* Improved: importing from the computer can be paused, cancelled and retried; files that already exist in the folder are skipped; the list view refreshes without reloading.
+
 = 1.7.0 =
 * New: undo (button and Ctrl+Z) for deleted folders and moved folders or files.
 * New: manual folder order (drag to the edge of a folder, or Move up / Move down).
@@ -104,6 +113,9 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Adds accessibility, translations, per-folder colors, favorites, role permissions and a more robust import.
 
 = 1.7.0 =
 Adds undo, manual folder order, upload rules, structure export/import and a faster cached tree.

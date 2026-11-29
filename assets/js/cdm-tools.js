@@ -13,6 +13,27 @@
 	}
 	function show(msg, bad) { $('#cdm-t-out').text(msg).toggleClass('is-error', !!bad).show(); }
 
+	// Archivos huérfanos: entradas de la biblioteca cuyo archivo ya no existe.
+	$('#cdm-t-scan').on('click', function () {
+		var $b = $(this).prop('disabled', true), $o = $('#cdm-t-scan-out').removeClass('is-error').empty().show(), found = [], seen = 0;
+		function step(offset) {
+			$.post(CDMT.ajaxUrl, { action: 'cdm_tools_orphans', nonce: CDMT.nonce, offset: offset }).done(function (r) {
+				if (!r || !r.success) { $o.addClass('is-error').text(T.error); $b.prop('disabled', false); return; }
+				found = found.concat(r.data.missing); seen += 300;
+				if (r.data.next) { $o.text(fmt(T.scanning, Math.min(seen, r.data.total), r.data.total)); step(r.data.next); return; }
+				$b.prop('disabled', false);
+				if (!found.length) { $o.text(T.none); return; }
+				$o.empty().append($('<p>').text(fmt(T.foundN, found.length)));
+				var $ul = $('<ul style="max-height:240px;overflow:auto;margin:0">').appendTo($o);
+				found.slice(0, 200).forEach(function (f) {
+					var $li = $('<li>').appendTo($ul);
+					$('<a>').attr('href', f.url).text((f.title || '#' + f.id) + ' — ' + f.file).appendTo($li);
+				});
+			}).fail(function () { $o.addClass('is-error').text(T.error); $b.prop('disabled', false); });
+		}
+		step(0);
+	});
+
 	$('#cdm-t-file').on('change', function () {
 		data = null;
 		$('#cdm-t-go').prop('disabled', true);
