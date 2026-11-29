@@ -1237,3 +1237,16 @@ msgstr ""
 "La importació des de l’ordinador es pot posar en pausa, cancel·lar i "
 "reintentar, omet els fitxers que ja existeixen a la carpeta, i la vista de "
 "llista s’actualitza sense recarregar la pàgina."
+
+msgid "Plugin language"
+msgstr "Idioma del connector"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automàtic (idioma de WordPress)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""
+"Idioma de les pantalles del connector. No canvia l’idioma de la resta del "
+"web."

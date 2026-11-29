@@ -1243,3 +1243,16 @@ msgstr ""
 "Ordenagailutik inportatzea pausa, bertan behera utzi eta berriro saia "
 "daiteke, karpetan dagoeneko dauden fitxategiak saltatzen ditu eta zerrenda-"
 "ikuspegia orria berkargatu gabe eguneratzen da."
+
+msgid "Plugin language"
+msgstr "Pluginaren hizkuntza"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automatikoa (WordPress-en hizkuntza)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""
+"Pluginaren pantailen hizkuntza. Ez du webgunearen gainerakoaren hizkuntza "
+"aldatzen."

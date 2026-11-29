@@ -1052,3 +1052,14 @@ msgid ""
 "files that already exist in the folder, and the list view refreshes without "
 "reloading the page."
 msgstr ""
+
+msgid "Plugin language"
+msgstr ""
+
+msgid "Automatic (WordPress language)"
+msgstr ""
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""

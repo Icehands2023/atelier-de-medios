@@ -198,6 +198,15 @@ class CDM_Admin {
 	}
 
 	public static function register_settings() {
+		if ( class_exists( 'CDM_I18n' ) ) {
+			register_setting( 'cdm_settings', 'cdm_lang', array(
+				'type'              => 'string',
+				'default'           => 'auto',
+				'sanitize_callback' => function ( $v ) {
+					return ( 'auto' === $v || isset( CDM_I18n::languages()[ $v ] ) ) ? $v : 'auto';
+				},
+			) );
+		}
 		register_setting( 'cdm_settings', 'cdm_manage_roles', array(
 			'type'              => 'array',
 			'default'           => array(),
@@ -364,6 +373,20 @@ class CDM_Admin {
 							<p class="description"><?php esc_html_e( 'These roles can also create, rename and delete folders, whatever you chose above. They must be able to upload files.', 'atelier-de-medios' ); ?></p>
 						</td>
 					</tr>
+					<?php if ( class_exists( 'CDM_I18n' ) ) : ?>
+					<tr>
+						<th scope="row"><label for="cdm_lang"><?php esc_html_e( 'Plugin language', 'atelier-de-medios' ); ?></label></th>
+						<td>
+							<select name="cdm_lang" id="cdm_lang">
+								<option value="auto" <?php selected( get_option( 'cdm_lang', 'auto' ), 'auto' ); ?>><?php esc_html_e( 'Automatic (WordPress language)', 'atelier-de-medios' ); ?></option>
+								<?php foreach ( CDM_I18n::languages() as $code => $name ) : ?>
+									<option value="<?php echo esc_attr( $code ); ?>" <?php selected( get_option( 'cdm_lang', 'auto' ), $code ); ?>><?php echo esc_html( $name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Language of the plugin screens. It does not change the language of the rest of the site.', 'atelier-de-medios' ); ?></p>
+						</td>
+					</tr>
+					<?php endif; ?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Subfolders', 'atelier-de-medios' ); ?></th>
 						<td><label><input type="checkbox" name="cdm_include_children" value="1" <?php checked( get_option( 'cdm_include_children', 0 ) ); ?>> <?php esc_html_e( 'When opening a folder, also show the files from its subfolders', 'atelier-de-medios' ); ?></label></td>

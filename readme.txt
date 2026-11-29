@@ -74,7 +74,7 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 == Changelog ==
 
 = 1.8.0 =
-* New: English source strings with the Spanish translation included; the plugin follows the WordPress language.
+* New: English source strings with bundled translations (Spanish, French, German, Italian, Portuguese, Catalan, Basque); the plugin follows the WordPress language, and the GitHub edition adds a “Plugin language” setting.
 * New: accessibility: WAI-ARIA tree, arrow-key navigation and keyboard-operable menus.
 * New: move several selected folders at once.
 * New: own color per folder and a Favorites block at the top of the tree.

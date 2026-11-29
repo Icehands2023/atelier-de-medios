@@ -1234,3 +1234,15 @@ msgstr ""
 "La importación desde el ordenador se puede pausar, cancelar y reintentar, "
 "omite los archivos que ya existen en la carpeta y la vista de lista se "
 "actualiza sin recargar la página."
+
+msgid "Plugin language"
+msgstr "Idioma del plugin"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automático (idioma de WordPress)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""
+"Idioma de las pantallas del plugin. No cambia el idioma del resto del sitio."

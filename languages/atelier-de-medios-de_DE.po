@@ -1242,3 +1242,16 @@ msgstr ""
 "Der Import vom Computer kann pausiert, abgebrochen und wiederholt werden, "
 "überspringt bereits im Ordner vorhandene Dateien, und die Listenansicht "
 "aktualisiert sich ohne Neuladen der Seite."
+
+msgid "Plugin language"
+msgstr "Plugin-Sprache"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automatisch (WordPress-Sprache)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""
+"Sprache der Plugin-Bildschirme. Die Sprache der übrigen Website bleibt "
+"unverändert."

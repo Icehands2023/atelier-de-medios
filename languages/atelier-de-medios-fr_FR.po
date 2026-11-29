@@ -1255,3 +1255,16 @@ msgstr ""
 "L’importation depuis l’ordinateur peut être mise en pause, annulée et "
 "relancée, ignore les fichiers déjà présents dans le dossier, et la vue liste"
 " s’actualise sans recharger la page."
+
+msgid "Plugin language"
+msgstr "Langue de l’extension"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automatique (langue de WordPress)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr ""
+"Langue des écrans de l’extension. Elle ne change pas la langue du reste du "
+"site."

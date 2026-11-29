@@ -1228,3 +1228,14 @@ msgstr ""
 "A importação a partir do computador pode ser pausada, cancelada e repetida, "
 "ignora os ficheiros que já existem na pasta e a vista de lista atualiza-se "
 "sem recarregar a página."
+
+msgid "Plugin language"
+msgstr "Idioma do plugin"
+
+msgid "Automatic (WordPress language)"
+msgstr "Automático (idioma do WordPress)"
+
+msgid ""
+"Language of the plugin screens. It does not change the language of the rest "
+"of the site."
+msgstr "Idioma dos ecrãs do plugin. Não altera o idioma do resto do site."
