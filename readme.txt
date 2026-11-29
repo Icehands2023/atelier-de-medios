@@ -1,5 +1,5 @@
 === Atelier de Medios ===
-Contributors: your-wordpress-org-username
+Contributors: ismaelgph
 Tags: media library, folders, media folders, organize, page builder
 Requires at least: 5.6
 Tested up to: 7.1
