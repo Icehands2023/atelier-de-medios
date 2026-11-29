@@ -9,9 +9,51 @@ class CDM_Folders {
 	const TAX      = 'cdm_folder';
 	const OPT_CATS = 'cdm_categories';
 	const META_CAT = 'cdm_cat';
+	const META_ORD = 'cdm_ord';
+	const OPT_SORT = 'cdm_sort';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ), 5 );
+
+		// Caché del árbol: se invalida cuando cambia cualquier dato del que depende.
+		add_action( 'created_' . self::TAX, array( __CLASS__, 'bump' ) );
+		add_action( 'edited_' . self::TAX, array( __CLASS__, 'bump' ) );
+		add_action( 'delete_' . self::TAX, array( __CLASS__, 'bump' ) );
+		add_action( 'add_attachment', array( __CLASS__, 'bump' ) );
+		add_action( 'delete_attachment', array( __CLASS__, 'bump' ) );
+		add_action( 'set_object_terms', array( __CLASS__, 'bump_terms' ), 10, 6 );
+		add_action( 'deleted_term_relationships', array( __CLASS__, 'bump_rel' ), 10, 3 );
+		add_action( 'updated_term_meta', array( __CLASS__, 'bump_meta' ), 10, 3 );
+		add_action( 'added_term_meta', array( __CLASS__, 'bump_meta' ), 10, 3 );
+		add_action( 'deleted_term_meta', array( __CLASS__, 'bump_meta' ), 10, 3 );
+	}
+
+	/* ------------------------------------------------------------------ Caché */
+
+	public static function bump() {
+		update_option( 'cdm_cache_v', wp_rand( 1, 2147483000 ), false );
+	}
+
+	public static function bump_terms( $object_id, $terms, $tt_ids, $taxonomy ) {
+		if ( self::TAX === $taxonomy ) {
+			self::bump();
+		}
+	}
+
+	public static function bump_rel( $object_id, $tt_ids, $taxonomy ) {
+		if ( self::TAX === $taxonomy ) {
+			self::bump();
+		}
+	}
+
+	public static function bump_meta( $meta_id, $object_id = 0, $meta_key = '' ) {
+		if ( in_array( $meta_key, array( self::META_CAT, self::META_ORD ), true ) ) {
+			self::bump();
+		}
+	}
+
+	private static function cache_key() {
+		return 'cdm_pl_' . ( self::own_only() ? 'u' . get_current_user_id() : 'all' );
 	}
 
 	public static function register() {
@@ -66,18 +108,34 @@ class CDM_Folders {
 		if ( is_wp_error( $terms ) ) {
 			return array();
 		}
-		$own = self::own_only() ? self::own_counts() : null;
-		$out = array();
+		$own    = self::own_only() ? self::own_counts() : null;
+		$manual = self::is_manual();
+		$out    = array();
 		foreach ( $terms as $t ) {
+			$ord = get_term_meta( $t->term_id, self::META_ORD, true );
 			$out[] = array(
 				'id'     => (int) $t->term_id,
 				'parent' => (int) $t->parent,
 				'name'   => wp_specialchars_decode( $t->name, ENT_QUOTES ),
 				'count'  => null === $own ? (int) $t->count : ( isset( $own[ $t->term_id ] ) ? (int) $own[ $t->term_id ] : 0 ),
 				'cat'    => (int) get_term_meta( $t->term_id, self::META_CAT, true ),
+				'ord'    => ( $manual && '' !== $ord ) ? (int) $ord : 2147483000,
 			);
 		}
+		if ( $manual ) {
+			usort( $out, function ( $a, $b ) {
+				return $a['ord'] === $b['ord'] ? strnatcasecmp( $a['name'], $b['name'] ) : $a['ord'] - $b['ord'];
+			} );
+		}
+		foreach ( $out as $i => $f ) {
+			$out[ $i ]['i'] = $i;
+			unset( $out[ $i ]['ord'] );
+		}
 		return $out;
+	}
+
+	public static function is_manual() {
+		return 'manual' === get_option( self::OPT_SORT, 'name' );
 	}
 
 	/** Los usuarios que sólo ven sus propios archivos (autores…) no deben ver cifras de los ajenos. */
@@ -129,11 +187,24 @@ class CDM_Folders {
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 	public static function payload() {
-		return array(
+		$use = apply_filters( 'cdm_use_cache', true );
+		$ver = (int) get_option( 'cdm_cache_v', 0 );
+		if ( $use ) {
+			$hit = get_transient( self::cache_key() );
+			if ( is_array( $hit ) && isset( $hit['v'], $hit['d'] ) && (int) $hit['v'] === $ver ) {
+				return $hit['d'];
+			}
+		}
+		$data = array(
 			'folders' => self::folders(),
 			'cats'    => self::categories(),
 			'counts'  => self::counts(),
+			'sort'    => self::is_manual() ? 'manual' : 'name',
 		);
+		if ( $use ) {
+			set_transient( self::cache_key(), array( 'v' => $ver, 'd' => $data ), 12 * HOUR_IN_SECONDS );
+		}
+		return $data;
 	}
 
 	public static function exists( $id ) {
@@ -274,6 +345,133 @@ class CDM_Folders {
 		}
 	}
 
+	/**
+	 * Fija el orden manual de las carpetas hijas de `$parent` según `$ids`.
+	 * Si `$moved` cambia de padre, se mueve antes. Activa el orden manual.
+	 */
+	public static function reorder( $parent, $ids, $moved = 0 ) {
+		$parent = (int) $parent;
+		$moved  = (int) $moved;
+		if ( $parent && ! self::exists( $parent ) ) {
+			return new WP_Error( 'cdm_parent', __( 'La carpeta superior no existe.', 'atelier-de-medios' ) );
+		}
+		if ( $moved ) {
+			$t = get_term( $moved, self::TAX );
+			if ( ! $t || is_wp_error( $t ) ) {
+				return new WP_Error( 'cdm_missing', __( 'La carpeta no existe.', 'atelier-de-medios' ) );
+			}
+			if ( (int) $t->parent !== $parent ) {
+				$r = self::move( $moved, $parent );
+				if ( is_wp_error( $r ) ) {
+					return $r;
+				}
+			}
+		}
+		$n = 0;
+		foreach ( array_unique( array_map( 'intval', (array) $ids ) ) as $id ) {
+			$t = get_term( $id, self::TAX );
+			if ( ! $t || is_wp_error( $t ) || (int) $t->parent !== $parent ) {
+				continue;
+			}
+			update_term_meta( $id, self::META_ORD, $n++ );
+		}
+		update_option( self::OPT_SORT, 'manual', false );
+		self::bump();
+		return true;
+	}
+
+	/** Busca (o crea) una ruta de carpetas por nombres bajo `$parent`. Devuelve el ID de la última. */
+	public static function ensure_path( $segments, $parent = 0 ) {
+		$pid = (int) $parent;
+		foreach ( (array) $segments as $seg ) {
+			$name = self::clean_name( $seg );
+			if ( '' === $name ) {
+				continue;
+			}
+			$found = get_terms( array(
+				'taxonomy'   => self::TAX,
+				'hide_empty' => false,
+				'parent'     => $pid,
+				'name'       => $name,
+				'number'     => 1,
+				'fields'     => 'ids',
+			) );
+			if ( ! is_wp_error( $found ) && $found ) {
+				$pid = (int) $found[0];
+				continue;
+			}
+			$id = self::create( $name, $pid );
+			if ( is_wp_error( $id ) ) {
+				return $id;
+			}
+			$pid = $id;
+		}
+		return $pid;
+	}
+
+	/** Carpetas sin archivos propios ni en sus subcarpetas, de la más profunda a la más superficial. */
+	public static function empty_folders() {
+		$all   = self::folders();
+		$by    = array();
+		$total = array();
+		foreach ( $all as $f ) {
+			$by[ $f['id'] ]    = $f;
+			$total[ $f['id'] ] = (int) $f['count'];
+		}
+		$depth = array();
+		foreach ( $all as $f ) {
+			$d   = 0;
+			$cur = $f;
+			while ( $cur['parent'] && isset( $by[ $cur['parent'] ] ) && $d < 100 ) {
+				$cur = $by[ $cur['parent'] ];
+				$d++;
+			}
+			$depth[ $f['id'] ] = $d;
+		}
+		arsort( $depth );
+		foreach ( array_keys( $depth ) as $id ) {
+			$p = $by[ $id ]['parent'];
+			if ( $p && isset( $total[ $p ] ) ) {
+				$total[ $p ] += $total[ $id ];
+			}
+		}
+		$out = array();
+		foreach ( array_keys( $depth ) as $id ) {
+			if ( 0 === $total[ $id ] ) {
+				$out[] = $id;
+			}
+		}
+		return $out;
+	}
+
+	/** Cifras para la pestaña Herramientas. */
+	public static function stats() {
+		$all   = self::folders();
+		$by    = array();
+		foreach ( $all as $f ) {
+			$by[ $f['id'] ] = $f;
+		}
+		$max = 0;
+		foreach ( $all as $f ) {
+			$d   = 1;
+			$cur = $f;
+			while ( $cur['parent'] && isset( $by[ $cur['parent'] ] ) && $d < 100 ) {
+				$cur = $by[ $cur['parent'] ];
+				$d++;
+			}
+			$max = max( $max, $d );
+		}
+		$c = self::counts();
+		return array(
+			'folders'  => count( $all ),
+			'empty'    => count( self::empty_folders() ),
+			'depth'    => $max,
+			'files'    => $c['all'],
+			'unfiled'  => $c['none'],
+			'manual'   => self::is_manual(),
+		);
+	}
+
 	/* ------------------------------------------------------------------ Categorías de carpeta */
 
 	public static function categories() {
@@ -320,6 +518,7 @@ class CDM_Folders {
 			$cats[] = array( 'id' => $id, 'name' => $name, 'color' => $color );
 		}
 		update_option( self::OPT_CATS, array_values( $cats ), false );
+		self::bump();
 		return $id;
 	}
 
@@ -333,6 +532,7 @@ class CDM_Folders {
 		}
 		update_option( self::OPT_CATS, $cats, false );
 		delete_metadata( 'term', 0, self::META_CAT, $id, true );
+		self::bump();
 		return true;
 	}
 }

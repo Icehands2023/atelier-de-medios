@@ -17,7 +17,6 @@ class CDM_Admin {
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_post_cdm_cat_save', array( __CLASS__, 'post_cat_save' ) );
 		add_action( 'admin_post_cdm_cat_delete', array( __CLASS__, 'post_cat_delete' ) );
-		add_action( 'admin_post_cdm_recount', array( __CLASS__, 'post_recount' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( CDM_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -128,6 +127,17 @@ class CDM_Admin {
 			'dragFile'       => __( '1 archivo', 'atelier-de-medios' ),
 			'moveHere'       => __( 'Mover a esta carpeta', 'atelier-de-medios' ),
 			'uploadTo'       => __( 'Las subidas irán a:', 'atelier-de-medios' ),
+			'undo'           => __( 'Deshacer', 'atelier-de-medios' ),
+			'undone'         => __( 'Acción deshecha', 'atelier-de-medios' ),
+			'deletedFolder'  => __( 'Carpeta eliminada', 'atelier-de-medios' ),
+			'movedFolder'    => __( 'Carpeta movida', 'atelier-de-medios' ),
+			/* translators: %d: number of files left to delete. */
+			'purging'        => __( 'Eliminando archivos… quedan %d', 'atelier-de-medios' ),
+			/* translators: %d: number of files that could not be deleted. */
+			'purgeBlocked'   => __( '%d archivos no se pudieron eliminar por falta de permisos y han quedado sin carpeta', 'atelier-de-medios' ),
+			'moveUp'         => __( 'Subir', 'atelier-de-medios' ),
+			'moveDown'       => __( 'Bajar', 'atelier-de-medios' ),
+			'reordered'      => __( 'Orden actualizado', 'atelier-de-medios' ),
 			'purgeFiles'     => __( 'Eliminar también los archivos de estas carpetas y sus subcarpetas (definitivo, no se puede deshacer)', 'atelier-de-medios' ),
 			'selectMode'     => __( 'Seleccionar varias carpetas', 'atelier-de-medios' ),
 			/* translators: %d: number of selected folders. */
@@ -180,7 +190,22 @@ class CDM_Admin {
 				return in_array( $v, array( 'manage_options', 'edit_others_posts', 'upload_files' ), true ) ? $v : 'edit_others_posts';
 			},
 		) );
-		foreach ( array( 'cdm_include_children' => 0, 'cdm_builders' => 1, 'cdm_delete_data' => 0 ) as $k => $def ) {
+		register_setting( 'cdm_settings', 'cdm_sort', array(
+			'type'              => 'string',
+			'default'           => 'name',
+			'sanitize_callback' => function ( $v ) {
+				return 'manual' === $v ? 'manual' : 'name';
+			},
+		) );
+		register_setting( 'cdm_settings', 'cdm_rule_mode', array(
+			'type'              => 'string',
+			'default'           => 'none',
+			'sanitize_callback' => function ( $v ) {
+				return in_array( $v, array( 'none', 'type', 'date', 'user' ), true ) ? $v : 'none';
+			},
+		) );
+		add_action( 'update_option_cdm_sort', array( 'CDM_Folders', 'bump' ) );
+		foreach ( array( 'cdm_include_children' => 0, 'cdm_rule_product' => 0, 'cdm_builders' => 1, 'cdm_delete_data' => 0 ) as $k => $def ) {
 			register_setting( 'cdm_settings', $k, array(
 				'type'              => 'integer',
 				'default'           => $def,
@@ -219,16 +244,6 @@ class CDM_Admin {
 		exit;
 	}
 
-	public static function post_recount() {
-		check_admin_referer( 'cdm_recount' );
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sin permisos.', 'atelier-de-medios' ), 403 );
-		}
-		CDM_Folders::recount();
-		wp_safe_redirect( self::page_url( array( 'cdm_msg' => 'recount' ) ) );
-		exit;
-	}
-
 	public static function render_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -240,12 +255,17 @@ class CDM_Admin {
 			'cat'     => __( 'Categoría guardada.', 'atelier-de-medios' ),
 			'catdel'  => __( 'Categoría eliminada.', 'atelier-de-medios' ),
 			'recount' => __( 'Contadores recalculados.', 'atelier-de-medios' ),
+			'empty'   => sprintf(
+				/* translators: %d: number of folders deleted. */
+				__( 'Carpetas vacías eliminadas: %d.', 'atelier-de-medios' ),
+				isset( $_GET['cdm_n'] ) ? absint( $_GET['cdm_n'] ) : 0 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			),
 		);
 		$cats  = CDM_Folders::categories();
 		$tot   = CDM_Folders::counts();
 		$n_f   = count( CDM_Folders::folders() );
 		$tab   = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'guia'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$tab   = in_array( $tab, array( 'ajustes', 'importar', 'novedades' ), true ) ? $tab : 'guia';
+		$tab   = in_array( $tab, array( 'ajustes', 'herramientas', 'importar', 'novedades' ), true ) ? $tab : 'guia';
 		?>
 		<div class="wrap cdm-settings">
 			<div class="cdm-hero">
@@ -258,6 +278,7 @@ class CDM_Admin {
 			<nav class="nav-tab-wrapper cdm-tabs">
 				<a class="nav-tab <?php echo 'guia' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'upload.php?page=atelier-de-medios&tab=guia' ) ); ?>"><?php esc_html_e( 'Guía de uso', 'atelier-de-medios' ); ?></a>
 				<a class="nav-tab <?php echo 'ajustes' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'upload.php?page=atelier-de-medios&tab=ajustes' ) ); ?>"><?php esc_html_e( 'Ajustes y categorías', 'atelier-de-medios' ); ?></a>
+				<a class="nav-tab <?php echo 'herramientas' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'upload.php?page=atelier-de-medios&tab=herramientas' ) ); ?>"><?php esc_html_e( 'Herramientas', 'atelier-de-medios' ); ?></a>
 				<a class="nav-tab <?php echo 'importar' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'upload.php?page=atelier-de-medios&tab=importar' ) ); ?>"><?php esc_html_e( 'Importar desde FileBird', 'atelier-de-medios' ); ?></a>
 				<a class="nav-tab <?php echo 'novedades' === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url( admin_url( 'upload.php?page=atelier-de-medios&tab=novedades' ) ); ?>"><?php esc_html_e( 'Novedades', 'atelier-de-medios' ); ?></a>
 			</nav>
@@ -270,6 +291,8 @@ class CDM_Admin {
 
 			<?php if ( 'guia' === $tab ) : ?>
 				<?php self::render_guide( $n_f, $tot ); ?>
+			<?php elseif ( 'herramientas' === $tab ) : ?>
+				<?php CDM_Tools::render_tab(); ?>
 			<?php elseif ( 'importar' === $tab ) : ?>
 				<?php CDM_Import::render_tab(); ?>
 			<?php elseif ( 'novedades' === $tab ) : ?>
@@ -311,6 +334,29 @@ class CDM_Admin {
 						<td>
 							<label><input type="checkbox" name="cdm_builders" value="1" <?php checked( get_option( 'cdm_builders', 1 ) ); ?>> <?php esc_html_e( 'Mostrar el árbol de carpetas en el selector de medios del front-end (Divi Visual Builder y similares)', 'atelier-de-medios' ); ?></label>
 							<p class="description"><?php esc_html_e( 'En el administrador (Elementor, Divi en modo backend, Gutenberg, ACF…) el árbol aparece siempre.', 'atelier-de-medios' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="cdm_sort"><?php esc_html_e( 'Orden de las carpetas', 'atelier-de-medios' ); ?></label></th>
+						<td>
+							<select name="cdm_sort" id="cdm_sort">
+								<option value="name" <?php selected( get_option( 'cdm_sort', 'name' ), 'name' ); ?>><?php esc_html_e( 'Alfabético', 'atelier-de-medios' ); ?></option>
+								<option value="manual" <?php selected( get_option( 'cdm_sort', 'name' ), 'manual' ); ?>><?php esc_html_e( 'Manual (arrastra las carpetas para ordenarlas)', 'atelier-de-medios' ); ?></option>
+							</select>
+							<p class="description"><?php esc_html_e( 'Con el orden manual, arrastra una carpeta al borde superior o inferior de otra, o usa «Subir» y «Bajar» en su menú.', 'atelier-de-medios' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="cdm_rule_mode"><?php esc_html_e( 'Subida automática a carpetas', 'atelier-de-medios' ); ?></label></th>
+						<td>
+							<select name="cdm_rule_mode" id="cdm_rule_mode">
+								<option value="none" <?php selected( get_option( 'cdm_rule_mode', 'none' ), 'none' ); ?>><?php esc_html_e( 'Desactivada: los archivos nuevos quedan sin carpeta', 'atelier-de-medios' ); ?></option>
+								<option value="type" <?php selected( get_option( 'cdm_rule_mode', 'none' ), 'type' ); ?>><?php esc_html_e( 'Por tipo de archivo (Imágenes, Vídeos, Audio, Documentos)', 'atelier-de-medios' ); ?></option>
+								<option value="date" <?php selected( get_option( 'cdm_rule_mode', 'none' ), 'date' ); ?>><?php esc_html_e( 'Por fecha (año y mes)', 'atelier-de-medios' ); ?></option>
+								<option value="user" <?php selected( get_option( 'cdm_rule_mode', 'none' ), 'user' ); ?>><?php esc_html_e( 'Por usuario que sube el archivo', 'atelier-de-medios' ); ?></option>
+							</select>
+							<p><label><input type="checkbox" name="cdm_rule_product" value="1" <?php checked( get_option( 'cdm_rule_product', 0 ) ); ?>> <?php esc_html_e( 'Los archivos subidos desde un producto de WooCommerce van a «Productos / nombre del producto»', 'atelier-de-medios' ); ?></label></p>
+							<p class="description"><?php esc_html_e( 'Las carpetas se crean solas cuando hacen falta. Si subes archivos con una carpeta abierta, siempre van a esa carpeta.', 'atelier-de-medios' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -357,12 +403,6 @@ class CDM_Admin {
 				</tbody>
 			</table>
 
-			<h2><?php esc_html_e( 'Herramientas', 'atelier-de-medios' ); ?></h2>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<?php wp_nonce_field( 'cdm_recount' ); ?>
-				<input type="hidden" name="action" value="cdm_recount">
-				<button type="submit" class="button"><?php esc_html_e( 'Recalcular contadores de carpetas', 'atelier-de-medios' ); ?></button>
-			</form>
 			<?php endif; ?>
 		</div>
 		<?php
@@ -373,6 +413,14 @@ class CDM_Admin {
 	/** Historial de versiones, de la más reciente a la más antigua. Tipos: new (Nuevo), imp (Mejora), fix (Corrección). */
 	private static function changelog() {
 		return array(
+			array( '1.7.0', '2026-11-29', array(
+				array( 'new', __( 'Deshacer: tras eliminar carpetas, mover carpetas o mover archivos aparece «Deshacer» durante unos segundos (también con Ctrl+Z).', 'atelier-de-medios' ) ),
+				array( 'new', __( 'Orden manual de carpetas: arrastra una carpeta al borde de otra, o usa «Subir» y «Bajar» en su menú.', 'atelier-de-medios' ) ),
+				array( 'new', __( 'Subida automática a carpetas: por tipo de archivo, por fecha, por usuario o, en WooCommerce, a la carpeta de cada producto.', 'atelier-de-medios' ) ),
+				array( 'new', __( 'Nueva pestaña «Herramientas»: exportar e importar la estructura de carpetas, eliminar carpetas vacías y recalcular contadores.', 'atelier-de-medios' ) ),
+				array( 'imp', __( 'El borrado de archivos junto con sus carpetas se hace por lotes con avance, sin riesgo de agotar el tiempo del servidor aunque haya miles.', 'atelier-de-medios' ) ),
+				array( 'imp', __( 'El árbol y los contadores se guardan en caché y solo se recalculan cuando algo cambia: la biblioteca carga más rápido con muchas carpetas y archivos.', 'atelier-de-medios' ) ),
+			) ),
 			array( '1.6.1', '2026-10-31', array(
 				array( 'fix', __( 'Arrastrar archivos desde el ordenador funciona también en la vista de lista de Medios: se suben a la carpeta sobre la que sueltas, o a la carpeta actual si sueltas fuera del árbol, en lugar de abrirse en el navegador.', 'atelier-de-medios' ) ),
 			) ),
@@ -454,6 +502,9 @@ class CDM_Admin {
 		$features = array(
 			array( __( 'Carpetas y subcarpetas', 'atelier-de-medios' ), __( 'Todas las que quieras, en el nivel que quieras. Son virtuales: tus archivos y sus URL no cambian nunca.', 'atelier-de-medios' ) ),
 			array( __( 'Selección múltiple', 'atelier-de-medios' ), __( 'Mayús+clic selecciona un rango, Ctrl/Cmd+clic carpetas sueltas, o activa el modo de casillas con el icono del encabezado. Después pulsa «Eliminar» (o Supr). Esc cancela.', 'atelier-de-medios' ) ),
+			array( __( 'Deshacer', 'atelier-de-medios' ), __( 'Después de eliminar carpetas o de mover carpetas o archivos, pulsa «Deshacer» en el aviso o Ctrl+Z (disponible unos minutos).', 'atelier-de-medios' ) ),
+			array( __( 'Orden manual', 'atelier-de-medios' ), __( 'Actívalo en Ajustes o simplemente arrastra una carpeta al borde superior o inferior de otra. También con «Subir» y «Bajar» en el menú de la carpeta.', 'atelier-de-medios' ) ),
+			array( __( 'Subida automática', 'atelier-de-medios' ), __( 'En Ajustes puedes hacer que los archivos nuevos se clasifiquen solos por tipo, fecha, usuario o producto de WooCommerce.', 'atelier-de-medios' ) ),
 			array( __( 'Menú contextual', 'atelier-de-medios' ), __( 'Clic derecho (o botón «⋯») sobre una carpeta: nueva subcarpeta, renombrar, cambiar categoría, mover y eliminar. F2 renombra.', 'atelier-de-medios' ) ),
 			array( __( 'Categorías con color', 'atelier-de-medios' ), __( 'Agrupa carpetas por Cliente, Proyecto, Marca… Cada categoría tiñe sus carpetas y las pastillas sobre el árbol filtran por ella.', 'atelier-de-medios' ) ),
 			array( __( 'Arrastrar y soltar', 'atelier-de-medios' ), __( 'Archivos sobre carpetas y carpetas sobre carpetas. Soltar sobre «Todos los archivos» lleva una carpeta a la raíz; sobre «Sin carpeta» saca archivos de su carpeta.', 'atelier-de-medios' ) ),

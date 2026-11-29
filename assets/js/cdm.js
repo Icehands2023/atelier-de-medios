@@ -21,7 +21,7 @@
 	function endDrag() {
 		drag = null;
 		$('body').removeClass('cdm-dragging');
-		$('.cdm-row.is-drop').removeClass('is-drop');
+		$('.cdm-row.is-drop, .cdm-row.is-before, .cdm-row.is-after').removeClass('is-drop is-before is-after');
 	}
 
 	C.folders = C.folders || [];
@@ -54,7 +54,8 @@
 	}
 
 	function childrenOf(pid) {
-		return C.folders.filter(function (f) { return f.parent === pid; }).sort(cmp);
+		var l = C.folders.filter(function (f) { return f.parent === pid; });
+		return C.sort === 'manual' ? l.sort(function (a, b) { return a.i - b.i; }) : l.sort(cmp);
 	}
 
 	function descendants(id) {
@@ -111,6 +112,7 @@
 		C.folders = t.folders || [];
 		C.cats = t.cats || [];
 		C.counts = t.counts || C.counts;
+		C.sort = t.sort || C.sort;
 		sidebars.forEach(function (s) { s.render(); });
 	}
 
@@ -133,13 +135,68 @@
 		return d.promise();
 	}
 
-	var toastTimer;
-	function toast(msg, isError) {
+	var toastTimer, undoUntil = 0;
+	function toast(msg, isError, action) {
 		var $t = $('.cdm-toast');
 		if (!$t.length) { $t = $('<div class="cdm-toast" role="status">').appendTo(document.body); }
 		$t.text(msg).toggleClass('is-error', !!isError).addClass('is-on');
+		if (action) {
+			$('<button type="button" class="cdm-toast-act">').text(action.label).on('click', function () {
+				$t.removeClass('is-on');
+				action.fn();
+			}).appendTo($t);
+		}
 		clearTimeout(toastTimer);
-		toastTimer = setTimeout(function () { $t.removeClass('is-on'); }, isError ? 4500 : 2200);
+		toastTimer = setTimeout(function () { $t.removeClass('is-on'); }, isError ? 4500 : (action ? 9000 : 2200));
+	}
+
+	// Aviso con «Deshacer» cuando el servidor ha guardado una instantánea de la acción.
+	function undoable(msg, r) {
+		if (r && r.undo) {
+			undoUntil = Date.now() + 14 * 60 * 1000;
+			toast(msg, false, { label: T.undo, fn: doUndo });
+		} else {
+			undoUntil = 0;
+			toast(msg);
+		}
+	}
+
+	function doUndo() {
+		if (!undoUntil || Date.now() > undoUntil) { return; }
+		undoUntil = 0;
+		api('undo').done(function (r) {
+			toast(T.undone);
+			sidebars.forEach(function (s) {
+				if (r.undone !== 'move' && s.opts.onMoved) { s.opts.onMoved(); }
+				s.render();
+			});
+		}).fail(function (m) { toast(m, true); });
+	}
+
+	$(document).on('keydown.cdmundo', function (e) {
+		if (!(e.ctrlKey || e.metaKey) || e.shiftKey || (e.key || '').toLowerCase() !== 'z' || !undoUntil || !sidebars.length) { return; }
+		var tag = (e.target && e.target.tagName || '').toLowerCase();
+		if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) { return; }
+		e.preventDefault();
+		doUndo();
+	});
+
+	// Borra por lotes los archivos de unas carpetas; avisa del progreso. Devuelve una promesa.
+	function purgeFiles(ids) {
+		var d = $.Deferred(), skip = [];
+		(function step() {
+			api('purge_batch', { ids: ids, skip: skip, limit: 40 }).done(function (r) {
+				skip = skip.concat(r.blocked || []);
+				if (r.remaining > 0 && (r.deleted > 0 || (r.blocked || []).length)) {
+					toast(fmt(T.purging, r.remaining));
+					step();
+				} else {
+					if (skip.length) { toast(fmt(T.purgeBlocked, skip.length), true); }
+					d.resolve();
+				}
+			}).fail(function (m) { d.reject(m); });
+		})();
+		return d.promise();
 	}
 
 	/* ------------------------------------------------------------ diálogo y menú */
@@ -394,9 +451,29 @@
 			e.originalEvent.dataTransfer.effectAllowed = 'move';
 			e.originalEvent.dataTransfer.setData('text/plain', 'cdm-folder');
 		});
+		// Zona del cursor sobre una fila al arrastrar una carpeta: borde superior, centro (dentro) o borde inferior.
+		function zoneOf(el, e) {
+			var raw = $(el).closest('.cdm-node').attr('data-id');
+			if (!drag || drag.type !== 'folder' || !/^\d+$/.test(raw) || !C.canManage) { return 'in'; }
+			var r = el.getBoundingClientRect(), y = (e.originalEvent ? e.originalEvent.clientY : e.clientY) - r.top;
+			return y < r.height * 0.25 ? 'before' : (y > r.height * 0.75 ? 'after' : 'in');
+		}
+		function canPlace(raw) {
+			var t = parseInt(raw, 10), f = byId(drag.id);
+			return !!f && t !== drag.id && descendants(drag.id).indexOf(t) === -1;
+		}
 		this.$tree.on('dragover', '.cdm-row', function (e) {
 			if (!drag) { return; }
 			var raw = $(this).closest('.cdm-node').attr('data-id');
+			var z = zoneOf(this, e);
+			$(this).removeClass('is-drop is-before is-after');
+			if (z !== 'in') {
+				if (!canPlace(raw)) { return; }
+				e.preventDefault();
+				e.originalEvent.dataTransfer.dropEffect = 'move';
+				$(this).addClass(z === 'before' ? 'is-before' : 'is-after');
+				return;
+			}
 			if (!self.canDrop(raw)) { return; }
 			e.preventDefault();
 			e.originalEvent.dataTransfer.dropEffect = 'move';
@@ -411,7 +488,7 @@
 			}
 		});
 		this.$tree.on('dragleave', '.cdm-row', function () {
-			$(this).removeClass('is-drop');
+			$(this).removeClass('is-drop is-before is-after');
 			clearTimeout(self.hoverTimer);
 			self.hoverTimer = null;
 		});
@@ -421,8 +498,11 @@
 			clearTimeout(self.hoverTimer);
 			self.hoverTimer = null;
 			var raw = $(this).closest('.cdm-node').attr('data-id');
-			$(this).removeClass('is-drop');
-			if (self.canDrop(raw)) { self.drop(raw); }
+			var z = zoneOf(this, e);
+			$(this).removeClass('is-drop is-before is-after');
+			if (z !== 'in') {
+				if (canPlace(raw)) { var tf = byId(parseInt(raw, 10)); self.placeFolder(drag.id, tf.parent, tf.id, z === 'after'); }
+			} else if (self.canDrop(raw)) { self.drop(raw); }
 			endDrag();
 		});
 		$(document).on('dragend.cdm drop.cdm', endDrag);
@@ -446,14 +526,14 @@
 			var ids = drag.ids;
 			api('assign', { ids: ids, folder: raw === 'none' ? 0 : parseInt(raw, 10) })
 				.done(function (r) {
-					toast(T.moved + ' · ' + (r.moved === 1 ? T.dragFile : fmt(T.dragFiles, r.moved)));
+					undoable(T.moved + ' · ' + (r.moved === 1 ? T.dragFile : fmt(T.dragFiles, r.moved)), r);
 					sidebars.forEach(function (s) { if (s.opts.onMoved) { s.opts.onMoved(); } });
 				})
 				.fail(function (m) { toast(m, true); });
 		} else {
 			var parent = raw === 'all' ? 0 : parseInt(raw, 10);
 			api('move_folder', { id: drag.id, parent: parent })
-				.done(function () { if (parent) { self.open[parent] = true; self.saveOpen(); self.render(); } })
+				.done(function (r) { if (parent) { self.open[parent] = true; self.saveOpen(); self.render(); } undoable(T.movedFolder, r); })
 				.fail(function (m) { toast(m, true); });
 		}
 	};
@@ -474,11 +554,33 @@
 			{ label: T.rename, fn: function () { self.askRename(id); } },
 			{ label: T.setCat, fn: function () { self.askCat(id); } },
 			{ label: T.moveTo, fn: function () { self.askMove(id); } },
+			{ label: T.moveUp, fn: function () { self.moveStep(id, -1); } },
+			{ label: T.moveDown, fn: function () { self.moveStep(id, 1); } },
 			'-',
 			this.sel[id] && this.selCount() > 1
 				? { label: fmt(T.menuDelMany, this.selCount()), danger: true, fn: function () { self.askDeleteMany(); } }
 				: { label: T.del, danger: true, fn: function () { self.askDelete(id); } }
 		], this.container());
+	};
+
+	// Coloca la carpeta `id` en la posición `pos` entre sus hermanas (o bajo otro padre) y guarda el orden.
+	Sidebar.prototype.placeFolder = function (id, parent, targetId, after) {
+		var ids = childrenOf(parent).map(function (f) { return f.id; }).filter(function (x) { return x !== id; });
+		var at = targetId ? ids.indexOf(targetId) : ids.length;
+		if (at < 0) { at = ids.length; } else if (after) { at++; }
+		ids.splice(at, 0, id);
+		var self = this;
+		api('reorder', { id: id, parent: parent, ids: ids })
+			.done(function () { if (parent) { self.open[parent] = true; self.saveOpen(); self.render(); } toast(T.reordered); })
+			.fail(function (m) { toast(m, true); });
+	};
+
+	Sidebar.prototype.moveStep = function (id, dir) {
+		var f = byId(id);
+		if (!f) { return; }
+		var sib = childrenOf(f.parent), i = sib.map(function (x) { return x.id; }).indexOf(id), t = sib[i + dir];
+		if (!t) { return; }
+		this.placeFolder(id, f.parent, t.id, dir > 0);
 	};
 
 	Sidebar.prototype.askNew = function (parentId) {
@@ -584,16 +686,20 @@
 		if (ids.length === 1) { this.askDelete(ids[0]); return; }
 		dialog({ container: this.container(), title: T.del, message: fmt(T.confirmDelMany, ids.length), ok: T.delete, danger: true, fields: [{ type: 'checkbox', name: 'purge', label: T.purgeFiles }] })
 			.done(function (v) {
-				api('delete_many', { ids: ids, purge: v.purge })
-					.done(function (r) {
-						var cur = self.current;
-						self.sel = {};
-						self.anchor = null;
-						self.selecting = false;
-						if (typeof cur === 'number' && ids.indexOf(cur) > -1) { self.select('all'); } else { self.render(); }
-						toast(fmt(T.deletedMany, r.deleted || ids.length));
-					})
-					.fail(function (m) { toast(m, true); });
+				var go = function () {
+					api('delete_many', { ids: ids })
+						.done(function (r) {
+							var cur = self.current;
+							self.sel = {};
+							self.anchor = null;
+							self.selecting = false;
+							if (typeof cur === 'number' && ids.indexOf(cur) > -1) { self.select('all'); } else { self.render(); }
+							sidebars.forEach(function (s) { if (v.purge && s.opts.onMoved) { s.opts.onMoved(); } });
+							undoable(fmt(T.deletedMany, r.deleted || ids.length), v.purge ? null : r);
+						})
+						.fail(function (m) { toast(m, true); });
+				};
+				if (v.purge) { purgeFiles(ids).done(go).fail(function (m) { toast(m, true); }); } else { go(); }
 			});
 	};
 
@@ -602,9 +708,16 @@
 		if (!f) { return; }
 		dialog({ container: this.container(), title: T.del, message: fmt(T.confirmDelete, f.name), ok: T.delete, danger: true, fields: [{ type: 'checkbox', name: 'purge', label: T.purgeFiles }] })
 			.done(function (v) {
-				api('delete', { id: id, purge: v.purge })
-					.done(function () { if (self.current === id) { self.select('all'); } })
-					.fail(function (m) { toast(m, true); });
+				var go = function () {
+					api('delete', { id: id })
+						.done(function (r) {
+							if (self.current === id) { self.select('all'); }
+							sidebars.forEach(function (s) { if (v.purge && s.opts.onMoved) { s.opts.onMoved(); } });
+							undoable(T.deletedFolder, v.purge ? null : r);
+						})
+						.fail(function (m) { toast(m, true); });
+				};
+				if (v.purge) { purgeFiles([id]).done(go).fail(function (m) { toast(m, true); }); } else { go(); }
 			});
 	};
 

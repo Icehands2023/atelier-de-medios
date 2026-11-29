@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Atelier de Medios
  * Description:       Organiza la biblioteca de medios en carpetas y subcarpetas, con categorías de carpeta, arrastrar y soltar y árbol integrado en la ventana de medios de Divi, Elementor, Gutenberg y cualquier constructor que use el selector nativo de WordPress.
- * Version:           1.6.1
+ * Version:           1.7.0
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Ismael GPH
@@ -14,15 +14,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CDM_VERSION', '1.6.1' );
+define( 'CDM_VERSION', '1.7.0' );
 define( 'CDM_FILE', __FILE__ );
 define( 'CDM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CDM_URL', plugin_dir_url( __FILE__ ) );
 
 require_once CDM_DIR . 'includes/class-cdm-folders.php';
+require_once CDM_DIR . 'includes/class-cdm-undo.php';
 require_once CDM_DIR . 'includes/class-cdm-media.php';
 require_once CDM_DIR . 'includes/class-cdm-ajax.php';
 require_once CDM_DIR . 'includes/class-cdm-import.php';
+require_once CDM_DIR . 'includes/class-cdm-tools.php';
 // El actualizador por GitHub sólo existe en la edición de GitHub; la edición del directorio de WordPress.org no lo incluye.
 if ( file_exists( CDM_DIR . 'includes/class-cdm-updater.php' ) ) {
 	require_once CDM_DIR . 'includes/class-cdm-updater.php';
@@ -34,6 +36,7 @@ add_action( 'plugins_loaded', function () {
 	CDM_Media::init();
 	CDM_Ajax::init();
 	CDM_Import::init();
+	CDM_Tools::init();
 	if ( class_exists( 'CDM_Updater' ) ) {
 		CDM_Updater::init();
 	}
@@ -46,4 +49,6 @@ register_activation_hook( __FILE__, function () {
 	add_option( 'cdm_include_children', 0 );
 	add_option( 'cdm_builders', 1 );
 	add_option( 'cdm_delete_data', 0 );
+	add_option( 'cdm_sort', 'name', '', false );
+	add_option( 'cdm_rule_mode', 'none', '', false );
 } );

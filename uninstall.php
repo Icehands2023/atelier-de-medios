@@ -18,7 +18,9 @@ if ( get_option( 'cdm_delete_data' ) ) {
 		}
 	}
 	delete_metadata( 'term', 0, 'cdm_cat', '', true );
-	foreach ( array( 'cdm_categories', 'cdm_manage_cap', 'cdm_include_children', 'cdm_builders', 'cdm_delete_data' ) as $opt ) {
+	delete_metadata( 'term', 0, 'cdm_ord', '', true );
+	delete_transient( 'cdm_pl_all' );
+	foreach ( array( 'cdm_categories', 'cdm_manage_cap', 'cdm_include_children', 'cdm_builders', 'cdm_delete_data', 'cdm_sort', 'cdm_rule_mode', 'cdm_rule_product', 'cdm_cache_v' ) as $opt ) {
 		delete_option( $opt );
 	}
 }

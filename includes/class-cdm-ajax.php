@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 class CDM_Ajax {
 
 	public static function init() {
-		foreach ( array( 'tree', 'create', 'rename', 'move_folder', 'delete', 'set_cat', 'assign', 'cat_save', 'cat_delete', 'import_tree', 'delete_many' ) as $a ) {
+		foreach ( array( 'tree', 'create', 'rename', 'move_folder', 'delete', 'set_cat', 'assign', 'cat_save', 'cat_delete', 'import_tree', 'delete_many', 'purge_batch', 'undo', 'reorder' ) as $a ) {
 			add_action( 'wp_ajax_cdm_' . $a, array( __CLASS__, $a ) );
 		}
 	}
@@ -50,16 +50,18 @@ class CDM_Ajax {
 
 	public static function move_folder() {
 		self::guard( true );
-		self::done( CDM_Folders::move( absint( self::req( 'id', 0 ) ), absint( self::req( 'parent', 0 ) ) ) );
+		$id   = absint( self::req( 'id', 0 ) );
+		$undo = CDM_Undo::snapshot_move( $id );
+		$r    = CDM_Folders::move( $id, absint( self::req( 'parent', 0 ) ) );
+		self::done( $r, ( ! is_wp_error( $r ) && $undo ) ? array( 'undo' => $undo ) : array() );
 	}
 
 	public static function delete() {
 		self::guard( true );
-		$id = absint( self::req( 'id', 0 ) );
-		if ( self::req( 'purge', 0 ) ) {
-			self::purge_files( array( $id ) );
-		}
-		self::done( CDM_Folders::delete( $id ) );
+		$id   = absint( self::req( 'id', 0 ) );
+		$undo = self::req( 'purge', 0 ) ? CDM_Undo::clear() : CDM_Undo::snapshot_delete( array( $id ) );
+		$r    = CDM_Folders::delete( $id );
+		self::done( $r, ( ! is_wp_error( $r ) && $undo ) ? array( 'undo' => $undo ) : array() );
 	}
 
 	public static function set_cat() {
@@ -69,9 +71,14 @@ class CDM_Ajax {
 
 	public static function assign() {
 		self::guard();
-		$ids = array_map( 'absint', (array) self::req( 'ids', array() ) );
-		$r   = CDM_Folders::assign( $ids, absint( self::req( 'folder', 0 ) ) );
-		self::done( $r, is_wp_error( $r ) ? array() : array( 'moved' => $r ) );
+		$ids  = array_map( 'absint', (array) self::req( 'ids', array() ) );
+		$undo = CDM_Undo::snapshot_assign( $ids );
+		$r    = CDM_Folders::assign( $ids, absint( self::req( 'folder', 0 ) ) );
+		$extra = is_wp_error( $r ) ? array() : array( 'moved' => $r );
+		if ( $undo && ! is_wp_error( $r ) ) {
+			$extra['undo'] = $undo;
+		}
+		self::done( $r, $extra );
 	}
 
 	public static function cat_save() {
@@ -138,20 +145,17 @@ class CDM_Ajax {
 		self::done( true, array( 'map' => $map, 'created' => $created ) );
 	}
 
-	/** Elimina varias carpetas a la vez (las más profundas primero). Los archivos nunca se borran. */
+	/** Elimina varias carpetas a la vez (las más profundas primero). Los archivos no se borran aquí. */
 	public static function delete_many() {
 		self::guard( true );
 		$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) ) );
 		if ( count( $ids ) > 500 ) {
 			wp_send_json_error( array( 'message' => __( 'Demasiadas carpetas a la vez (máximo 500).', 'atelier-de-medios' ) ), 400 );
 		}
-		if ( self::req( 'purge', 0 ) ) {
-			self::purge_files( $ids );
-		}
+		$undo  = self::req( 'purge', 0 ) ? CDM_Undo::clear() : CDM_Undo::snapshot_delete( $ids );
 		$depth = array();
 		foreach ( $ids as $id ) {
-			$anc         = get_ancestors( $id, CDM_Folders::TAX, 'taxonomy' );
-			$depth[ $id ] = count( $anc );
+			$depth[ $id ] = count( get_ancestors( $id, CDM_Folders::TAX, 'taxonomy' ) );
 		}
 		usort( $ids, function ( $a, $b ) use ( $depth ) {
 			return $depth[ $b ] - $depth[ $a ];
@@ -167,13 +171,24 @@ class CDM_Ajax {
 			}
 			$deleted++;
 		}
-		self::done( true, array( 'deleted' => $deleted ) );
+		$extra = array( 'deleted' => $deleted );
+		if ( $undo ) {
+			$extra['undo'] = $undo;
+		}
+		self::done( true, $extra );
 	}
 
-	/** Borra definitivamente los archivos de las carpetas indicadas y de sus subcarpetas. */
-	private static function purge_files( $folder_ids ) {
+	/**
+	 * Borra definitivamente, por lotes, los archivos de las carpetas indicadas y de sus subcarpetas.
+	 * Devuelve cuántos quedan para que el cliente repita hasta terminar (sin devolver el árbol).
+	 */
+	public static function purge_batch() {
+		self::guard( true );
+		$ids   = array_values( array_unique( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) ) );
+		$skip  = array_values( array_unique( array_map( 'absint', (array) self::req( 'skip', array() ) ) ) );
+		$limit = min( 100, max( 5, absint( self::req( 'limit', 40 ) ) ) );
 		$terms = array();
-		foreach ( $folder_ids as $fid ) {
+		foreach ( $ids as $fid ) {
 			if ( ! CDM_Folders::exists( $fid ) ) {
 				continue;
 			}
@@ -182,20 +197,43 @@ class CDM_Ajax {
 		}
 		$terms = array_values( array_unique( $terms ) );
 		if ( ! $terms ) {
-			return;
+			wp_send_json_success( array( 'deleted' => 0, 'blocked' => array(), 'remaining' => 0 ) );
 		}
-		$files = get_posts( array(
+		$args = array(
 			'post_type'      => 'attachment',
 			'post_status'    => 'any',
-			'posts_per_page' => -1,
 			'fields'         => 'ids',
-			'no_found_rows'  => true,
+			'posts_per_page' => $limit,
+			'post__not_in'   => $skip,
+			'orderby'        => 'ID',
 			'tax_query'      => array( array( 'taxonomy' => CDM_Folders::TAX, 'field' => 'term_id', 'terms' => $terms, 'include_children' => false ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- necesario para localizar los archivos de las carpetas.
-		) );
-		foreach ( $files as $aid ) {
-			if ( current_user_can( 'delete_post', $aid ) ) {
-				wp_delete_attachment( $aid, true );
+		);
+		$batch   = get_posts( $args );
+		$deleted = 0;
+		$blocked = array();
+		foreach ( $batch as $aid ) {
+			if ( current_user_can( 'delete_post', $aid ) && wp_delete_attachment( $aid, true ) ) {
+				$deleted++;
+			} else {
+				$blocked[] = (int) $aid;
 			}
 		}
+		$args['post__not_in']   = array_merge( $skip, $blocked );
+		$args['posts_per_page'] = 1;
+		$q = new WP_Query( $args );
+		wp_send_json_success( array( 'deleted' => $deleted, 'blocked' => $blocked, 'remaining' => (int) $q->found_posts ) );
+	}
+
+	/** Reordena las carpetas hijas de un padre (y mueve la carpeta arrastrada si cambia de padre). */
+	public static function reorder() {
+		self::guard( true );
+		self::done( CDM_Folders::reorder( absint( self::req( 'parent', 0 ) ), array_map( 'absint', (array) self::req( 'ids', array() ) ), absint( self::req( 'id', 0 ) ) ) );
+	}
+
+	/** Restaura la última acción destructiva del usuario. */
+	public static function undo() {
+		self::guard();
+		$r = CDM_Undo::run();
+		self::done( $r, is_wp_error( $r ) ? array() : array( 'undone' => $r['type'], 'n' => $r['n'] ) );
 	}
 }

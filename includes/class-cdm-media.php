@@ -85,14 +85,57 @@ class CDM_Media {
 	/* ------------------------------------------------------------------ Subida */
 
 	public static function assign_on_upload( $post_id ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
-		if ( ! isset( $_REQUEST['cdm_folder'] ) || ! current_user_can( 'upload_files' ) ) {
+		if ( ! current_user_can( 'upload_files' ) ) {
 			return;
 		}
-		$folder = absint( wp_unslash( $_REQUEST['cdm_folder'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+		// Carpeta elegida de forma explícita (la que está abierta al subir): manda sobre las reglas.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+		$folder = isset( $_REQUEST['cdm_folder'] ) ? absint( wp_unslash( $_REQUEST['cdm_folder'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
 		if ( $folder && CDM_Folders::exists( $folder ) ) {
 			wp_set_object_terms( $post_id, array( $folder ), CDM_Folders::TAX );
+			return;
 		}
+		$path = self::rule_path( $post_id );
+		if ( $path ) {
+			$id = CDM_Folders::ensure_path( $path );
+			if ( $id && ! is_wp_error( $id ) ) {
+				wp_set_object_terms( $post_id, array( (int) $id ), CDM_Folders::TAX );
+			}
+		}
+	}
+
+	/** Ruta de carpetas que dictan las reglas de subida automática para este archivo, o array vacío. */
+	public static function rule_path( $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			return array();
+		}
+		// Archivos de un producto de WooCommerce: Productos / Nombre del producto.
+		if ( get_option( 'cdm_rule_product', 0 ) && $post->post_parent && 'product' === get_post_type( $post->post_parent ) ) {
+			$title = get_the_title( $post->post_parent );
+			if ( '' !== trim( $title ) ) {
+				return array( __( 'Productos', 'atelier-de-medios' ), $title );
+			}
+		}
+		$mode = get_option( 'cdm_rule_mode', 'none' );
+		if ( 'type' === $mode ) {
+			$mime = (string) get_post_mime_type( $post_id );
+			$type = strstr( $mime, '/', true );
+			$map  = array(
+				'image' => __( 'Imágenes', 'atelier-de-medios' ),
+				'video' => __( 'Vídeos', 'atelier-de-medios' ),
+				'audio' => __( 'Audio', 'atelier-de-medios' ),
+			);
+			return array( isset( $map[ $type ] ) ? $map[ $type ] : __( 'Documentos', 'atelier-de-medios' ) );
+		}
+		if ( 'date' === $mode ) {
+			return array( gmdate( 'Y' ), gmdate( 'm' ) );
+		}
+		if ( 'user' === $mode ) {
+			$u = wp_get_current_user();
+			return $u && $u->exists() ? array( $u->display_name ) : array();
+		}
+		return array();
 	}
 
 	/* ------------------------------------------------------------------ Vista de lista */

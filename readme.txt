@@ -4,7 +4,7 @@ Tags: media library, folders, media folders, organize, page builder
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Atelier de Medios turns the media library into an ordered tree of folders and sh
 * Folder column and bulk action "Move to folder…" in the list view of the media library.
 * Import your existing folders and file assignments from FileBird without modifying FileBird.
 * Per-role permissions: choose who can create, rename and delete folders.
+* Select several folders (Shift for a range, Ctrl/Cmd for single ones, or checkboxes) and delete them together; optionally delete their files too, in safe batches.
+* Undo (button or Ctrl+Z) after deleting folders or moving folders and files.
+* Manual folder order: drag a folder to the edge of another, or use Move up / Move down.
+* Automatic upload rules: sort new files into folders by type, date, user or, with WooCommerce, by product.
+* Tools tab: export and import the folder structure (JSON), delete empty folders and recount.
+* Cached folder tree and counters for large libraries.
 * Built-in user guide, settings page and a changelog tab.
 
 The interface is currently available in Spanish.
@@ -59,6 +65,14 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 
 == Changelog ==
 
+= 1.7.0 =
+* New: undo (button and Ctrl+Z) for deleted folders and moved folders or files.
+* New: manual folder order (drag to the edge of a folder, or Move up / Move down).
+* New: automatic upload rules (by type, date, user or WooCommerce product).
+* New: Tools tab with structure export/import, empty-folder cleanup and recount.
+* Improved: deleting folders together with their files runs in batches with progress.
+* Improved: folder tree and counters are cached and only rebuilt when something changes.
+
 = 1.6.1 =
 * Fix: dragging files from the computer now works in the list view of the Media Library (they are uploaded to the folder under the cursor, or the current one).
 
@@ -90,6 +104,9 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Adds undo, manual folder order, upload rules, structure export/import and a faster cached tree.
 
 = 1.6.1 =
 Fixes dragging files from the computer in the Media Library list view.
