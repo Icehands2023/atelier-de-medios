@@ -63,6 +63,14 @@ Yes. Open Media → Atelier de Medios → "Importar desde FileBird". Make a data
 
 Nothing is deleted unless you enable the option "delete data on uninstall" in the settings. Media files are never deleted.
 
+== Screenshots ==
+
+1. Folder tree inside the Media Library, with color categories, favorites and file counters.
+2. Context menu of a folder: new subfolder, rename, color, category, move and delete.
+3. Tools tab: export and import the structure, empty folders, counters and missing files.
+4. Settings: automatic upload rules, folder order, page builders and roles.
+5. Deleting a folder: files are never deleted unless you choose it, and the action can be undone.
+
 == Changelog ==
 
 = 1.8.0 =
