@@ -57,7 +57,7 @@ No, a file belongs to a single folder. Use folder categories to group folders in
 
 = Can I import my FileBird folders? =
 
-Yes. Open Media → Atelier de Medios → "Importar desde FileBird". Make a database backup first and start with the analysis step.
+Yes. Open Media → Atelier de Medios → "Import from FileBird". Make a database backup first and start with the analysis step.
 
 = What happens to my data when I uninstall? =
 
