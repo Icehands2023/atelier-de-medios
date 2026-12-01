@@ -9,13 +9,14 @@ defined( 'ABSPATH' ) || exit;
 // Los nombres de tabla proceden de $wpdb->prefix y de cadenas fijas, nunca de datos del usuario; no procede usar caché en una migración puntual.
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
-class CDM_Import {
+class MDARB_Import {
 
 	const CHUNK = 100;
 
 	public static function init() {
-		add_action( 'wp_ajax_cdm_import_scan', array( __CLASS__, 'ajax_scan' ) );
-		add_action( 'wp_ajax_cdm_import_run', array( __CLASS__, 'ajax_run' ) );
+		add_action( 'wp_ajax_mdarb_import_scan', array( __CLASS__, 'ajax_scan' ) );
+		add_action( 'wp_ajax_mdarb_import_run', array( __CLASS__, 'ajax_run' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 	}
 
 	/* ------------------------------------------------------------------ Origen */
@@ -96,11 +97,11 @@ class CDM_Import {
 	/* ------------------------------------------------------------------ AJAX */
 
 	private static function guard() {
-		if ( ! check_ajax_referer( 'cdm_import', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'The session has expired. Reload the page.', 'atelier-de-medios' ) ), 403 );
+		if ( ! check_ajax_referer( 'mdarb_import', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'The session has expired. Reload the page.', 'mediarbor' ) ), 403 );
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'atelier-de-medios' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'mediarbor' ) ), 403 );
 		}
 	}
 
@@ -125,12 +126,12 @@ class CDM_Import {
 		self::guard();
 		$src = self::source();
 		if ( ! $src ) {
-			wp_send_json_error( array( 'message' => __( 'No FileBird data was found.', 'atelier-de-medios' ) ), 404 );
+			wp_send_json_error( array( 'message' => __( 'No FileBird data was found.', 'mediarbor' ) ), 404 );
 		}
 		$step      = isset( $_POST['step'] ) ? sanitize_key( wp_unslash( $_POST['step'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$overwrite = ! empty( $_POST['overwrite'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$offset    = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$key       = 'cdm_import_map_' . get_current_user_id();
+		$key       = 'mdarb_import_map_' . get_current_user_id();
 
 		if ( 'folders' === $step ) {
 			$res = self::import_folders( $src );
@@ -141,7 +142,7 @@ class CDM_Import {
 		if ( 'files' === $step ) {
 			$map = get_transient( $key );
 			if ( ! is_array( $map ) ) {
-				wp_send_json_error( array( 'message' => __( 'The folders step is missing. Start the import again.', 'atelier-de-medios' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'The folders step is missing. Start the import again.', 'mediarbor' ) ), 400 );
 			}
 			$rows  = self::get_files( $src, $offset, self::CHUNK );
 			$stats = array( 'assigned' => 0, 'skipped' => 0, 'missing' => 0 );
@@ -152,29 +153,29 @@ class CDM_Import {
 					$stats['missing']++;
 					continue;
 				}
-				if ( ! $overwrite && CDM_Folders::folder_of( $aid ) ) {
+				if ( ! $overwrite && MDARB_Folders::folder_of( $aid ) ) {
 					$stats['skipped']++;
 					continue;
 				}
-				CDM_Folders::assign( array( $aid ), $fid );
+				MDARB_Folders::assign( array( $aid ), $fid );
 				$stats['assigned']++;
 			}
 			$done = count( $rows ) < self::CHUNK;
 			if ( $done ) {
-				CDM_Folders::recount();
+				MDARB_Folders::recount();
 				delete_transient( $key );
 			}
 			wp_send_json_success( array_merge( $stats, array( 'done' => $done, 'next' => $offset + count( $rows ) ) ) );
 		}
 
-		wp_send_json_error( array( 'message' => __( 'Unknown step.', 'atelier-de-medios' ) ), 400 );
+		wp_send_json_error( array( 'message' => __( 'Unknown step.', 'mediarbor' ) ), 400 );
 	}
 
 	/** Crea la estructura (padres primero). Reutiliza carpetas existentes con el mismo nombre y padre. */
 	private static function import_folders( $src ) {
 		$all   = self::get_folders( $src );
 		$index = array(); // [padre][nombre en minúsculas] => id.
-		foreach ( CDM_Folders::folders() as $f ) {
+		foreach ( MDARB_Folders::folders() as $f ) {
 			$index[ $f['parent'] ][ mb_strtolower( $f['name'] ) ] = $f['id'];
 		}
 		$map     = array();
@@ -196,7 +197,7 @@ class CDM_Import {
 					$map[ $id ] = $index[ $parent ][ $lname ];
 					$reused++;
 				} else {
-					$new = CDM_Folders::create( $r['name'], $parent );
+					$new = MDARB_Folders::create( $r['name'], $parent );
 					if ( is_wp_error( $new ) ) {
 						$failed++;
 						unset( $pending[ $id ] );
@@ -223,65 +224,56 @@ class CDM_Import {
 
 	/* ------------------------------------------------------------------ Interfaz (pestaña) */
 
+	/**
+	 * Carga el script de la pestaña de importación desde FileBird.
+	 *
+	 * @param string $hook Hook de la pantalla de administración.
+	 */
+	public static function enqueue( $hook ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'media_page_mediarbor' !== $hook || ! isset( $_GET['tab'] ) || 'importar' !== sanitize_key( wp_unslash( $_GET['tab'] ) ) ) {
+			return;
+		}
+		wp_enqueue_script( 'mediarbor-import', MDARB_URL . 'assets/js/mediarbor-import.js', array( 'jquery' ), MDARB_VERSION, true );
+		wp_localize_script( 'mediarbor-import', 'MDARBI', array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'mdarb_import' ),
+			'libUrl'  => admin_url( 'upload.php' ),
+			'i18n'    => array(
+				'error'    => __( 'Unexpected error.', 'mediarbor' ),
+				'none'     => __( 'No FileBird data was found in this database.', 'mediarbor' ),
+				'foldersAnd' => __( 'folders and', 'mediarbor' ),
+				'found'    => __( 'organized files found in FileBird.', 'mediarbor' ),
+				'creating' => __( 'Creating folders…', 'mediarbor' ),
+				'complete' => __( 'Import complete.', 'mediarbor' ),
+				'created'  => __( 'folders created', 'mediarbor' ),
+				'reused'   => __( 'reused', 'mediarbor' ),
+				'assigned' => __( 'files assigned', 'mediarbor' ),
+				'respected' => __( 'respected', 'mediarbor' ),
+				'errors'   => __( 'folders with errors', 'mediarbor' ),
+				'view'     => __( 'View the library', 'mediarbor' ),
+			),
+		) );
+	}
+
 	public static function render_tab() {
-		$nonce = wp_create_nonce( 'cdm_import' );
+		$nonce = wp_create_nonce( 'mdarb_import' );
 		?>
 		<div class="cdm-guide cdm-import" data-nonce="<?php echo esc_attr( $nonce ); ?>">
-			<h2><?php esc_html_e( 'Import from FileBird', 'atelier-de-medios' ); ?></h2>
-			<p class="cdm-wide"><?php esc_html_e( 'Brings to Atelier de Medios the folders, subfolders and the location of each file you already have in FileBird. FileBird is not modified or deleted, and it works even if it is deactivated. If you repeat the import, folders are not duplicated.', 'atelier-de-medios' ); ?></p>
-			<div class="cdm-callout"><?php esc_html_e( 'Back up the database before importing.', 'atelier-de-medios' ); ?></div>
+			<h2><?php esc_html_e( 'Import from FileBird', 'mediarbor' ); ?></h2>
+			<p class="cdm-wide"><?php esc_html_e( 'Brings to Mediarbor the folders, subfolders and the location of each file you already have in FileBird. FileBird is not modified or deleted, and it works even if it is deactivated. If you repeat the import, folders are not duplicated.', 'mediarbor' ); ?></p>
+			<div class="cdm-callout"><?php esc_html_e( 'Back up the database before importing.', 'mediarbor' ); ?></div>
 
-			<p><button type="button" class="button button-primary" id="cdm-scan"><?php esc_html_e( '1. Analyze FileBird', 'atelier-de-medios' ); ?></button></p>
+			<p><button type="button" class="button button-primary" id="cdm-scan"><?php esc_html_e( '1. Analyze FileBird', 'mediarbor' ); ?></button></p>
 			<div id="cdm-scan-result" class="cdm-wide" hidden></div>
 
 			<div id="cdm-run-box" hidden>
-				<p><label><input type="checkbox" id="cdm-overwrite"> <?php esc_html_e( 'Overwrite files that are already in an Atelier de Medios folder (by default they are respected).', 'atelier-de-medios' ); ?></label></p>
-				<p><button type="button" class="button button-primary" id="cdm-run"><?php esc_html_e( '2. Import now', 'atelier-de-medios' ); ?></button></p>
+				<p><label><input type="checkbox" id="cdm-overwrite"> <?php esc_html_e( 'Overwrite files that are already in an Mediarbor folder (by default they are respected).', 'mediarbor' ); ?></label></p>
+				<p><button type="button" class="button button-primary" id="cdm-run"><?php esc_html_e( '2. Import now', 'mediarbor' ); ?></button></p>
 				<div class="cdm-progress" id="cdm-progress" hidden><div class="cdm-bar"><span id="cdm-bar-fill"></span></div><p id="cdm-progress-txt"></p></div>
 			</div>
 			<p id="cdm-import-end" class="cdm-wide" hidden></p>
 		</div>
-		<script>
-		(function ($) {
-			var $root = $('.cdm-import'), nonce = $root.data('nonce');
-			function call(action, data) { return $.post(ajaxurl, $.extend({ action: action, nonce: nonce }, data || {})); }
-			function msg(r) { return (r && r.data && r.data.message) || '<?php echo esc_js( __( 'Unexpected error.', 'atelier-de-medios' ) ); ?>'; }
-			$('#cdm-scan').on('click', function () {
-				var $out = $('#cdm-scan-result').prop('hidden', false).text('…');
-				call('cdm_import_scan').done(function (r) {
-					if (!r.success) { $out.text(msg(r)); return; }
-					if (!r.data.found) { $out.text('<?php echo esc_js( __( 'No FileBird data was found in this database.', 'atelier-de-medios' ) ); ?>'); $('#cdm-run-box').prop('hidden', true); return; }
-					$out.text(r.data.folders + ' <?php echo esc_js( __( 'folders and', 'atelier-de-medios' ) ); ?> ' + r.data.files + ' <?php echo esc_js( __( 'organized files found in FileBird.', 'atelier-de-medios' ) ); ?>');
-					$('#cdm-run-box').prop('hidden', !(r.data.folders > 0));
-					$root.data('total', r.data.files);
-				}).fail(function (x) { $out.text(msg(x.responseJSON)); });
-			});
-			$('#cdm-run').on('click', function () {
-				var $btn = $(this).prop('disabled', true), overwrite = $('#cdm-overwrite').is(':checked') ? 1 : 0;
-				var $p = $('#cdm-progress').prop('hidden', false), $t = $('#cdm-progress-txt'), $f = $('#cdm-bar-fill');
-				var acc = { assigned: 0, skipped: 0, missing: 0 }, info = {};
-				function fail(x) { $t.text(msg(x && x.responseJSON ? x.responseJSON : x)); $btn.prop('disabled', false); }
-				$t.text('<?php echo esc_js( __( 'Creating folders…', 'atelier-de-medios' ) ); ?>');
-				call('cdm_import_run', { step: 'folders' }).done(function (r) {
-					if (!r.success) { return fail(r); }
-					info = r.data;
-					var total = Math.max(info.total, 1);
-					(function next(offset) {
-						call('cdm_import_run', { step: 'files', offset: offset, overwrite: overwrite }).done(function (s) {
-							if (!s.success) { return fail(s); }
-							acc.assigned += s.data.assigned; acc.skipped += s.data.skipped; acc.missing += s.data.missing;
-							$f.css('width', Math.min(100, Math.round(s.data.next / total * 100)) + '%');
-							$t.text(s.data.next + ' / ' + info.total);
-							if (!s.data.done) { return next(s.data.next); }
-							$f.css('width', '100%');
-							$('#cdm-import-end').prop('hidden', false).html('<strong><?php echo esc_js( __( 'Import complete.', 'atelier-de-medios' ) ); ?></strong> ' + info.created + ' <?php echo esc_js( __( 'folders created', 'atelier-de-medios' ) ); ?>, ' + info.reused + ' <?php echo esc_js( __( 'reused', 'atelier-de-medios' ) ); ?>; ' + acc.assigned + ' <?php echo esc_js( __( 'files assigned', 'atelier-de-medios' ) ); ?>, ' + acc.skipped + ' <?php echo esc_js( __( 'respected', 'atelier-de-medios' ) ); ?>' + (info.failed ? ', ' + info.failed + ' <?php echo esc_js( __( 'folders with errors', 'atelier-de-medios' ) ); ?>' : '') + '. <a href="<?php echo esc_url( admin_url( 'upload.php' ) ); ?>"><?php echo esc_js( __( 'View the library', 'atelier-de-medios' ) ); ?></a>');
-							$btn.prop('disabled', false);
-						}).fail(fail);
-					})(0);
-				}).fail(fail);
-			});
-		})(jQuery);
-		</script>
 		<?php
 	}
 }

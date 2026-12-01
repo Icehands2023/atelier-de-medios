@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Traducciones incluidas en la carpeta languages/.
  */
-class CDM_I18n {
+class MDARB_I18n {
 
 	/**
 	 * Engancha la carga del dominio de texto y el comodín de variantes (es_MX → es_ES).
@@ -29,14 +29,14 @@ class CDM_I18n {
 	 * @return string
 	 */
 	public static function mofile( $mofile, $domain ) {
-		if ( 'atelier-de-medios' !== $domain ) {
+		if ( 'mediarbor' !== $domain ) {
 			return $mofile;
 		}
-		$forced = get_option( 'cdm_lang', 'auto' );
+		$forced = get_option( 'mdarb_lang', 'auto' );
 		if ( 'auto' === $forced || ! isset( self::languages()[ $forced ] ) ) {
 			return $mofile;
 		}
-		return CDM_DIR . 'languages/atelier-de-medios-' . $forced . '.mo';
+		return MDARB_DIR . 'languages/mediarbor-' . $forced . '.mo';
 	}
 
 	/**
@@ -61,17 +61,17 @@ class CDM_I18n {
 	 * Carga el dominio de texto desde languages/.
 	 */
 	public static function load() {
-		$forced = get_option( 'cdm_lang', 'auto' );
+		$forced = get_option( 'mdarb_lang', 'auto' );
 		if ( 'auto' !== $forced && isset( self::languages()[ $forced ] ) ) {
 			// Sustituye lo que WordPress haya cargado por su cuenta con el idioma de WordPress.
-			unload_textdomain( 'atelier-de-medios' );
-			$mo = CDM_DIR . 'languages/atelier-de-medios-' . $forced . '.mo';
+			unload_textdomain( 'mediarbor' );
+			$mo = MDARB_DIR . 'languages/mediarbor-' . $forced . '.mo';
 			if ( file_exists( $mo ) ) {
-				load_textdomain( 'atelier-de-medios', $mo, determine_locale() );
+				load_textdomain( 'mediarbor', $mo, determine_locale() );
 			}
 			return;
 		}
-		load_plugin_textdomain( 'atelier-de-medios', false, dirname( plugin_basename( CDM_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'mediarbor', false, dirname( plugin_basename( MDARB_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -83,14 +83,14 @@ class CDM_I18n {
 	 * @return string
 	 */
 	public static function locale( $locale, $domain ) {
-		if ( 'atelier-de-medios' !== $domain ) {
+		if ( 'mediarbor' !== $domain ) {
 			return $locale;
 		}
-		$forced = get_option( 'cdm_lang', 'auto' );
+		$forced = get_option( 'mdarb_lang', 'auto' );
 		if ( 'auto' !== $forced && isset( self::languages()[ $forced ] ) ) {
 			return $forced;
 		}
-		if ( file_exists( CDM_DIR . 'languages/atelier-de-medios-' . $locale . '.mo' ) ) {
+		if ( file_exists( MDARB_DIR . 'languages/mediarbor-' . $locale . '.mo' ) ) {
 			return $locale;
 		}
 		$base = array(

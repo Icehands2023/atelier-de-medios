@@ -1,4 +1,4 @@
-=== Atelier de Medios ===
+=== Mediarbor – Media Folders and Categories ===
 Contributors: ismaelgph
 Tags: media library, folders, media folders, organize, page builder
 Requires at least: 5.6
@@ -12,11 +12,11 @@ Organize your media library in folders and subfolders, also inside the media win
 
 == Description ==
 
-Atelier de Medios turns the media library into an ordered tree of folders and shows that same tree inside the media window used by page builders, so you never face a single pile of files again.
+Mediarbor turns the media library into an ordered tree of folders and shows that same tree inside the media window used by page builders, so you never face a single pile of files again.
 
 **Features**
 
-* Folders and subfolders at any depth. Folders are virtual: file URLs never change and deleting a folder never deletes files.
+* Folders and subfolders at any depth. Folders are virtual: file URLs never change, and by default deleting a folder does not delete its files (you can choose to delete them too).
 * Folder tree inside the native media window used by Divi (including the Visual Builder), Elementor, the block editor and any plugin that uses the standard WordPress media picker.
 * Drag and drop files onto folders, and folders onto folders.
 * Drag a folder from your computer or an external drive onto the tree: folders, subfolders and names are recreated and every image is uploaded to its folder.
@@ -33,19 +33,21 @@ Atelier de Medios turns the media library into an ordered tree of folders and sh
 * Cached folder tree and counters for large libraries.
 * Built-in user guide, settings page and a changelog tab.
 
-The interface is currently available in Spanish.
+The interface is in English and ready for translation through translate.wordpress.org.
+
+Divi, Elementor and FileBird are mentioned only to describe compatibility; this plugin is not affiliated with or endorsed by their owners.
 
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/` or install it from the Plugins screen.
 2. Activate the plugin.
-3. Go to Media → Library and create your first folder with the "+" button, or open Media → Atelier de Medios for the guide and settings.
+3. Go to Media → Library and create your first folder with the "+" button, or open Media → Mediarbor for the guide and settings.
 
 == Frequently Asked Questions ==
 
 = If I delete a folder, do I lose images? =
 
-No. Files move to "No folder" and subfolders move up one level.
+Not by default. When you delete a folder, its files move to "No folder" and its subfolders move up one level. Only if you tick the option "Also delete the files in these folders and their subfolders" in the confirmation dialog are the files permanently deleted; the dialog states this clearly and that option is off by default.
 
 = Do my image URLs change? =
 
@@ -57,11 +59,11 @@ No, a file belongs to a single folder. Use folder categories to group folders in
 
 = Can I import my FileBird folders? =
 
-Yes. Open Media → Atelier de Medios → "Import from FileBird". Make a database backup first and start with the analysis step.
+Yes. Open Media → Mediarbor → "Import from FileBird". Make a database backup first and start with the analysis step.
 
 = What happens to my data when I uninstall? =
 
-Nothing is deleted unless you enable the option "delete data on uninstall" in the settings. Media files are never deleted.
+Nothing is deleted unless you enable the option "delete data on uninstall" in the settings; it removes the plugin's folders, categories and settings only. The uninstall never deletes media files.
 
 == Screenshots ==
 
@@ -69,12 +71,12 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 2. Context menu of a folder: new subfolder, rename, color, category, move and delete.
 3. Tools tab: export and import the structure, empty folders, counters and missing files.
 4. Settings: automatic upload rules, folder order, page builders and roles.
-5. Deleting a folder: files are never deleted unless you choose it, and the action can be undone.
+5. Deleting a folder: its files are kept unless you tick the option to delete them too, and the action can be undone.
 
 == Changelog ==
 
 = 1.8.0 =
-* New: English source strings with bundled translations (Spanish, French, German, Italian, Portuguese, Catalan, Basque); the plugin follows the WordPress language, and the GitHub edition adds a “Plugin language” setting.
+* New: English source strings with translations for Spanish, French, German, Italian, Portuguese, Catalan and Basque; the plugin follows the WordPress language.
 * New: accessibility: WAI-ARIA tree, arrow-key navigation and keyboard-operable menus.
 * New: move several selected folders at once.
 * New: own color per folder and a Favorites block at the top of the tree.
@@ -97,7 +99,7 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 * New: select several folders (Shift for a range, Ctrl/Cmd for individual ones, or checkboxes) and delete them at once.
 
 = 1.5.0 =
-* Code reviewed with Plugin Check; internal identifier renamed to atelier-de-medios.
+* Code reviewed with Plugin Check; internal identifier renamed to mediarbor.
 
 = 1.4.0 =
 * New: "Novedades" tab with the changelog of the latest versions.
@@ -107,9 +109,6 @@ Nothing is deleted unless you enable the option "delete data on uninstall" in th
 
 = 1.2.1 =
 * Fixed: the folder tree was cut off in the media grid when opening a folder with few files.
-
-= 1.2.0 =
-* New: update checks from GitHub releases (GitHub edition only).
 
 = 1.1.1 =
 * Fixed: thumbnails overlapped the folder sidebar in the media window.
@@ -135,4 +134,4 @@ Fixes dragging files from the computer in the Media Library list view.
 Adds multi-selection and bulk deletion of folders.
 
 = 1.5.0 =
-The plugin folder and main file were renamed to atelier-de-medios. Reinstall once if you installed an earlier version manually.
+The plugin folder and main file were renamed to mediarbor. Reinstall once if you installed an earlier version manually.

@@ -1,15 +1,15 @@
-/* Atelier de Medios · Herramientas: importar la estructura de carpetas por tandas. */
+/* Mediarbor · Herramientas: importar la estructura de carpetas por tandas. */
 (function ($) {
 	'use strict';
-	if (typeof CDMT === 'undefined') { return; }
-	var T = CDMT.i18n, data = null, BATCH = 300;
+	if (typeof MDARBT === 'undefined') { return; }
+	var T = MDARBT.i18n, data = null, BATCH = 300;
 
 	function fmt(str) {
 		var a = Array.prototype.slice.call(arguments, 1), i = 0;
 		return String(str).replace(/%(\d)\$d|%d/g, function (m, n) { return a[n ? n - 1 : i++]; });
 	}
 	function post(step, items, extra) {
-		return $.post(CDMT.ajaxUrl, $.extend({ action: 'cdm_tools_import', nonce: CDMT.nonce, step: step, items: JSON.stringify(items) }, extra || {}));
+		return $.post(MDARBT.ajaxUrl, $.extend({ action: 'mdarb_tools_import', nonce: MDARBT.nonce, step: step, items: JSON.stringify(items) }, extra || {}));
 	}
 	function show(msg, bad) { $('#cdm-t-out').text(msg).toggleClass('is-error', !!bad).show(); }
 
@@ -17,7 +17,7 @@
 	$('#cdm-t-scan').on('click', function () {
 		var $b = $(this).prop('disabled', true), $o = $('#cdm-t-scan-out').removeClass('is-error').empty().show(), found = [], seen = 0;
 		function step(offset) {
-			$.post(CDMT.ajaxUrl, { action: 'cdm_tools_orphans', nonce: CDMT.nonce, offset: offset }).done(function (r) {
+			$.post(MDARBT.ajaxUrl, { action: 'mdarb_tools_orphans', nonce: MDARBT.nonce, offset: offset }).done(function (r) {
 				if (!r || !r.success) { $o.addClass('is-error').text(T.error); $b.prop('disabled', false); return; }
 				found = found.concat(r.data.missing); seen += 300;
 				if (r.data.next) { $o.text(fmt(T.scanning, Math.min(seen, r.data.total), r.data.total)); step(r.data.next); return; }
@@ -43,7 +43,7 @@
 		r.onload = function () {
 			try {
 				var j = JSON.parse(r.result);
-				if (!j || j.format !== 'atelier-de-medios-structure' || !$.isArray(j.folders)) { throw new Error('x'); }
+				if (!j || j.format !== 'mediarbor-structure' || !$.isArray(j.folders)) { throw new Error('x'); }
 				data = j;
 				$('#cdm-t-go').prop('disabled', false);
 				show(fmt('%d / %d', j.folders.length, (j.files || []).length) + ' (carpetas / archivos)');

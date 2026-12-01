@@ -6,7 +6,7 @@
 (function ($) {
 	'use strict';
 
-	var C = window.CDM;
+	var C = window.MDARB;
 	if (!C) { return; }
 	var T = C.i18n || {};
 	var Z = 2147483000;
@@ -118,7 +118,7 @@
 
 	function api(action, data) {
 		var d = $.Deferred();
-		$.post(C.ajaxUrl, $.extend({ action: 'cdm_' + action, nonce: C.nonce }, data || {}))
+		$.post(C.ajaxUrl, $.extend({ action: 'mdarb_' + action, nonce: C.nonce }, data || {}))
 			.done(function (r) {
 				if (r && r.success) {
 					if (r.data && r.data.tree) { applyTree(r.data.tree); }
@@ -964,7 +964,7 @@
 	/* ------------------------------------------------------------ ventana de medios (wp.media) */
 
 	function refreshCollection(coll) {
-		coll.props.set({ cdm_ts: Date.now() });
+		coll.props.set({ mdarb_ts: Date.now() });
 	}
 
 	function dragIds(ids) {
@@ -985,10 +985,10 @@
 
 	function attachToBrowser(view) {
 		var coll = view.collection;
-		if (!coll || !coll.props || view.$el.data('cdm')) { return; }
-		view.$el.data('cdm', true);
+		if (!coll || !coll.props || view.$el.data('mediarbor')) { return; }
+		view.$el.data('mediarbor', true);
 
-		var cur = coll.props.get('cdm_folder');
+		var cur = coll.props.get('mdarb_folder');
 		var current = (cur === undefined || cur === null || cur === '' || cur === 'all') ? 'all' : (cur === 'none' ? 'none' : (parseInt(cur, 10) || 'all'));
 		var saved = ls('cdmCollapsed');
 		var collapsed = saved === null ? (window.innerWidth < 1100) : saved === '1';
@@ -1000,7 +1000,7 @@
 			onSelect: function (id) {
 				// En «Todos» se conserva la consulta estándar (WordPress sigue añadiendo las subidas nuevas).
 				// En una carpeta se fuerza una consulta nueva para evitar resultados en caché.
-				coll.props.set({ cdm_folder: id === 'all' ? null : String(id), cdm_ts: id === 'all' ? null : Date.now() });
+				coll.props.set({ mdarb_folder: id === 'all' ? null : String(id), mdarb_ts: id === 'all' ? null : Date.now() });
 			},
 			onMoved: function () { if (sb.current !== 'all') { refreshCollection(coll); } },
 			onImported: function () { refreshCollection(coll); },
@@ -1073,7 +1073,7 @@
 					up.settings.multipart_params = up.settings.multipart_params || {};
 					var f = uploadFolder();
 					file.cdmFolder = f;
-					if (f) { up.settings.multipart_params.cdm_folder = f; } else { delete up.settings.multipart_params.cdm_folder; }
+					if (f) { up.settings.multipart_params.mdarb_folder = f; } else { delete up.settings.multipart_params.mdarb_folder; }
 				});
 				this.uploader.bind('FileUploaded', function (up, file) {
 					sidebars.forEach(function (s) { if (s.opts.onUploaded) { s.opts.onUploaded(file.attachment, file.cdmFolder || 0); } });
@@ -1166,7 +1166,7 @@
 		fd.append('name', item.file.name);
 		fd.append('action', 'upload-attachment');
 		fd.append('_wpnonce', up.multipart_params._wpnonce);
-		if (folderId) { fd.append('cdm_folder', folderId); }
+		if (folderId) { fd.append('mdarb_folder', folderId); }
 		fd.append('async-upload', item.file, item.file.name);
 		$.ajax({ url: up.url, type: 'POST', data: fd, processData: false, contentType: false, dataType: 'json' })
 			.done(function (r) {
@@ -1213,7 +1213,8 @@
 			var treeDone = dirs.length ? api('import_tree', { parent: parentId, paths: dirs }) : $.Deferred().resolve({ map: {}, created: 0 }).promise();
 			treeDone.fail(function (m) { finish(m, true); }).done(function (r) {
 				var map = r.map || {}, created = r.created || 0;
-				var dest = function (it) { return it.dir ? (map[it.dir] || parentId) : parentId; };
+				var dirPos = {}; dirs.forEach(function (d, i) { dirPos[d] = i; });
+				var dest = function (it) { return it.dir ? (map[dirPos[it.dir]] || parentId) : parentId; };
 				$p.find('.cdm-imp-ctl').empty();
 
 				// Duplicados: se omiten los archivos cuyo nombre ya existe en la carpeta de destino.
@@ -1420,8 +1421,8 @@
 			current: current,
 			onSelect: function (id) {
 				var u = new URL(window.location.href);
-				['paged', 'cdm_notice', 'cdm_n'].forEach(function (k) { u.searchParams.delete(k); });
-				if (id === 'all') { u.searchParams.delete('cdm_folder'); } else { u.searchParams.set('cdm_folder', String(id)); }
+				['paged', 'mdarb_notice', 'mdarb_n'].forEach(function (k) { u.searchParams.delete(k); });
+				if (id === 'all') { u.searchParams.delete('mdarb_folder'); } else { u.searchParams.set('mdarb_folder', String(id)); }
 				window.location.href = u.toString();
 			},
 			onMoved: function () { window.location.reload(); },
@@ -1448,7 +1449,7 @@
 		var $target = $main.find('.cdm-bulk-target');
 		$target.insertAfter($main.find('#doaction').first()); // junto al desplegable de acciones masivas.
 		function toggleTarget() {
-			var on = $main.find('select[name="action"], select[name="action2"]').filter(function () { return $(this).val() === 'cdm_move'; }).length > 0;
+			var on = $main.find('select[name="action"], select[name="action2"]').filter(function () { return $(this).val() === 'mdarb_move'; }).length > 0;
 			$target.toggle(on);
 		}
 		$main.on('change', 'select[name="action"], select[name="action2"]', toggleTarget);

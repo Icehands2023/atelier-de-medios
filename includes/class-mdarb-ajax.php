@@ -4,20 +4,20 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-class CDM_Ajax {
+class MDARB_Ajax {
 
 	public static function init() {
 		foreach ( array( 'tree', 'create', 'rename', 'move_folder', 'delete', 'set_cat', 'assign', 'cat_save', 'cat_delete', 'import_tree', 'delete_many', 'purge_batch', 'undo', 'reorder', 'move_many', 'dup_check', 'set_color', 'set_fav' ) as $a ) {
-			add_action( 'wp_ajax_cdm_' . $a, array( __CLASS__, $a ) );
+			add_action( 'wp_ajax_mdarb_' . $a, array( __CLASS__, $a ) );
 		}
 	}
 
 	private static function guard( $manage = false ) {
-		if ( ! check_ajax_referer( 'cdm_nonce', 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'The session has expired. Reload the page.', 'atelier-de-medios' ) ), 403 );
+		if ( ! check_ajax_referer( 'mdarb_nonce', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'The session has expired. Reload the page.', 'mediarbor' ) ), 403 );
 		}
-		if ( ! current_user_can( 'upload_files' ) || ( $manage && ! CDM_Folders::can_manage() ) ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'atelier-de-medios' ) ), 403 );
+		if ( ! current_user_can( 'upload_files' ) || ( $manage && ! MDARB_Folders::can_manage() ) ) {
+			wp_send_json_error( array( 'message' => __( 'You do not have permission for this action.', 'mediarbor' ) ), 403 );
 		}
 	}
 
@@ -25,11 +25,21 @@ class CDM_Ajax {
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
-		wp_send_json_success( array_merge( array( 'tree' => CDM_Folders::payload() ), $extra ) );
+		wp_send_json_success( array_merge( array( 'tree' => MDARB_Folders::payload() ), $extra ) );
 	}
 
+	/** Lee un campo POST ya sin barras y saneado (cadenas con sanitize_text_field, también dentro de arrays). */
 	private static function req( $key, $default = '' ) {
-		return isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : $default; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput -- se sanea en cada uso; nonce en guard().
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- el nonce se comprueba en guard().
+		return isset( $_POST[ $key ] ) ? MDARB_Folders::deep_clean( wp_unslash( $_POST[ $key ] ) ) : $default; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- MDARB_Folders::deep_clean() sanea recursivamente.
+	}
+
+	/** Lee un campo POST con JSON, lo decodifica y sanea el resultado. */
+	private static function req_json( $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- el nonce se comprueba en guard().
+		$raw = isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea justo debajo.
+		$dec = json_decode( $raw, true );
+		return is_array( $dec ) ? MDARB_Folders::deep_clean( $dec ) : array();
 	}
 
 	public static function tree() {
@@ -39,20 +49,20 @@ class CDM_Ajax {
 
 	public static function create() {
 		self::guard( true );
-		$r = CDM_Folders::create( self::req( 'name' ), absint( self::req( 'parent', 0 ) ), absint( self::req( 'cat', 0 ) ) );
+		$r = MDARB_Folders::create( self::req( 'name' ), absint( self::req( 'parent', 0 ) ), absint( self::req( 'cat', 0 ) ) );
 		self::done( $r, is_wp_error( $r ) ? array() : array( 'id' => $r ) );
 	}
 
 	public static function rename() {
 		self::guard( true );
-		self::done( CDM_Folders::rename( absint( self::req( 'id', 0 ) ), self::req( 'name' ) ) );
+		self::done( MDARB_Folders::rename( absint( self::req( 'id', 0 ) ), self::req( 'name' ) ) );
 	}
 
 	public static function move_folder() {
 		self::guard( true );
 		$id   = absint( self::req( 'id', 0 ) );
-		$undo = CDM_Undo::snapshot_move( $id );
-		$r    = CDM_Folders::move( $id, absint( self::req( 'parent', 0 ) ) );
+		$undo = MDARB_Undo::snapshot_move( $id );
+		$r    = MDARB_Folders::move( $id, absint( self::req( 'parent', 0 ) ) );
 		self::done( $r, ( ! is_wp_error( $r ) && $undo ) ? array( 'undo' => $undo ) : array() );
 	}
 
@@ -62,7 +72,7 @@ class CDM_Ajax {
 	 */
 	public static function dup_check() {
 		self::guard();
-		$items = json_decode( (string) self::req( 'items', '[]' ), true );
+		$items = self::req_json( 'items' );
 		$dups  = array();
 		if ( is_array( $items ) && count( $items ) <= 5000 ) {
 			$names = array();
@@ -82,7 +92,7 @@ class CDM_Ajax {
 						'no_found_rows'  => true,
 						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- comprobación puntual de duplicados en una carpeta.
 							array(
-								'taxonomy'         => CDM_Folders::TAX,
+								'taxonomy'         => MDARB_Folders::TAX,
 								'terms'            => array( $folder ),
 								'include_children' => false,
 							),
@@ -105,13 +115,13 @@ class CDM_Ajax {
 		$ids    = array_values( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) );
 		$parent = absint( self::req( 'parent', 0 ) );
 		if ( ! $ids ) {
-			self::done( new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) ) );
+			self::done( new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) ) );
 		}
-		$undo  = CDM_Undo::snapshot_move_many( $ids );
+		$undo  = MDARB_Undo::snapshot_move_many( $ids );
 		$moved = 0;
 		$err   = null;
 		foreach ( $ids as $id ) {
-			$r = CDM_Folders::move( $id, $parent );
+			$r = MDARB_Folders::move( $id, $parent );
 			if ( is_wp_error( $r ) ) {
 				$err = $r;
 			} else {
@@ -127,31 +137,31 @@ class CDM_Ajax {
 	public static function delete() {
 		self::guard( true );
 		$id   = absint( self::req( 'id', 0 ) );
-		$undo = self::req( 'purge', 0 ) ? CDM_Undo::clear() : CDM_Undo::snapshot_delete( array( $id ) );
-		$r    = CDM_Folders::delete( $id );
+		$undo = self::req( 'purge', 0 ) ? MDARB_Undo::clear() : MDARB_Undo::snapshot_delete( array( $id ) );
+		$r    = MDARB_Folders::delete( $id );
 		self::done( $r, ( ! is_wp_error( $r ) && $undo ) ? array( 'undo' => $undo ) : array() );
 	}
 
 	public static function set_cat() {
 		self::guard( true );
-		self::done( CDM_Folders::set_category( absint( self::req( 'id', 0 ) ), absint( self::req( 'cat', 0 ) ) ) );
+		self::done( MDARB_Folders::set_category( absint( self::req( 'id', 0 ) ), absint( self::req( 'cat', 0 ) ) ) );
 	}
 
 	public static function set_color() {
 		self::guard( true );
-		self::done( CDM_Folders::set_color( absint( self::req( 'id', 0 ) ), sanitize_text_field( (string) self::req( 'color', '' ) ) ) );
+		self::done( MDARB_Folders::set_color( absint( self::req( 'id', 0 ) ), sanitize_text_field( (string) self::req( 'color', '' ) ) ) );
 	}
 
 	public static function set_fav() {
 		self::guard( true );
-		self::done( CDM_Folders::set_fav( absint( self::req( 'id', 0 ) ), absint( self::req( 'fav', 0 ) ) ) );
+		self::done( MDARB_Folders::set_fav( absint( self::req( 'id', 0 ) ), absint( self::req( 'fav', 0 ) ) ) );
 	}
 
 	public static function assign() {
 		self::guard();
 		$ids  = array_map( 'absint', (array) self::req( 'ids', array() ) );
-		$undo = CDM_Undo::snapshot_assign( $ids );
-		$r    = CDM_Folders::assign( $ids, absint( self::req( 'folder', 0 ) ) );
+		$undo = MDARB_Undo::snapshot_assign( $ids );
+		$r    = MDARB_Folders::assign( $ids, absint( self::req( 'folder', 0 ) ) );
 		$extra = is_wp_error( $r ) ? array() : array( 'moved' => $r );
 		if ( $undo && ! is_wp_error( $r ) ) {
 			$extra['undo'] = $undo;
@@ -161,13 +171,13 @@ class CDM_Ajax {
 
 	public static function cat_save() {
 		self::guard( true );
-		$r = CDM_Folders::save_category( absint( self::req( 'id', 0 ) ), self::req( 'name' ), sanitize_text_field( self::req( 'color', '' ) ) );
+		$r = MDARB_Folders::save_category( absint( self::req( 'id', 0 ) ), self::req( 'name' ), sanitize_text_field( self::req( 'color', '' ) ) );
 		self::done( $r, is_wp_error( $r ) ? array() : array( 'id' => $r ) );
 	}
 
 	public static function cat_delete() {
 		self::guard( true );
-		self::done( CDM_Folders::delete_category( absint( self::req( 'id', 0 ) ) ) );
+		self::done( MDARB_Folders::delete_category( absint( self::req( 'id', 0 ) ) ) );
 	}
 
 	/**
@@ -177,24 +187,34 @@ class CDM_Ajax {
 	public static function import_tree() {
 		self::guard( true );
 		$parent = absint( self::req( 'parent', 0 ) );
-		if ( $parent && ! CDM_Folders::exists( $parent ) ) {
-			wp_send_json_error( array( 'message' => __( 'The destination folder does not exist.', 'atelier-de-medios' ) ), 400 );
+		if ( $parent && ! MDARB_Folders::exists( $parent ) ) {
+			wp_send_json_error( array( 'message' => __( 'The destination folder does not exist.', 'mediarbor' ) ), 400 );
 		}
-		$paths = array_values( array_unique( array_filter( array_map( 'strval', (array) self::req( 'paths', array() ) ), 'strlen' ) ) );
-		if ( count( $paths ) > 3000 ) {
-			wp_send_json_error( array( 'message' => __( 'Too many folders in a single import (maximum 3000).', 'atelier-de-medios' ) ), 400 );
+		$posted = array_values( array_map( 'strval', (array) self::req( 'paths', array() ) ) );
+		if ( count( $posted ) > 3000 ) {
+			wp_send_json_error( array( 'message' => __( 'Too many folders in a single import (maximum 3000).', 'mediarbor' ) ), 400 );
 		}
+		// Rutas saneadas y sin repetir; el resultado se devuelve por posición, no por texto de la ruta.
+		$paths = array();
+		foreach ( $posted as $path ) {
+			$segs = array_filter( array_map( array( 'MDARB_Folders', 'clean_name' ), explode( '/', $path ) ), 'strlen' );
+			$paths[ implode( '/', $segs ) ] = true;
+		}
+		$paths = array_keys( $paths );
 		usort( $paths, function ( $a, $b ) {
 			return substr_count( $a, '/' ) - substr_count( $b, '/' );
 		} );
 
 		$index = array(); // [padre][nombre en minúsculas] => id.
-		foreach ( CDM_Folders::folders() as $f ) {
+		foreach ( MDARB_Folders::folders() as $f ) {
 			$index[ $f['parent'] ][ mb_strtolower( $f['name'] ) ] = $f['id'];
 		}
 		$map     = array( '' => $parent );
 		$created = 0;
 		foreach ( $paths as $path ) {
+			if ( '' === $path ) {
+				continue;
+			}
 			$cur = '';
 			foreach ( explode( '/', $path ) as $seg ) {
 				$key = '' === $cur ? $seg : $cur . '/' . $seg;
@@ -203,12 +223,11 @@ class CDM_Ajax {
 					continue;
 				}
 				$pid   = $map[ $cur ];
-				$name  = CDM_Folders::clean_name( $seg );
-				$lname = mb_strtolower( $name );
+				$lname = mb_strtolower( $seg );
 				if ( isset( $index[ $pid ][ $lname ] ) ) {
 					$id = $index[ $pid ][ $lname ];
 				} else {
-					$id = CDM_Folders::create( $name, $pid );
+					$id = MDARB_Folders::create( $seg, $pid );
 					if ( is_wp_error( $id ) ) {
 						wp_send_json_error( array( 'message' => $id->get_error_message() ), 400 );
 					}
@@ -219,8 +238,15 @@ class CDM_Ajax {
 				$cur         = $key;
 			}
 		}
-		unset( $map[''] );
-		self::done( true, array( 'map' => $map, 'created' => $created ) );
+		$by_pos = array();
+		foreach ( $posted as $i => $path ) {
+			$segs = array_filter( array_map( array( 'MDARB_Folders', 'clean_name' ), explode( '/', $path ) ), 'strlen' );
+			$key  = implode( '/', $segs );
+			if ( '' !== $key && isset( $map[ $key ] ) ) {
+				$by_pos[ $i ] = (int) $map[ $key ];
+			}
+		}
+		self::done( true, array( 'map' => $by_pos, 'created' => $created ) );
 	}
 
 	/** Elimina varias carpetas a la vez (las más profundas primero). Los archivos no se borran aquí. */
@@ -228,22 +254,22 @@ class CDM_Ajax {
 		self::guard( true );
 		$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) self::req( 'ids', array() ) ) ) ) );
 		if ( count( $ids ) > 500 ) {
-			wp_send_json_error( array( 'message' => __( 'Too many folders at once (maximum 500).', 'atelier-de-medios' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Too many folders at once (maximum 500).', 'mediarbor' ) ), 400 );
 		}
-		$undo  = self::req( 'purge', 0 ) ? CDM_Undo::clear() : CDM_Undo::snapshot_delete( $ids );
+		$undo  = self::req( 'purge', 0 ) ? MDARB_Undo::clear() : MDARB_Undo::snapshot_delete( $ids );
 		$depth = array();
 		foreach ( $ids as $id ) {
-			$depth[ $id ] = count( get_ancestors( $id, CDM_Folders::TAX, 'taxonomy' ) );
+			$depth[ $id ] = count( get_ancestors( $id, MDARB_Folders::TAX, 'taxonomy' ) );
 		}
 		usort( $ids, function ( $a, $b ) use ( $depth ) {
 			return $depth[ $b ] - $depth[ $a ];
 		} );
 		$deleted = 0;
 		foreach ( $ids as $id ) {
-			if ( ! CDM_Folders::exists( $id ) ) {
+			if ( ! MDARB_Folders::exists( $id ) ) {
 				continue;
 			}
-			$r = CDM_Folders::delete( $id );
+			$r = MDARB_Folders::delete( $id );
 			if ( is_wp_error( $r ) ) {
 				wp_send_json_error( array( 'message' => $r->get_error_message() ), 400 );
 			}
@@ -267,11 +293,11 @@ class CDM_Ajax {
 		$limit = min( 100, max( 5, absint( self::req( 'limit', 40 ) ) ) );
 		$terms = array();
 		foreach ( $ids as $fid ) {
-			if ( ! CDM_Folders::exists( $fid ) ) {
+			if ( ! MDARB_Folders::exists( $fid ) ) {
 				continue;
 			}
 			$terms[] = $fid;
-			$terms   = array_merge( $terms, array_map( 'intval', get_term_children( $fid, CDM_Folders::TAX ) ) );
+			$terms   = array_merge( $terms, array_map( 'intval', get_term_children( $fid, MDARB_Folders::TAX ) ) );
 		}
 		$terms = array_values( array_unique( $terms ) );
 		if ( ! $terms ) {
@@ -284,7 +310,7 @@ class CDM_Ajax {
 			'posts_per_page' => $limit,
 			'post__not_in'   => $skip,
 			'orderby'        => 'ID',
-			'tax_query'      => array( array( 'taxonomy' => CDM_Folders::TAX, 'field' => 'term_id', 'terms' => $terms, 'include_children' => false ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- necesario para localizar los archivos de las carpetas.
+			'tax_query'      => array( array( 'taxonomy' => MDARB_Folders::TAX, 'field' => 'term_id', 'terms' => $terms, 'include_children' => false ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- necesario para localizar los archivos de las carpetas.
 		);
 		$batch   = get_posts( $args );
 		$deleted = 0;
@@ -305,13 +331,13 @@ class CDM_Ajax {
 	/** Reordena las carpetas hijas de un padre (y mueve la carpeta arrastrada si cambia de padre). */
 	public static function reorder() {
 		self::guard( true );
-		self::done( CDM_Folders::reorder( absint( self::req( 'parent', 0 ) ), array_map( 'absint', (array) self::req( 'ids', array() ) ), absint( self::req( 'id', 0 ) ) ) );
+		self::done( MDARB_Folders::reorder( absint( self::req( 'parent', 0 ) ), array_map( 'absint', (array) self::req( 'ids', array() ) ), absint( self::req( 'id', 0 ) ) ) );
 	}
 
 	/** Restaura la última acción destructiva del usuario. */
 	public static function undo() {
 		self::guard();
-		$r = CDM_Undo::run();
+		$r = MDARB_Undo::run();
 		self::done( $r, is_wp_error( $r ) ? array() : array( 'undone' => $r['type'], 'n' => $r['n'] ) );
 	}
 }

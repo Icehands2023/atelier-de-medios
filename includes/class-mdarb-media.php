@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-class CDM_Media {
+class MDARB_Media {
 
 	public static function init() {
 		// Consulta de la ventana de medios (Divi, Elementor, Gutenberg, rejilla de Medios…).
@@ -41,7 +41,7 @@ class CDM_Media {
 		}
 		if ( 'none' === $value || '0' === (string) $value ) {
 			return array(
-				'taxonomy' => CDM_Folders::TAX,
+				'taxonomy' => MDARB_Folders::TAX,
 				'operator' => 'NOT EXISTS',
 			);
 		}
@@ -50,19 +50,19 @@ class CDM_Media {
 			return null;
 		}
 		return array(
-			'taxonomy'         => CDM_Folders::TAX,
+			'taxonomy'         => MDARB_Folders::TAX,
 			'field'            => 'term_id',
 			'terms'            => array( $id ),
-			'include_children' => (bool) get_option( 'cdm_include_children', 0 ),
+			'include_children' => (bool) get_option( 'mdarb_include_children', 0 ),
 		);
 	}
 
 	public static function filter_ajax_query( $query ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- la propia acción de WP ya verifica permisos.
-		if ( ! isset( $_REQUEST['query']['cdm_folder'] ) || ! is_scalar( $_REQUEST['query']['cdm_folder'] ) ) {
+		if ( ! isset( $_REQUEST['query']['mdarb_folder'] ) || ! is_scalar( $_REQUEST['query']['mdarb_folder'] ) ) {
 			return $query;
 		}
-		$clause = self::tax_clause( sanitize_text_field( wp_unslash( $_REQUEST['query']['cdm_folder'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$clause = self::tax_clause( sanitize_text_field( wp_unslash( $_REQUEST['query']['mdarb_folder'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( $clause ) {
 			$query['tax_query'] = array_merge( isset( $query['tax_query'] ) ? (array) $query['tax_query'] : array(), array( $clause ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- filtrado nativo por la taxonomía de carpetas.
 		}
@@ -71,10 +71,10 @@ class CDM_Media {
 
 	public static function filter_list_query( $q ) {
 		global $pagenow;
-		if ( ! is_admin() || 'upload.php' !== $pagenow || ! $q->is_main_query() || ! isset( $_GET['cdm_folder'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! is_admin() || 'upload.php' !== $pagenow || ! $q->is_main_query() || ! isset( $_GET['mdarb_folder'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
-		$clause = self::tax_clause( sanitize_text_field( wp_unslash( $_GET['cdm_folder'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$clause = self::tax_clause( sanitize_text_field( wp_unslash( $_GET['mdarb_folder'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( $clause ) {
 			$tax = (array) $q->get( 'tax_query' );
 			$tax[] = $clause;
@@ -90,16 +90,16 @@ class CDM_Media {
 		}
 		// Carpeta elegida de forma explícita (la que está abierta al subir): manda sobre las reglas.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
-		$folder = isset( $_REQUEST['cdm_folder'] ) ? absint( wp_unslash( $_REQUEST['cdm_folder'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
-		if ( $folder && CDM_Folders::exists( $folder ) ) {
-			wp_set_object_terms( $post_id, array( $folder ), CDM_Folders::TAX );
+		$folder = isset( $_REQUEST['mdarb_folder'] ) ? absint( wp_unslash( $_REQUEST['mdarb_folder'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+		if ( $folder && MDARB_Folders::exists( $folder ) ) {
+			wp_set_object_terms( $post_id, array( $folder ), MDARB_Folders::TAX );
 			return;
 		}
 		$path = self::rule_path( $post_id );
 		if ( $path ) {
-			$id = CDM_Folders::ensure_path( $path );
+			$id = MDARB_Folders::ensure_path( $path );
 			if ( $id && ! is_wp_error( $id ) ) {
-				wp_set_object_terms( $post_id, array( (int) $id ), CDM_Folders::TAX );
+				wp_set_object_terms( $post_id, array( (int) $id ), MDARB_Folders::TAX );
 			}
 		}
 	}
@@ -111,22 +111,22 @@ class CDM_Media {
 			return array();
 		}
 		// Archivos de un producto de WooCommerce: Productos / Nombre del producto.
-		if ( get_option( 'cdm_rule_product', 0 ) && $post->post_parent && 'product' === get_post_type( $post->post_parent ) ) {
+		if ( get_option( 'mdarb_rule_product', 0 ) && $post->post_parent && 'product' === get_post_type( $post->post_parent ) ) {
 			$title = get_the_title( $post->post_parent );
 			if ( '' !== trim( $title ) ) {
-				return array( __( 'Products', 'atelier-de-medios' ), $title );
+				return array( __( 'Products', 'mediarbor' ), $title );
 			}
 		}
-		$mode = get_option( 'cdm_rule_mode', 'none' );
+		$mode = get_option( 'mdarb_rule_mode', 'none' );
 		if ( 'type' === $mode ) {
 			$mime = (string) get_post_mime_type( $post_id );
 			$type = strstr( $mime, '/', true );
 			$map  = array(
-				'image' => __( 'Images', 'atelier-de-medios' ),
-				'video' => __( 'Videos', 'atelier-de-medios' ),
-				'audio' => __( 'Audio', 'atelier-de-medios' ),
+				'image' => __( 'Images', 'mediarbor' ),
+				'video' => __( 'Videos', 'mediarbor' ),
+				'audio' => __( 'Audio', 'mediarbor' ),
 			);
-			return array( isset( $map[ $type ] ) ? $map[ $type ] : __( 'Documents', 'atelier-de-medios' ) );
+			return array( isset( $map[ $type ] ) ? $map[ $type ] : __( 'Documents', 'mediarbor' ) );
 		}
 		if ( 'date' === $mode ) {
 			return array( gmdate( 'Y' ), gmdate( 'm' ) );
@@ -145,32 +145,32 @@ class CDM_Media {
 		foreach ( $cols as $k => $v ) {
 			$out[ $k ] = $v;
 			if ( 'title' === $k ) {
-				$out['cdm_folder'] = __( 'Folder', 'atelier-de-medios' );
+				$out['mdarb_folder'] = __( 'Folder', 'mediarbor' );
 			}
 		}
-		if ( ! isset( $out['cdm_folder'] ) ) {
-			$out['cdm_folder'] = __( 'Folder', 'atelier-de-medios' );
+		if ( ! isset( $out['mdarb_folder'] ) ) {
+			$out['mdarb_folder'] = __( 'Folder', 'mediarbor' );
 		}
 		return $out;
 	}
 
 	public static function render_column( $column, $post_id ) {
-		if ( 'cdm_folder' !== $column ) {
+		if ( 'mdarb_folder' !== $column ) {
 			return;
 		}
-		$t = CDM_Folders::folder_of( $post_id );
+		$t = MDARB_Folders::folder_of( $post_id );
 		if ( ! $t ) {
 			echo '<span class="cdm-col-none">—</span>';
 			return;
 		}
 		$color = '#8b9ab5';
-		$cat   = (int) get_term_meta( $t->term_id, CDM_Folders::META_CAT, true );
-		foreach ( CDM_Folders::categories() as $c ) {
+		$cat   = (int) get_term_meta( $t->term_id, MDARB_Folders::META_CAT, true );
+		foreach ( MDARB_Folders::categories() as $c ) {
 			if ( (int) $c['id'] === $cat ) {
 				$color = $c['color'];
 			}
 		}
-		$url = add_query_arg( array( 'mode' => 'list', 'cdm_folder' => (int) $t->term_id ), admin_url( 'upload.php' ) );
+		$url = add_query_arg( array( 'mode' => 'list', 'mdarb_folder' => (int) $t->term_id ), admin_url( 'upload.php' ) );
 		printf(
 			'<a class="cdm-col-folder" href="%s"><span class="cdm-dot" style="background:%s"></span>%s</a>',
 			esc_url( $url ),
@@ -181,21 +181,21 @@ class CDM_Media {
 
 	public static function bulk_actions( $actions ) {
 		if ( current_user_can( 'upload_files' ) ) {
-			$actions['cdm_move'] = __( 'Move to folder…', 'atelier-de-medios' );
+			$actions['mdarb_move'] = __( 'Move to folder…', 'mediarbor' );
 		}
 		return $actions;
 	}
 
 	/** Lista plana indentada de carpetas para <select>. */
 	public static function folder_options( $selected = null, $with_none = true ) {
-		$folders = CDM_Folders::folders();
+		$folders = MDARB_Folders::folders();
 		$by      = array();
 		foreach ( $folders as $f ) {
 			$by[ $f['parent'] ][] = $f;
 		}
 		$html = '';
 		if ( $with_none ) {
-			$html .= '<option value="0">' . esc_html__( 'No folder', 'atelier-de-medios' ) . '</option>';
+			$html .= '<option value="0">' . esc_html__( 'No folder', 'mediarbor' ) . '</option>';
 		}
 		$walk = function ( $parent, $depth ) use ( &$walk, $by, $selected, &$html ) {
 			if ( empty( $by[ $parent ] ) ) {
@@ -225,38 +225,38 @@ class CDM_Media {
 		if ( ! $screen || 'upload' !== $screen->id || 'bar' !== $which || ! current_user_can( 'upload_files' ) ) {
 			return;
 		}
-		echo '<span class="cdm-bulk-target" style="display:none"><label class="screen-reader-text" for="cdm_bulk_target">' . esc_html__( 'Destination folder', 'atelier-de-medios' ) . '</label>';
-		echo '<select name="cdm_bulk_target" id="cdm_bulk_target"><option value="">' . esc_html__( 'Choose a destination folder…', 'atelier-de-medios' ) . '</option>' . self::folder_options() . '</select></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya escapado.
+		echo '<span class="cdm-bulk-target" style="display:none"><label class="screen-reader-text" for="mdarb_bulk_target">' . esc_html__( 'Destination folder', 'mediarbor' ) . '</label>';
+		echo '<select name="mdarb_bulk_target" id="mdarb_bulk_target"><option value="">' . esc_html__( 'Choose a destination folder…', 'mediarbor' ) . '</option>' . self::folder_options() . '</select></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ya escapado.
 	}
 
 	public static function handle_bulk( $location, $action, $ids ) {
-		if ( 'cdm_move' !== $action ) {
+		if ( 'mdarb_move' !== $action ) {
 			return $location;
 		}
-		$target = isset( $_REQUEST['cdm_bulk_target'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['cdm_bulk_target'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WP verifica 'bulk-media'.
+		$target = isset( $_REQUEST['mdarb_bulk_target'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['mdarb_bulk_target'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WP verifica 'bulk-media'.
 		if ( '' === $target || ! current_user_can( 'upload_files' ) ) {
-			return add_query_arg( 'cdm_notice', 'notarget', $location );
+			return add_query_arg( 'mdarb_notice', 'notarget', $location );
 		}
-		$n = CDM_Folders::assign( (array) $ids, (int) $target );
+		$n = MDARB_Folders::assign( (array) $ids, (int) $target );
 		if ( is_wp_error( $n ) ) {
-			return add_query_arg( 'cdm_notice', 'error', $location );
+			return add_query_arg( 'mdarb_notice', 'error', $location );
 		}
-		return add_query_arg( array( 'cdm_notice' => 'moved', 'cdm_n' => (int) $n ), $location );
+		return add_query_arg( array( 'mdarb_notice' => 'moved', 'mdarb_n' => (int) $n ), $location );
 	}
 
 	public static function bulk_notice() {
 		global $pagenow;
-		if ( 'upload.php' !== $pagenow || empty( $_GET['cdm_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'upload.php' !== $pagenow || empty( $_GET['mdarb_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
-		$code = sanitize_key( wp_unslash( $_GET['cdm_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$code = sanitize_key( wp_unslash( $_GET['mdarb_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( 'moved' === $code ) {
-			$n = isset( $_GET['cdm_n'] ) ? absint( $_GET['cdm_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$n = isset( $_GET['mdarb_n'] ) ? absint( $_GET['mdarb_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			/* translators: %d: número de archivos. */
-			$msg = sprintf( _n( '%d file moved to the folder.', '%d files moved to the folder.', $n, 'atelier-de-medios' ), $n );
+			$msg = sprintf( _n( '%d file moved to the folder.', '%d files moved to the folder.', $n, 'mediarbor' ), $n );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 		} else {
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'Choose a destination folder before moving the files.', 'atelier-de-medios' ) . '</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__( 'Choose a destination folder before moving the files.', 'mediarbor' ) . '</p></div>';
 		}
 	}
 
@@ -266,12 +266,12 @@ class CDM_Media {
 		if ( ! current_user_can( 'upload_files' ) ) {
 			return $fields;
 		}
-		$t = CDM_Folders::folder_of( $post->ID );
-		$fields['cdm_folder_id'] = array(
-			'label' => __( 'Folder', 'atelier-de-medios' ),
+		$t = MDARB_Folders::folder_of( $post->ID );
+		$fields['mdarb_folder_id'] = array(
+			'label' => __( 'Folder', 'mediarbor' ),
 			'input' => 'html',
 			'html'  => sprintf(
-				'<select class="cdm-field-select" name="attachments[%1$d][cdm_folder_id]" id="attachments-%1$d-cdm_folder_id" data-id="%1$d">%2$s</select>',
+				'<select class="cdm-field-select" name="attachments[%1$d][mdarb_folder_id]" id="attachments-%1$d-mdarb_folder_id" data-id="%1$d">%2$s</select>',
 				(int) $post->ID,
 				self::folder_options( $t ? $t->term_id : 0 )
 			),
@@ -280,8 +280,8 @@ class CDM_Media {
 	}
 
 	public static function attachment_field_save( $post, $attachment ) {
-		if ( isset( $attachment['cdm_folder_id'] ) && current_user_can( 'upload_files' ) ) {
-			CDM_Folders::assign( array( $post['ID'] ), (int) $attachment['cdm_folder_id'] );
+		if ( isset( $attachment['mdarb_folder_id'] ) && current_user_can( 'upload_files' ) ) {
+			MDARB_Folders::assign( array( $post['ID'] ), (int) $attachment['mdarb_folder_id'] );
 		}
 		return $post;
 	}

@@ -5,21 +5,21 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-class CDM_Updater {
+class MDARB_Updater {
 
 	const REPO  = 'Icehands2023/atelier-de-medios';
-	const CACHE = 'cdm_update_info';
+	const CACHE = 'mdarb_update_info';
 
 	public static function init() {
 		add_filter( 'pre_set_site_transient_update_plugins', array( __CLASS__, 'inject' ) );
 		add_filter( 'plugins_api', array( __CLASS__, 'info' ), 20, 3 );
 		add_filter( 'upgrader_source_selection', array( __CLASS__, 'fix_folder' ), 10, 4 );
-		add_filter( 'plugin_action_links_' . plugin_basename( CDM_FILE ), array( __CLASS__, 'links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( MDARB_FILE ), array( __CLASS__, 'links' ) );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_force_check' ) );
 	}
 
 	private static function repo() {
-		return apply_filters( 'cdm_update_repo', self::REPO );
+		return apply_filters( 'mdarb_update_repo', self::REPO );
 	}
 
 	/** @return array|null {version, zip, url, notes} */
@@ -30,7 +30,7 @@ class CDM_Updater {
 		}
 		$res = wp_remote_get(
 			'https://api.github.com/repos/' . self::repo() . '/releases/latest',
-			array( 'timeout' => 8, 'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'AtelierDeMedios/' . CDM_VERSION ) )
+			array( 'timeout' => 8, 'headers' => array( 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'AtelierDeMedios/' . MDARB_VERSION ) )
 		);
 		$info = null;
 		if ( ! is_wp_error( $res ) && 200 === (int) wp_remote_retrieve_response_code( $res ) ) {
@@ -65,10 +65,10 @@ class CDM_Updater {
 			return $transient;
 		}
 		$r = self::remote();
-		if ( $r && version_compare( $r['version'], CDM_VERSION, '>' ) ) {
-			$transient->response[ plugin_basename( CDM_FILE ) ] = (object) array(
-				'slug'        => 'atelier-de-medios',
-				'plugin'      => plugin_basename( CDM_FILE ),
+		if ( $r && version_compare( $r['version'], MDARB_VERSION, '>' ) ) {
+			$transient->response[ plugin_basename( MDARB_FILE ) ] = (object) array(
+				'slug'        => 'mediarbor',
+				'plugin'      => plugin_basename( MDARB_FILE ),
 				'new_version' => $r['version'],
 				'url'         => $r['url'],
 				'package'     => $r['zip'],
@@ -78,7 +78,7 @@ class CDM_Updater {
 	}
 
 	public static function info( $res, $action, $args ) {
-		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'atelier-de-medios' !== $args->slug ) {
+		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'mediarbor' !== $args->slug ) {
 			return $res;
 		}
 		$r = self::remote();
@@ -86,8 +86,8 @@ class CDM_Updater {
 			return $res;
 		}
 		return (object) array(
-			'name'          => 'Atelier de Medios',
-			'slug'          => 'atelier-de-medios',
+			'name'          => 'Mediarbor',
+			'slug'          => 'mediarbor',
 			'version'       => $r['version'],
 			'author'        => 'Ismael GPH',
 			'homepage'      => $r['url'],
@@ -96,13 +96,13 @@ class CDM_Updater {
 		);
 	}
 
-	/** Si el ZIP viene de «zipball», su carpeta raíz tiene otro nombre: se renombra a atelier-de-medios. */
+	/** Si el ZIP viene de «zipball», su carpeta raíz tiene otro nombre: se renombra a mediarbor. */
 	public static function fix_folder( $source, $remote, $upgrader, $extra ) {
-		if ( empty( $extra['plugin'] ) || plugin_basename( CDM_FILE ) !== $extra['plugin'] ) {
+		if ( empty( $extra['plugin'] ) || plugin_basename( MDARB_FILE ) !== $extra['plugin'] ) {
 			return $source;
 		}
 		global $wp_filesystem;
-		$wanted = trailingslashit( dirname( untrailingslashit( $source ) ) ) . 'atelier-de-medios/';
+		$wanted = trailingslashit( dirname( untrailingslashit( $source ) ) ) . 'mediarbor/';
 		if ( untrailingslashit( $source ) === untrailingslashit( $wanted ) || ! $wp_filesystem ) {
 			return $source;
 		}
@@ -110,19 +110,19 @@ class CDM_Updater {
 	}
 
 	public static function links( $links ) {
-		$url = wp_nonce_url( admin_url( 'plugins.php?cdm_check=1' ), 'cdm_check' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'atelier-de-medios' ) . '</a>' );
+		$url = wp_nonce_url( admin_url( 'plugins.php?mdarb_check=1' ), 'mdarb_check' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Check for updates', 'mediarbor' ) . '</a>' );
 		return $links;
 	}
 
 	public static function maybe_force_check() {
-		if ( empty( $_GET['cdm_check'] ) || ! current_user_can( 'update_plugins' ) || ! wp_verify_nonce( isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '', 'cdm_check' ) ) {
+		if ( empty( $_GET['mdarb_check'] ) || ! current_user_can( 'update_plugins' ) || ! wp_verify_nonce( isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '', 'mdarb_check' ) ) {
 			return;
 		}
 		self::remote( true );
 		delete_site_transient( 'update_plugins' );
 		wp_update_plugins();
-		wp_safe_redirect( admin_url( 'plugins.php?cdm_checked=1' ) );
+		wp_safe_redirect( admin_url( 'plugins.php?mdarb_checked=1' ) );
 		exit;
 	}
 }

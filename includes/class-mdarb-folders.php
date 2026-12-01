@@ -4,15 +4,15 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-class CDM_Folders {
+class MDARB_Folders {
 
-	const TAX      = 'cdm_folder';
-	const OPT_CATS = 'cdm_categories';
-	const META_CAT = 'cdm_cat';
-	const META_ORD = 'cdm_ord';
-	const META_COLOR = 'cdm_color';
-	const META_FAV = 'cdm_fav';
-	const OPT_SORT = 'cdm_sort';
+	const TAX      = 'mdarb_folder';
+	const OPT_CATS = 'mdarb_categories';
+	const META_CAT = 'mdarb_cat';
+	const META_ORD = 'mdarb_ord';
+	const META_COLOR = 'mdarb_color';
+	const META_FAV = 'mdarb_fav';
+	const OPT_SORT = 'mdarb_sort';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ), 5 );
@@ -33,7 +33,7 @@ class CDM_Folders {
 	/* ------------------------------------------------------------------ Caché */
 
 	public static function bump() {
-		update_option( 'cdm_cache_v', wp_rand( 1, 2147483000 ), false );
+		update_option( 'mdarb_cache_v', wp_rand( 1, 2147483000 ), false );
 	}
 
 	public static function bump_terms( $object_id, $terms, $tt_ids, $taxonomy ) {
@@ -55,7 +55,7 @@ class CDM_Folders {
 	}
 
 	private static function cache_key() {
-		return 'cdm_pl_' . ( self::own_only() ? 'u' . get_current_user_id() : 'all' );
+		return 'mdarb_pl_' . ( self::own_only() ? 'u' . get_current_user_id() : 'all' );
 	}
 
 	public static function register() {
@@ -63,7 +63,7 @@ class CDM_Folders {
 			self::TAX,
 			'attachment',
 			array(
-				'label'                 => __( 'Media folders', 'atelier-de-medios' ),
+				'label'                 => __( 'Media folders', 'mediarbor' ),
 				'hierarchical'          => true,
 				'public'                => false,
 				'publicly_queryable'    => false,
@@ -88,7 +88,7 @@ class CDM_Folders {
 	/* ------------------------------------------------------------------ Permisos */
 
 	public static function manage_cap() {
-		$cap = get_option( 'cdm_manage_cap', 'edit_others_posts' );
+		$cap = get_option( 'mdarb_manage_cap', 'edit_others_posts' );
 		return in_array( $cap, array( 'manage_options', 'edit_others_posts', 'upload_files' ), true ) ? $cap : 'edit_others_posts';
 	}
 
@@ -98,7 +98,7 @@ class CDM_Folders {
 	 * @return string[]
 	 */
 	public static function manage_roles() {
-		$roles = get_option( 'cdm_manage_roles', array() );
+		$roles = get_option( 'mdarb_manage_roles', array() );
 		return is_array( $roles ) ? array_values( array_filter( array_map( 'sanitize_key', $roles ) ) ) : array();
 	}
 
@@ -205,8 +205,8 @@ class CDM_Folders {
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 	public static function payload() {
-		$use = apply_filters( 'cdm_use_cache', true );
-		$ver = (int) get_option( 'cdm_cache_v', 0 );
+		$use = apply_filters( 'mdarb_use_cache', true );
+		$ver = (int) get_option( 'mdarb_cache_v', 0 );
 		if ( $use ) {
 			$hit = get_transient( self::cache_key() );
 			if ( is_array( $hit ) && isset( $hit['v'], $hit['d'] ) && (int) $hit['v'] === $ver ) {
@@ -238,9 +238,30 @@ class CDM_Folders {
 
 	private static function friendly( WP_Error $e ) {
 		if ( in_array( $e->get_error_code(), array( 'term_exists', 'duplicate_term_slug' ), true ) ) {
-			return new WP_Error( 'cdm_exists', __( 'A folder with that name already exists in this location.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_exists', __( 'A folder with that name already exists in this location.', 'mediarbor' ) );
 		}
 		return $e;
+	}
+
+	/**
+	 * Sanea de forma recursiva datos recibidos del navegador: las cadenas pasan por sanitize_text_field()
+	 * (también las claves de los arrays) y los números y booleanos se conservan.
+	 *
+	 * @param mixed $value Dato ya sin barras de escape (wp_unslash).
+	 * @return mixed
+	 */
+	public static function deep_clean( $value ) {
+		if ( is_array( $value ) ) {
+			$out = array();
+			foreach ( $value as $k => $v ) {
+				$out[ is_string( $k ) ? sanitize_text_field( $k ) : $k ] = self::deep_clean( $v );
+			}
+			return $out;
+		}
+		if ( is_string( $value ) ) {
+			return sanitize_text_field( $value );
+		}
+		return is_scalar( $value ) ? $value : '';
 	}
 
 	public static function clean_name( $name ) {
@@ -254,11 +275,11 @@ class CDM_Folders {
 	public static function create( $name, $parent = 0, $cat = 0 ) {
 		$name = self::clean_name( $name );
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_empty', __( 'The name cannot be empty.', 'mediarbor' ) );
 		}
 		$parent = (int) $parent;
 		if ( $parent && ! self::exists( $parent ) ) {
-			return new WP_Error( 'cdm_parent', __( 'The parent folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_parent', __( 'The parent folder does not exist.', 'mediarbor' ) );
 		}
 		$r = wp_insert_term( $name, self::TAX, array( 'parent' => $parent ) );
 		if ( is_wp_error( $r ) ) {
@@ -273,10 +294,10 @@ class CDM_Folders {
 	public static function rename( $id, $name ) {
 		$name = self::clean_name( $name );
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_empty', __( 'The name cannot be empty.', 'mediarbor' ) );
 		}
 		$r = wp_update_term( (int) $id, self::TAX, array( 'name' => $name ) );
 		return is_wp_error( $r ) ? self::friendly( $r ) : true;
@@ -286,14 +307,14 @@ class CDM_Folders {
 		$id     = (int) $id;
 		$parent = (int) $parent;
 		if ( ! self::exists( $id ) || ( $parent && ! self::exists( $parent ) ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		if ( $id === $parent ) {
-			return new WP_Error( 'cdm_loop', __( 'A folder cannot be inside itself.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_loop', __( 'A folder cannot be inside itself.', 'mediarbor' ) );
 		}
 		$children = get_term_children( $id, self::TAX );
 		if ( $parent && is_array( $children ) && in_array( $parent, array_map( 'intval', $children ), true ) ) {
-			return new WP_Error( 'cdm_loop', __( 'A folder cannot be moved inside one of its own subfolders.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_loop', __( 'A folder cannot be moved inside one of its own subfolders.', 'mediarbor' ) );
 		}
 		$r = wp_update_term( $id, self::TAX, array( 'parent' => $parent ) );
 		return is_wp_error( $r ) ? self::friendly( $r ) : true;
@@ -305,7 +326,7 @@ class CDM_Folders {
 	 */
 	public static function delete( $id ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		$r = wp_delete_term( (int) $id, self::TAX );
 		if ( is_wp_error( $r ) ) {
@@ -316,11 +337,11 @@ class CDM_Folders {
 
 	public static function set_category( $id, $cat ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		$cat = (int) $cat;
 		if ( $cat && ! self::category_exists( $cat ) ) {
-			return new WP_Error( 'cdm_cat_missing', __( 'The category does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_cat_missing', __( 'The category does not exist.', 'mediarbor' ) );
 		}
 		if ( $cat ) {
 			update_term_meta( (int) $id, self::META_CAT, $cat );
@@ -333,7 +354,7 @@ class CDM_Folders {
 	/** Color propio de la carpeta (cadena vacía = hereda el de su categoría). */
 	public static function set_color( $id, $color ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		$color = sanitize_hex_color( (string) $color );
 		if ( $color ) {
@@ -347,7 +368,7 @@ class CDM_Folders {
 	/** Fija o quita una carpeta de «Favoritas». */
 	public static function set_fav( $id, $fav ) {
 		if ( ! self::exists( $id ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		if ( $fav ) {
 			update_term_meta( (int) $id, self::META_FAV, 1 );
@@ -361,7 +382,7 @@ class CDM_Folders {
 	public static function assign( $ids, $folder ) {
 		$folder = (int) $folder;
 		if ( $folder && ! self::exists( $folder ) ) {
-			return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 		}
 		$n = 0;
 		foreach ( array_unique( array_map( 'intval', (array) $ids ) ) as $id ) {
@@ -398,12 +419,12 @@ class CDM_Folders {
 		$parent = (int) $parent;
 		$moved  = (int) $moved;
 		if ( $parent && ! self::exists( $parent ) ) {
-			return new WP_Error( 'cdm_parent', __( 'The parent folder does not exist.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_parent', __( 'The parent folder does not exist.', 'mediarbor' ) );
 		}
 		if ( $moved ) {
 			$t = get_term( $moved, self::TAX );
 			if ( ! $t || is_wp_error( $t ) ) {
-				return new WP_Error( 'cdm_missing', __( 'The folder does not exist.', 'atelier-de-medios' ) );
+				return new WP_Error( 'mdarb_missing', __( 'The folder does not exist.', 'mediarbor' ) );
 			}
 			if ( (int) $t->parent !== $parent ) {
 				$r = self::move( $moved, $parent );
@@ -536,7 +557,7 @@ class CDM_Folders {
 	public static function save_category( $id, $name, $color ) {
 		$name = self::clean_name( $name );
 		if ( '' === $name ) {
-			return new WP_Error( 'cdm_empty', __( 'The name cannot be empty.', 'atelier-de-medios' ) );
+			return new WP_Error( 'mdarb_empty', __( 'The name cannot be empty.', 'mediarbor' ) );
 		}
 		$name = mb_substr( $name, 0, 60 );
 		$color = sanitize_hex_color( $color );
@@ -548,7 +569,7 @@ class CDM_Folders {
 		foreach ( $cats as $c ) {
 			$max = max( $max, (int) $c['id'] );
 			if ( (int) $c['id'] !== (int) $id && 0 === strcasecmp( $c['name'], $name ) ) {
-				return new WP_Error( 'cdm_exists', __( 'A category with that name already exists.', 'atelier-de-medios' ) );
+				return new WP_Error( 'mdarb_exists', __( 'A category with that name already exists.', 'mediarbor' ) );
 			}
 		}
 		$id = (int) $id;
